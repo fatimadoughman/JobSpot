@@ -1,0 +1,25 @@
+@use '@angular/material'as mat;
+@include mat.core();
+$custom-primary-color: (50: var(--primary-color), contrast: ());
+$custom-accent-color: (50: var(--accent-color), contrast: ());
+$custom-warn-color: (50: var(--warn-color), contrast: ());
+$primary: mat.define-palette($custom-primary-color, 50, 50, 50);
+$accent: mat.define-palette($custom-accent-color, 50, 50, 50);
+$warn: mat.define-palette($custom-warn-color, 50, 50, 50);
+$theme: mat.define-light-theme((color: (primary: $primary, accent: $accent, warn: $warn), typography: mat.define-typography-config(), density: 0, ));
+@include mat.core-theme($theme);
+@include mat.all-component-themes($theme);
+
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+:root {
+    --primary-color: #199E52;
+    --accent-color: #FFC400;
+    --success-color: #199E52;
+    --warn-color: #FE0000;
+    --swiper-navigation-color: #FFC400;
+    --swiper-theme-color: #FFC400;
+    --swiper-pagination-color: #FFC400;
+}

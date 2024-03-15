@@ -1,0 +1,40 @@
+::ng-deep {
+    .mat-toolbar {
+        height: 5vh;
+        background-color: white !important;
+        padding: 0.25rem;
+    }
+    // .logo {
+    //     height: fit-content !important;
+    //     width: 100px !important;
+    // }
+
+    .signupButton {
+        @apply text-[15px] font-semibold sm:text-xs md:text-xs px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        border-color: #4640DE !important;
+        background-color: #4640DE !important;
+        border-style: solid !important;
+        color: white !important;
+    }
+
+    .signupButton:hover {
+        background-color: white !important;
+        color: #4640DE !important;
+    }
+
+    .loginButton {
+        @apply text-[15px] font-semibold sm:text-xs md:text-xs px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        border-color: white !important;
+        background-color: white !important;
+        border-style: solid !important;
+        color: #4640DE !important;
+        box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    }
+
+    .loginButton:hover {
+        background-color: #4640DE !important;
+        color: white !important;
+    }
+}
