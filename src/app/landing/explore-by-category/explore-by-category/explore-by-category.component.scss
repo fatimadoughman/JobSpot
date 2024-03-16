@@ -1,0 +1,32 @@
+::ng-deep {
+    
+    .material-icons {
+        @apply ml-1 sm:ml-0;
+        font-size: 18px !important;
+        color: var(--accent-color) !important;
+    }
+
+    .showButton {
+        @apply text-[15px] font-medium sm:text-xs md:text-sm px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        border-color: white !important;
+        background-color: white !important;
+        border-style: solid !important;
+        color: var(--accent-color) !important;
+    }
+
+    .showButton:hover {
+        background-color: var(--accent-color) !important;
+        color: white !important;
+        .material-icons {
+            color: white !important;
+        }
+    }
+
+    .parent {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-column-gap: 25px;
+        grid-row-gap: 25px;
+        }
+}
