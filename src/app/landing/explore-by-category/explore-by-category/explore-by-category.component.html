@@ -1,0 +1,21 @@
+<div class="h-full w-full flex flex-col justify-start items-center">
+    <div class="h-[10%] w-full"></div>
+    <div class="flex justify-between w-[85%]">
+        <p class="text-4xl font-bold text-neutral-800">
+            Explore by <span class="text-primary">category</span>
+        </p>
+        <button type="button" mat-button
+            class="showButton flex justify-around items-center gap-1">
+            <span>Show all jobs</span>
+            <span class="material-icons">arrow_forward</span>
+        </button>
+    </div>
+    <div class="h-[8%] w-full"></div>
+    <div class="parent w-[80%] h-full">
+        @for(card of cardCategory; track card){
+            <button type="button" mat-button>
+                <app-card-category class="h-full w-full" [icon]="card.icon" [title]="card.title" [jobsAvailable]="card.jobsAvailable"></app-card-category>
+            </button>}
+    </div>
+    <div class="h-[10%] w-full"></div>
+</div>

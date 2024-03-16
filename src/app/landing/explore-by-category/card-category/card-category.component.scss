@@ -1,0 +1,38 @@
+::ng-deep {
+
+    .material-icons.card-icons {
+        @apply ml-1 sm:ml-0;
+        font-size: 45px !important;
+        color: var(--accent-color) !important;
+    }
+
+    .title,.jobsAvailable{
+        color: #333333 !important;
+    }
+
+    .material-icons.jobs {
+        @apply ml-1 sm:ml-0;
+        font-size: 18px !important;
+        color: #333333 !important;
+    }
+
+    .card{
+        border-radius: 10px !important;
+        box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+        background-color: white !important;
+    }
+
+    .card:hover {
+        background-color: var(--accent-color) !important;
+        color: white !important;
+        .material-icons.jobs {
+            color: white !important;
+        }
+        .material-icons.card-icons {
+            color: white !important;
+        }
+        .title,.jobsAvailable{
+            color: white !important;
+        }
+    }
+}

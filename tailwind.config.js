@@ -14,8 +14,6 @@ module.exports = {
       colors: ({ colors }) => ({
         white: colors.white,
         black: colors.black,
-        'purpule': '#4640DE',
-        'blue': '#26A4FF',
         'accent': {
           DEFAULT: 'var(--accent-color)',
         },
