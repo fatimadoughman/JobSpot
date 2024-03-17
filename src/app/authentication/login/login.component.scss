@@ -1,0 +1,51 @@
+.mat{
+
+  display: inline;
+  margin-top: 3rem;
+
+}
+.continueButton {
+ @apply  w-80 h-10 text-[15px] font-semibold sm:text-xs md:text-xs px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+ border-width: 1px !important;
+ border-color: #4640DE !important;
+ background-color: #4640DE !important;
+ border-style: solid !important;
+ color: white !important;
+}
+.continueButton:hover {
+ background-color: white !important;
+ color: #4640DE !important;
+}
+
+.light-gray-border {
+ border-color: #c0c0c0;
+}
+
+.centered-tab-group {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100%;
+ width: 100%;
+}
+
+.p {
+ margin-bottom: 10px;
+ color: #808080;
+}
+
+
+
+.horizontal-line {
+ flex-grow: 1;
+ height: 1px;
+ background-color: #c0c0c0;
+ margin: 0 10px;
+}
+
+.input {
+ color: #1c2841;
+
+}
+
+
