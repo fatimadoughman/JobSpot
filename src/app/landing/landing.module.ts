@@ -6,10 +6,13 @@ import { LandingComponent } from './landing/landing.component';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { DiscoverMoreComponent } from './discover-more/discover-more.component';
 import { ExploreByCategoryComponent } from './explore-by-category/explore-by-category/explore-by-category.component';
-import { FeaturedJobsComponent } from './featured-jobs/featured-jobs.component';
 import { StartPostingComponent } from './start-posting/start-posting.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { CardCategoryComponent } from './explore-by-category/card-category/card-category.component';
+import { FeaturedJobsComponent } from './featured jobs/featured-jobs/featured-jobs.component';
+import { CardfeatureComponent } from './featured jobs/cardfeature/cardfeature.component';
+
+
 
 const routes: Routes = [
   {
@@ -24,11 +27,13 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     DiscoverMoreComponent,
     ExploreByCategoryComponent,
-    FeaturedJobsComponent,
     StartPostingComponent,
     FooterComponent,
     LandingComponent,
-    CardCategoryComponent
+    CardCategoryComponent,
+    FeaturedJobsComponent,
+    CardfeatureComponent
+
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
     providers: [],

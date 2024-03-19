@@ -1,0 +1,16 @@
+::ng-deep{
+  .signupforfreeButton {
+  @apply text-[30px] sm:text-xs md:text-xl px-2 py-2 xxl:px-6  w-[60%] xxl:py-5 flex items-center justify-center;
+  border-width: 1px !important;
+  border-color:  white !important;
+  background-color:white!important;
+  border-style: solid !important;
+  color:  var(--accent-color) !important;
+}
+
+.signupforfreeButton:hover {
+  background-color:var(--accent-color)  !important;
+  color: white !important;
+}
+
+}
