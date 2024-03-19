@@ -1,0 +1,25 @@
+<div class="w-full pt-[5%] each h-full">
+  <div class="flex flex-row items-center justify-around pb-4">
+    <img src="{{ icon }}">
+    <button class="fulltime">Full Time</button>
+  </div>
+  <div class="flex-col flex justify-start items-start pl-4">
+    <p class="text-xl font-medium tracking-wider">{{ title }}</p>
+    <div class="w-full h-[1%]"></div>
+    <p class="text-base"><span class="text-neutral-700">{{ location }}</span></p>
+  </div>
+    <div class="w-full h-[4%]"> </div>
+    <p class="text-neutral-700 max-w-[250px] text-start pl-4">{{ description }}</p>
+    <div class="flex gap-3 justify-start items-start p-5">
+       @for( button of buttons ; track button){
+        <button class="rounded-full text-sm  py-1 px-3"
+                [style.background-color]="button.bgcolor"
+                [style.color]="button.color">
+          {{ button.text }}
+        </button>
+      }
+  </div>
+</div>
+
+
+
