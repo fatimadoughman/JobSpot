@@ -13,36 +13,30 @@ export class FeaturedJobsComponent {
 
 
   cardfeature:{icon: string, title: string, location:string ,description:string,buttons:{text:string,bgcolor:string,color:string}[]}[] = [
-
     {
     icon:'assets/images/feature-logo-card/emailmar1.svg',
     title: 'Email Marketing',
     location:'Beirut . Lebanon',
-    description:'Revolut is looking for Email Marketing to help team ma ...',
+    description:'Revolut is looking for Email Marketing to help team ma...',
     buttons: [
       { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
       { text: 'Design', bgcolor: '#E2F8F3',color:'#56CDAD'}
     ]
-
   },{
     icon:'assets/images/feature-logo-card/brandd.svg',
     title: 'Brand Designer',
     location:'Tyre . South Lebanon',
-    description:'Dropbox is looking for Brand Designer to help the team t ...',
+    description:'Dropbox is looking for Brand Designer to help the team t...',
     buttons: [
       { text: 'Design', bgcolor: '#E2F8F3',color:'#56CDAD'},
        { text: 'Business', bgcolor: '#EAE9F9',color:'#4640DE'}
-
-
     ]
-
   },
-
   {
     icon:'assets/images/feature-logo-card/emailmar2.svg',
     title: 'Designer UX',
     location:'Nbatieh . South Lebanon',
-    description:'Pitch is looking for Customer Manager to join designing t ...',
+    description:'Pitch is looking for Customer Manager to join designing t...',
     buttons: [
       { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'}
     ]
@@ -51,7 +45,7 @@ export class FeaturedJobsComponent {
     icon:'assets/images/feature-logo-card/visdes.svg',
     title: 'Visual Designer',
     location:'Beirut . Lebanon',
-    description:'Blinkist is looking for Visual Designer to help team desi ...',
+    description:'Blinkist is looking for Visual Designer to help team desi...',
     buttons: [
       { text: 'Design', bgcolor: '#E2F8F3',color:'#56CDAD'}
     ]
@@ -70,7 +64,7 @@ export class FeaturedJobsComponent {
     icon:'assets/images/feature-logo-card/canva.svg',
     title: 'Lead Designer',
     location:'Bekaa . Lebanon',
-    description:'Canva is looking for Lead Engineer to help develop n ...',
+    description:'Canva is looking for Lead Engineer to help develop n...',
     buttons: [
       { text: 'Design', bgcolor: '#E2F8F3',color:'#56CDAD'},
       { text: 'Business', bgcolor: '#EAE9F9',color:'#4640DE'}
@@ -89,11 +83,10 @@ export class FeaturedJobsComponent {
     icon:'assets/images/feature-logo-card/twitter.svg',
     title: 'Data Analyst',
     location:'Remotely . US',
-    description:'Twitter is looking for Data Analyst to help team desi ...',
+    description:'Twitter is looking for Data Analyst to help team desi...',
     buttons: [
-      { text: 'Technology', bgcolor: 'rgb(254, 240, 207)',color:'#FF6550'},
+      { text: 'Technology', bgcolor: '#FDD6D1',color:'#FF6550'},
     ]
   }
-
   ];
 }
