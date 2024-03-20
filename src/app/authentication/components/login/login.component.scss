@@ -1,0 +1,30 @@
+::ng-deep{
+
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+      display: none !important;
+    }
+
+  .mat-mdc-tab-labels{
+    width: 70% !important;
+    padding-left: 22% !important;
+  }
+
+  .continueButton {
+    @apply text-2xl tracking-wider sm:text-base md:text-sm px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+    border-width: 1px !important;
+    border-color: #4640DE !important;
+    background-color: #4640DE !important;
+    border-style: solid !important;
+    color: white !important;
+  }
+
+  .continueButton:hover {
+    background-color: white !important;
+    color: #4640DE !important;
+  }
+
+}
+
+
+

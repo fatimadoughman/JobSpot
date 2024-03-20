@@ -1,0 +1,20 @@
+<div class="flex items-center relative justify-between w-full gap-2">
+    @if(title&&!showTitleAbove){
+    <mat-label class="font-medium text-xs relative mt-5 text-neutral-800">
+        {{title}}
+    </mat-label>
+    }
+    <div [ngClass]="{'w-[70%]': title&&!showTitleAbove,'w-full': !title||(title&&showTitleAbove)}">
+        <mat-form-field color="accent" floatLabel="always" class="text-xs w-full">
+            @if(title&&showTitleAbove){
+            <mat-label class="font-medium text-sm mt-5 text-neutral-800">
+                {{title}}
+            </mat-label>
+            }
+            <input (change)="$event.stopPropagation()" [matTooltip]="control?.value"
+                [matTooltipDisabled]="!control?.disabled" [readonly]="isReadonly" matInput [placeholder]="placeholder"
+                [type]="type" (blur)="onBlur()" [formControl]="control"> @if(icon){
+            <span class="material-icons text-accent" matSuffix>{{icon}}</span> }
+        </mat-form-field>
+    </div>
+</div>
