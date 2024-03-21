@@ -1,34 +1,35 @@
 <div class="w-full h-full flex justify-between items-center">
-    <img src="assets/images/svg-icons/auth.svg" class="h-full">
-    <div class="justify-center items-center flex h-full w-full">
-      <mat-tab-group class="w-[50%]" color="accent">
-        <mat-tab label="Job Seeker">
-          <ng-template #loginForm>
-            <form (ngSubmit)="onSubmitted()" [formGroup]="fg" id="loginForm"
-              class="flex flex-col items-center justify-center h-full w-full gap-4">
-              <div class="w-full h-[10%]"></div>
-              <div class="flex flex-col items-center justify-center h-full w-full gap-3">
-                <p class="text-2xl tracking-wider">Welcome Back!</p>
-                <asl-google-signin-button type='standard' size='medium'></asl-google-signin-button>
-                <p class="text-sm text-neutral-700">Or login up with email</p>
-              </div>
-              <app-text-input class="w-[90%]" [control]="getFormControl('email')" title="Email"></app-text-input>
-              <div class="w-full flex justify-center items-center  relative z-10">
-                  <app-text-input class="w-[90%]" [control]="getFormControl('password')" title="Password" [type]="hide ? 'password' : 'text'"></app-text-input>
-                  <mat-icon matSuffix (click)="hide = !hide" class="absolute z-0 right-6 bottom-1 text-xl">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
-              </div>
-              <mat-checkbox class="w-[90%]" [(ngModel)]="checked">Remember me</mat-checkbox>
-              <button appFormValidationTrigger id="loginForm" type="submit" class="continueButton w-[90%]"><span>Continue</span></button>
-              <p class="text-neutral-700 text-sm text-start w-[90%]">Don’t have an account?
-              <span><button class="text-accent text-sm" (click)="onClickSignUp()">Sign Up</button></span></p>
-            </form>
-          </ng-template>
-        </mat-tab>
-        <mat-tab label="Company">
-          <ng-container *ngTemplateOutlet="loginForm"></ng-container>
-        </mat-tab>
-      </mat-tab-group>
+  <img src="assets/images/svg-icons/auth.svg" class="h-full"/>
+  <div class="justify-center items-center flex flex-col h-full w-full">
+    <div routerLink="/" class="flex w-full h-[15%] items-center justify-center gap-2 cursor-pointer">
+      <img src="assets/images/svg-icons/JobSpot-icon.svg" alt="" class="h-[40%]"/>
+      <img src="assets/images/svg-icons/JobSpot.svg" alt="" class="mt-1 h-1/3"/>
     </div>
+    <mat-tab-group class="w-[55%]" color="accent">
+      <mat-tab label="Job Seeker">
+        <ng-container *ngTemplateOutlet="loginForm"></ng-container>
+      </mat-tab>
+      <mat-tab label="Company">
+        <ng-container *ngTemplateOutlet="loginForm"></ng-container>
+      </mat-tab>
+    </mat-tab-group>
   </div>
-  
-  
+</div>
+
+  <ng-template #loginForm>
+    <form (ngSubmit)="onSubmitted()" [formGroup]="fg" id="loginForm"
+    class="flex flex-col items-center justify-center h-full w-full gap-8">
+    <div class="w-full h-[20%]"></div>
+    <div class="flex flex-col items-center justify-center h-full w-full gap-3">
+        <p class="text-2xl tracking-wider">Welcome Back!</p>
+      </div>
+      <app-text-input class="w-[90%]" [control]="getFormControl('email')" title="Email"></app-text-input>
+      <div class="w-full flex justify-center items-center  relative z-10">
+          <app-text-input class="w-[90%]" [control]="getFormControl('password')" title="Password" [type]="hide ? 'password' : 'text'"></app-text-input>
+          <mat-icon matSuffix (click)="hide = !hide" class="absolute z-0 right-6 bottom-1 text-xl">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+      </div>
+      <button appFormValidationTrigger id="loginFormbtn" type="submit" class="continueButton w-[90%] rounded-3xl"><span>Login</span></button>
+      <p class="text-neutral-700 text-sm text-start w-[90%]">Don’t have an account?
+      <span><button class="text-accent text-sm" (click)="onClickSignUp()">Sign Up</button></span></p>
+    </form>
+  </ng-template>

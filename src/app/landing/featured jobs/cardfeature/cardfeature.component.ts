@@ -1,4 +1,6 @@
 import { Component, Input, } from '@angular/core';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 @Component({
   selector: 'app-cardfeature',
@@ -13,5 +15,11 @@ export class CardfeatureComponent {
   @Input() location: string;
   @Input() description:string;
   @Input() buttons:{text:string,bgcolor:string,color:string}[];
+
+  constructor(private router: Router) { }
+
+  navigateToSignUp(){
+    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+  }
 
 }
