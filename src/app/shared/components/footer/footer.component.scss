@@ -1,0 +1,22 @@
+
+::ng-deep{
+
+    .subscribebtn {
+      @apply text-[15px] font-medium sm:text-xs md:text-sm px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+      border-width: 1px !important;
+      border-color:var(--accent-color)  !important;
+      background-color:var(--accent-color)!important;
+      border-style: solid !important;
+      color: white !important;
+  }
+  
+  .subscribebtn:hover {
+      background-color: white !important;
+      color:var(--accent-color) !important;
+  
+  
+  }
+  
+  
+  }
+  

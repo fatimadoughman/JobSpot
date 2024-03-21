@@ -1,4 +1,3 @@
-import { GoogleSigninButtonModule } from '@abacritt/angularx-social-login';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -12,22 +11,20 @@ import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-for
 import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/components/validator-parent-form.directive';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import {MatCheckboxModule} from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
   standalone: true,
-  imports:[MatTabsModule, FormsModule, GoogleSigninButtonModule, ReactiveFormsModule, NgClass,
-    ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective, MatCheckboxModule,
+  imports:[MatTabsModule, FormsModule, ReactiveFormsModule, NgClass,
+    ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
     TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet]
 })
 export class LoginComponent extends BaseComponent implements OnInit {
   fg: FormGroup;
   hide = true;
   showErrorMessage = false;
-  checked = false;
 
   constructor(private router: Router,
     private loginFormGroupService: LoginFormGroupService,
@@ -37,9 +34,6 @@ export class LoginComponent extends BaseComponent implements OnInit {
 
   ngOnInit(): void {
     this.fg = this.loginFormGroupService.getFormGroup();
-    // this.socialAuthService.authState.subscribe((user) => {
-    //   console.log(user)
-    // });
   }
 
   getFormControl(key: string): FormControl {

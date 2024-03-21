@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { CardfeatureComponent } from '../cardfeature/cardfeature.component';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 
 @Component({
@@ -89,4 +91,10 @@ export class FeaturedJobsComponent {
     ]
   }
   ];
+
+  constructor(private router: Router) { }
+
+  navigateToSignUp(){
+    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+  }
 }

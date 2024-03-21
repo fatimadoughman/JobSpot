@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { CardCategoryComponent } from '../card-category/card-category.component';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-explore-by-category',
@@ -52,4 +54,10 @@ export class ExploreByCategoryComponent {
       jobsAvailable: 346
     }
   ];
+
+  constructor(private router: Router) { }
+
+  navigateToSignUp(){
+    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+  }
 }
