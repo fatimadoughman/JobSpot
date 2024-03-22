@@ -30,6 +30,24 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
+            {
+                path: ApplicationRoutes.QuestionsJobSeeker,
+                loadChildren: () => import('./pages/job-seeker/components/questions-job-seeker/questions-job-seeker.module'
+                ).then(mod => mod.QuestionsJobSeekerModule),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+                path: ApplicationRoutes.QuestionsCompany,
+                loadChildren: () => import('./pages/company/components/questions-company/questions-company.module'
+                ).then(mod => mod.QuestionsCompanyModule),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
         ]
     },
     {
