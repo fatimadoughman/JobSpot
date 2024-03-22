@@ -4,7 +4,7 @@ import {MatTabsModule} from '@angular/material/tabs';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { SignUpFormGroupService } from '@root/authentication/form-groups/sign-up-form-group.service';
-import { BaseComponent } from '@root/core/base-component/base-component';
+import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FormControlContainerValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-container-validator.directive';
