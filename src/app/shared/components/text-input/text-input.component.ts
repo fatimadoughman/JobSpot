@@ -6,7 +6,7 @@ import { FormFieldWrapperDirective } from '../../automatic-form-validation/compo
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { NgClass } from '@angular/common';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { BaseComponent } from '@root/core/base-component/base-component';
+import { BaseComponent } from '@root/shared/components/base-component/base-component';
 
 @Component({
   selector: 'app-text-input',

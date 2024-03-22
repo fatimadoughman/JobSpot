@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { Router } from '@angular/router';
 import { LoginFormGroupService } from '@root/authentication/form-groups/login-form-group.service';
-import { BaseComponent } from '@root/core/base-component/base-component';
+import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { FormControlContainerValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-container-validator.directive';
 import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-form-validation/components/submission-validation-trigger.directive';
 import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/components/validator-parent-form.directive';
