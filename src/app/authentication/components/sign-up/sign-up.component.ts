@@ -52,7 +52,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   }
       
   onClickLogin(){
-  this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.Login}`]);
+  this.router.navigate([`${ApplicationRoutes.Login}`]);
   }
 
   onTabChange(event: any){
