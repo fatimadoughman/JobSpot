@@ -50,6 +50,6 @@ export class LoginComponent extends BaseComponent implements OnInit {
   }
       
   onClickSignUp(){
-  this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+  this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
 }

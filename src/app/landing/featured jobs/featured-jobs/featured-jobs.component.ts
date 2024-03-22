@@ -95,6 +95,6 @@ export class FeaturedJobsComponent {
   constructor(private router: Router) { }
 
   navigateToSignUp(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+    this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
 }

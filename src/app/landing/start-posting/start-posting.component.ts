@@ -13,6 +13,6 @@ export class StartPostingComponent {
 
   }
   SignUpForFree(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+    this.router.navigate([`${ApplicationRoutes.SignUp}`]);
 }
 }

@@ -16,10 +16,10 @@ export class HeaderComponent {
   constructor(private router: Router) { }
 
   Login(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.Login}`]);
+    this.router.navigate([`${ApplicationRoutes.Login}`]);
   }
 
   signUp(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+    this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
 }

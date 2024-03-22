@@ -9,8 +9,8 @@ export const routes: Routes = [
         children: [
             {
                 path: ApplicationRoutes.Empty,
-                loadChildren: () => import('./landing/landing.module'
-                ).then(mod => mod.LandingModule)
+                loadComponent: () => import('./landing/landing/landing.component'
+                ).then(mod => mod.LandingComponent)
             },
             {
                 path: ApplicationRoutes.FindJobs,
@@ -31,18 +31,54 @@ export const routes: Routes = [
                 // },
             },
             {
-                path: ApplicationRoutes.QuestionsJobSeeker,
-                loadChildren: () => import('./pages/job-seeker/components/questions-job-seeker/questions-job-seeker.module'
-                ).then(mod => mod.QuestionsJobSeekerModule),
+                path: ApplicationRoutes.LocationJobSeeker,
+                loadComponent: () => import('./pages/job-seeker/components/questions-job-seeker/components/location-job-seeker/location-job-seeker.component'
+                ).then(mod => mod.LocationJobSeekerComponent),
                 // canActivate: [AuthenticationGuard],
                 // data: {
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
             {
-                path: ApplicationRoutes.QuestionsCompany,
-                loadChildren: () => import('./pages/company/components/questions-company/questions-company.module'
-                ).then(mod => mod.QuestionsCompanyModule),
+                path: ApplicationRoutes.MinimumPay,
+                loadComponent: () => import('./pages/job-seeker/components/questions-job-seeker/components/minimum-pay/minimum-pay.component'
+                ).then(mod => mod.MinimumPayComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+                path: ApplicationRoutes.LocationJobSeeker,
+                loadComponent: () => import('./pages/job-seeker/components/questions-job-seeker/components/desired-job/desired-job.component'
+                ).then(mod => mod.DesiredJobComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+                path: ApplicationRoutes.AboutCompany,
+                loadComponent: () => import('./pages/company/components/questions-company/components/about-company/about-company.component'
+                ).then(mod => mod.AboutCompanyComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+                path: ApplicationRoutes.PayAndBenefits,
+                loadComponent: () => import('./pages/company/components/questions-company/components/pay-and-benefits/pay-and-benefits.component'
+                ).then(mod => mod.PayAndBenefitsComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+                path: ApplicationRoutes.AdditionalCompensation,
+                loadComponent: () => import('./pages/company/components/questions-company/components/additional-compensation/additional-compensation.component'
+                ).then(mod => mod.AdditionalCompensationComponent),
                 // canActivate: [AuthenticationGuard],
                 // data: {
                 //     permission: Permission.CanAccessServicesManagement
@@ -51,9 +87,13 @@ export const routes: Routes = [
         ]
     },
     {
-        path: ApplicationRoutes.Auth,
-        loadChildren: () => import('./authentication/auth.module'
-        ).then(mod => mod.AuthModule)
-    }
-    
+        path: ApplicationRoutes.SignUp,
+        loadComponent: () => import('./authentication/components/sign-up/sign-up.component'
+        ).then(mod => mod.SignUpComponent)
+    },
+    {
+        path: ApplicationRoutes.Login,
+        loadComponent: () => import('./authentication/components/login/login.component'
+        ).then(mod => mod.LoginComponent)
+    },
 ];
