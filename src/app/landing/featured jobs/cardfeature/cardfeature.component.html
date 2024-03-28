@@ -1,7 +1,12 @@
+
 <div class="w-full pt-[5%] each h-full">
   <div class="flex flex-row items-center justify-around pb-4">
     <img src="{{ icon }}">
-    <button class="fulltime" (click)="navigateToSignUp()">Full Time</button>
+@if (recommended) {
+    <button class="fulltime" (click)="navigateToSignUp()">Full Time</button>}
+    @else {
+      <button class="jobsnum text-accent">3 Jobs</button>
+    }
   </div>
   <div class="flex-col flex justify-start items-start pl-4">
     <p class="text-xl font-medium tracking-wider">{{ title }}</p>

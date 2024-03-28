@@ -1,0 +1,43 @@
+::ng-deep{
+.SearchButton {
+  @apply text-[25px] font-medium sm:text-xs md:text-sm px-6 py-3 xxl:px-7 xxl:py-2.5 flex items-center justify-center;
+  border-width: 1px !important;
+  border-color: var(--accent-color) !important;
+  background-color: var(--accent-color) !important;
+  border-style: solid !important;
+  color: white !important;
+}
+
+.SearchButton:hover {
+  background-color: white !important;
+  color: var(--accent-color) !important;
+}
+material-icons {
+  @apply ml-1 sm:ml-0;
+  font-size: 23px !important;
+  color: var(--accent-color) !important;
+}
+.p-dropdown,.p-inputwrapper{
+  height: 50px !important;
+  width: 100% !important;
+  display: flex !important;
+  border: 1px solid #C6C7CB !important;
+  border-radius: 8px !important;
+}
+.p-dropdown {
+  display: flex !important;
+  align-items: center !important;
+}
+.p-dropdown-items-wrapper{
+  background: white !important;
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight.p-focus {
+  background: #c9c8ee !important;
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  color: var(--accent-color) !important;
+}
+.mat-divider{
+  height: 100% !important;
+}
+}

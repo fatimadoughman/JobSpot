@@ -12,7 +12,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
   styleUrl: './featured-jobs.component.scss'
 })
 export class FeaturedJobsComponent {
-
+  signup:boolean=true;
 
   cardfeature:{icon: string, title: string, location:string ,description:string,buttons:{text:string,bgcolor:string,color:string}[]}[] = [
     {
@@ -91,6 +91,68 @@ export class FeaturedJobsComponent {
     ]
   }
   ];
+cardbrowse:{icon: string, title: string ,description:string,buttons:{text:string,bgcolor:string,color:string}[]}[] = [
+{
+    icon:'assets/images/svg-icons/browsecompanies.svg',
+    title: 'Nomad',
+    description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+    buttons: [
+      { text: 'Bussiness Service', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+
+    ]
+},
+
+{
+  icon:'assets/images/svg-icons/browsecompanies.svg',
+  title: 'Nomad',
+  description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+  buttons: [
+    { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+
+  ]
+},
+{
+  icon:'assets/images/svg-icons/browsecompanies.svg',
+  title: 'Nomad',
+  description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+  buttons: [
+    { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+
+  ]
+},
+{
+  icon:'assets/images/svg-icons/browsecompanies.svg',
+  title: 'Nomad',
+  description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+  buttons: [
+    { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+
+  ]
+},
+{
+  icon:'assets/images/svg-icons/browsecompanies.svg',
+  title: 'Nomad',
+  description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+  buttons: [
+    { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+
+  ]
+},
+{
+  icon:'assets/images/svg-icons/browsecompanies.svg',
+  title: 'Nomad',
+  description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+  buttons: [
+    { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+
+  ]
+},
+
+
+
+
+
+]
 
   constructor(private router: Router) { }
 

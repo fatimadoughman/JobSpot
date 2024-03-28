@@ -1,1 +1,33 @@
-<p>search-box works!</p>
+<div class="w-full h-full bg-neutral-100">
+  <div class="w-full h-[20%]"></div>
+  <div class="items-center flex flex-col h-full w-full">
+      <div class=" flex-col flex justify-center items-center gap-3">
+        <p class="text-6xl text-neutral-800 font-bold">Find your <span class="text-primary">{{title}}</span></p>
+        <div class="items-end flex justify-end w-full gap-4" >
+          <img src="assets/images/svg-icons/underlined.svg" alt="" [style.width.px]="widthunderline" >
+        </div>
+      </div>
+       <p class="text-neutral-700 text-xl tracking-wider">{{description}}</p>
+    <div class="w-full h-[10%] flex"></div>
+    <div class="flex bg-white w-[85%] h-[15%] items-center justify-center p-10">
+      <div class="flex justify-center w-full h-full gap-5 items-center">
+        <div class="flex items-center w-full gap-3">
+          <mat-icon>search</mat-icon>
+          <app-text-input [title]="" [icon]="" [control]="getFormControl('jobTitle')" class="border border-neutral-500 rounded-lg w-full" placeholder="{{placeholder}}"></app-text-input>
+        </div>
+         <mat-divider [vertical]="true" class="h-full"></mat-divider>
+        <div class="items-center flex gap-3 w-full">
+          <mat-icon> location_on</mat-icon>
+              <form [formGroup]="fg" class="w-[90%]">
+                  <p-dropdown formControlName="location" [options]="locationOptions" optionLabel="name" placeholder="" ></p-dropdown>
+              </form>
+        </div>
+      </div>
+      <button class="SearchButton">Search</button>
+    </div>
+    <div class="w-full h-[5%]"></div>
+<div class="flex justify-start items-start w-[85%]">
+    <p class="text-neutral-700 text-xl">{{example}}</p>
+  </div>
+  </div>
+</div>

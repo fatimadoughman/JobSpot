@@ -15,7 +15,8 @@ export class CardfeatureComponent {
   @Input() location: string;
   @Input() description:string;
   @Input() buttons:{text:string,bgcolor:string,color:string}[];
-
+  recommended:boolean=false
+  @Input() jobsnum:string;
   constructor(private router: Router) { }
 
   navigateToSignUp(){
