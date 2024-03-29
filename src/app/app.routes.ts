@@ -49,7 +49,7 @@ export const routes: Routes = [
                 // },
             },
             {
-                path: ApplicationRoutes.LocationJobSeeker,
+                path: ApplicationRoutes.DesiredJob,
                 loadComponent: () => import('./pages/job-seeker/components/questions-job-seeker/components/desired-job/desired-job.component'
                 ).then(mod => mod.DesiredJobComponent),
                 // canActivate: [AuthenticationGuard],
@@ -76,9 +76,9 @@ export const routes: Routes = [
                 // },
             },
             {
-                path: ApplicationRoutes.AdditionalCompensation,
-                loadComponent: () => import('./pages/company/components/questions-company/components/additional-compensation/additional-compensation.component'
-                ).then(mod => mod.AdditionalCompensationComponent),
+                path: ApplicationRoutes.AdditionalInfo,
+                loadComponent: () => import('./pages/company/components/questions-company/components/additional-info/additional-info.component'
+                ).then(mod => mod.AdditionalInfoComponent),
                 // canActivate: [AuthenticationGuard],
                 // data: {
                 //     permission: Permission.CanAccessServicesManagement

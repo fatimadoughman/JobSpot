@@ -1,1 +1,42 @@
-<p>minimum-pay works!</p>
+<div class="h-full w-full flex items-center justify-center bg-neutral-200">
+    <div class="box-shadox h-[75%] w-[50%] flex flex-col items-start justify-start bg-white rounded-3xl gap-5">
+        <div class="w-full flex flex-col items-start justify-start gap-2 pl-10 pt-7">
+            <p class="text-sm text-neutral-700 font-medium">
+                <span class="text-neutral-800">2</span>
+                 of 3
+            </p>
+            <p class="text-3xl text-neutral-800 font-medium">
+                What's the minimum pay you're looking for?
+            </p>
+            <p class="text-base text-neutral-700 font-light">
+                We use this to match you with jobs that pay around and above this amount.
+            </p>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full h-[40%] flex flex-col items-start justify-center gap-6 pl-10">
+            <div class="w-[90%] pl-5 py-4 flex items-center justify-start gap-2 border border-neutral-500 rounded-lg bg-[#c9c8ee]">
+                <span class="material-icons">
+                    error
+                </span>
+                <p class="text-base text-neutral-800 font-light">Employers can't see this.</p>
+            </div>
+            <div class="flex gap-3 w-full">
+                <app-text-input [title]="'Minimum base pay'" [icon]="'&#36;'" [control]="getFormControl('pay')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
+                <form [formGroup]="fg" class=" h-9">
+                    <p-dropdown formControlName="payUnit" [options]="paymentUnit" optionLabel="name" placeholder="per year"></p-dropdown>
+                </form>
+            </div>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-[90%] flex justify-between items-center pl-10">
+            <button type="button" (click)="onClickSkip()" mat-button
+                class="skipButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                <span>Skip</span>
+            </button>
+            <button type="button" (click)="onClickContinue()" mat-button
+                class="continueButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                <span>Continue</span>
+            </button> 
+        </div>
+    </div>
+</div>

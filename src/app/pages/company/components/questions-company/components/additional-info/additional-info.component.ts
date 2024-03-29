@@ -1,0 +1,56 @@
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl } from '@angular/forms';
+import { MatDividerModule } from '@angular/material/divider';
+import { Router } from '@angular/router';
+import { BaseComponent } from '@root/shared/components/base-component/base-component';
+import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { CompanyNameService } from '../../services/company-name.service';
+import { AdditionalInfoFormGroupService } from '../../form-groups/additional-info-form-group.service';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
+import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
+
+@Component({
+  selector: 'app-additional-info',
+  standalone: true,
+  imports: [MatDividerModule, TextInputComponent, AsyncPipe],
+  templateUrl: './additional-info.component.html',
+  styleUrl: './additional-info.component.scss'
+})
+export class AdditionalInfoComponent extends BaseComponent implements OnInit {
+  fg: FormGroup;
+  companyName$: Observable<string>;
+  showErrorMessage = false;
+
+  constructor(private router: Router,
+    private additionalInfoFormGroupService: AdditionalInfoFormGroupService,
+    private snackBarNotificationService: SnackBarNotificationService,
+    private companyNameService: CompanyNameService,
+    private cdr: ChangeDetectorRef,) {
+      super();
+    }
+
+  ngOnInit(): void {
+    this.companyName$ = this.companyNameService.getCompanyNameObservable();
+    this.fg = this.additionalInfoFormGroupService.getFormGroup();
+  }
+
+  getFormControl(key: string): FormControl {
+    return this.fg.controls[key] as FormControl;
+  }
+
+  onClickNext() {
+    if (this.fg.valid) {
+      this.router.navigate([`${ApplicationRoutes.PayAndBenefits}`]);
+    } else {
+      this.snackBarNotificationService.warning("Please fill the needed information.");
+      this.showErrorMessage = true;
+      this.cdr.detectChanges();
+    }
+  }
+
+  onClickBack(){
+    this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+  }
+}

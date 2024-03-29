@@ -8,7 +8,7 @@ export enum ApplicationRoutes {
     QuestionsCompany = 'questions-company',
     AboutCompany = 'about-company',
     PayAndBenefits = 'pay-and-benefits',
-    AdditionalCompensation = 'additional-compensation',
+    AdditionalInfo = 'additional-info',
     QuestionsJobSeeker = 'questions-job-seeker',
     LocationJobSeeker = 'location-job-seeker',
     MinimumPay = 'minimum-pay',

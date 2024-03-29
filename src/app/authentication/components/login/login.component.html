@@ -5,7 +5,7 @@
       <img src="assets/images/svg-icons/JobSpot-icon.svg" alt="" class="h-[40%]"/>
       <img src="assets/images/svg-icons/JobSpot.svg" alt="" class="mt-1 h-1/3"/>
     </div>
-    <mat-tab-group class="w-[55%]" color="accent">
+    <mat-tab-group class="w-[55%]" color="accent" (selectedTabChange)="onTabChange($event)">
       <mat-tab label="Job Seeker">
         <ng-container *ngTemplateOutlet="loginForm"></ng-container>
       </mat-tab>

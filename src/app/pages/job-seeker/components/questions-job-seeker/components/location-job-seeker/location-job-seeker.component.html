@@ -1,1 +1,47 @@
-<p>location-job-seeker works!</p>
+<div class="h-full w-full flex items-center justify-center bg-neutral-200">
+    <div class="box-shadox h-[75%] w-[50%] flex flex-col items-start justify-start bg-white rounded-3xl gap-4">
+        <div class="w-full flex flex-col items-start justify-start gap-1 pl-10 pt-7">
+            <p class="text-sm text-neutral-700 font-medium">
+                <span class="text-neutral-800">1</span>
+                 of 3
+            </p>
+            <p class="text-3xl text-neutral-800 font-medium">
+                Let's start with the basics
+            </p>
+            <p class="text-base text-neutral-700 font-light">
+                We use this to match you with jobs nearby.
+            </p>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full h-[45%] flex flex-col items-start justify-start gap-5 pl-10">
+            <div class="w-full flex flex-col items-start justify-start gap-2">
+                <p class="text-base text-neutral-800 font-medium">
+                    Where are you located?
+                </p>
+                <div class="flex gap-3 w-[90%]">
+                    <app-text-input [title]="'City,State'"  [control]="getFormControl('city')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
+                    <app-text-input [title]="'Postal code'"  [control]="getFormControl('postalCode')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
+                </div>
+            </div>
+            <div class="w-full flex flex-col items-start justify-start gap-2">
+                <p class="text-base text-neutral-800 font-medium">
+                    Are you interested in remote?
+                </p>
+                <form [formGroup]="fg" class="flex justify-center items-center">
+                    <p-selectButton [options]="stateOptions" formControlName="likeRemote" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg"></p-selectButton>
+                </form>
+            </div>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-[90%] flex justify-between items-center pl-10">
+            <button type="button" (click)="onClickSkip()" mat-button
+                class="skipButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                <span>Skip</span>
+            </button>
+            <button type="button" (click)="onClickContinue()" mat-button
+                class="continueButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                <span>Continue</span>
+            </button> 
+        </div>
+    </div>
+</div>

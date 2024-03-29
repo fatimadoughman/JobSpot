@@ -1,1 +1,50 @@
-<p>about-company works!</p>
+<div class="h-full w-full flex items-center justify-center bg-neutral-200">
+    <div class="box-shadox h-[90%] w-[50%] flex flex-col items-start justify-start bg-white rounded-3xl gap-4">
+        <div class="w-full flex flex-col items-start justify-start gap-1 pl-10 pt-5">
+            <p class="text-sm text-neutral-700 font-medium">
+                <span class="text-neutral-800">1</span>
+                 of 3
+            </p>
+            <p class="text-2xl text-neutral-800 font-medium">
+                Can you tell us about yourself?
+            </p>
+            <p class="text-sm text-neutral-700 font-light">
+                Let's start building your report with basics, like your job title, location and company.
+            </p>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full flex flex-col items-start justify-start gap-5 pl-10">
+            <div class="w-full flex flex-col items-start justify-start gap-1">
+                <p class="text-sm text-neutral-800 font-medium">
+                    What's your company name?
+                </p>
+                <app-text-input [title]="" [control]="getFormControl('companyName')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            </div>
+            <div class="w-full flex flex-col items-start justify-start gap-1">
+                <p class="text-sm text-neutral-800 font-medium">
+                    When was your company established?
+                </p>
+                <app-text-input [title]="" [control]="getFormControl('yearFounded')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            </div>
+            <div class="w-full flex flex-col items-start justify-start gap-1">
+                <p class="text-sm text-neutral-800 font-medium">
+                    What's your job domain?
+                </p>
+                <app-text-input [title]="" [control]="getFormControl('jobDomain')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            </div>
+            <div class="w-full flex flex-col items-start justify-start gap-1">
+                <p class="text-sm text-neutral-800 font-medium">
+                    Where's your job location?
+                </p>
+                <app-text-input [title]="" [control]="getFormControl('jobLocation')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            </div>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-[90%] flex justify-end items-center">
+            <button type="button" (click)="onClickNext()" mat-button
+                    class="nextButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                    <span>Next</span>
+                </button>
+        </div>
+    </div>
+</div>
