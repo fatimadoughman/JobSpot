@@ -1,0 +1,39 @@
+::ng-deep{
+    
+    .box-shadox{
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    .p-selectbutton .p-button.p-highlight{
+        background: var(--accent-color) !important;
+        border-color: var(--accent-color) !important;
+    }
+
+    .continueButton {
+        @apply rounded-lg text-[15px] font-medium px-9 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        border-color: var(--accent-color) !important;
+        background-color: var(--accent-color) !important;
+        border-style: solid !important;
+        color: white !important;
+    }
+
+    .continueButton:hover {
+        background-color: white !important;
+        color: var(--accent-color) !important;
+    }
+
+    .skipButton {
+        @apply rounded-lg text-[15px] border-neutral-500 font-medium px-11 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        background-color: white !important;
+        border-style: solid !important;
+        color: var(--accent-color) !important;
+    }
+
+    .skipButton:hover {
+        background-color: var(--accent-color) !important;
+        color: white !important;
+    }
+
+}

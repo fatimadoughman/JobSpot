@@ -1,1 +1,37 @@
-<p>desired-job works!</p>
+<div class="h-full w-full flex items-center justify-center bg-neutral-200">
+    <div class="box-shadox h-[65%] w-[50%] flex flex-col items-start justify-start bg-white rounded-3xl gap-4">
+        <div class="w-full flex flex-col items-start justify-start gap-1 pl-10 pt-7">
+            <p class="text-sm text-neutral-700 font-medium">
+                <span class="text-neutral-800">3</span>
+                 of 3
+            </p>
+            <p class="text-3xl text-neutral-800 font-medium">
+                What job are you looking for?
+            </p>
+            <p class="text-base text-neutral-700 font-light">
+                This helps us match you with relevent jobs.
+            </p>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full h-[35%] flex flex-col items-start justify-center gap-5 pl-10">
+            <div class="w-full flex flex-col items-start justify-start gap-2">
+                <div class="flex flex-col gap-3 w-[90%]">
+                    <p class="text-base text-neutral-800 font-medium">
+                        Desired job title
+                    </p>
+                    <app-text-input [title]="" [placeholder]="'e.g. Cashier,cook,nurse'" [showTitleAbove]="false" [control]="getFormControl('jobTitle')" class="border border-neutral-500 rounded-lg w-[90%]"></app-text-input>
+            </div>
+        </div>
+        <mat-divider class="w-full"></mat-divider>
+        <div class="w-[90%] flex justify-between items-center pl-10">
+            <button type="button" (click)="onClickSkip()" mat-button
+                class="skipButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                <span>Skip</span>
+            </button>
+            <button type="button" (click)="onClickViewJobs()" mat-button
+                class="continueButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
+                <span>View Jobs</span>
+            </button> 
+        </div>
+    </div>
+</div>
