@@ -13,4 +13,5 @@ export enum ApplicationRoutes {
     LocationJobSeeker = 'location-job-seeker',
     MinimumPay = 'minimum-pay',
     DesiredJob = 'desired-job',
+    JobDescription='job-description'
 }

@@ -31,6 +31,16 @@ export const routes: Routes = [
                 // },
             },
             {
+              path: ApplicationRoutes.JobDescription,
+              loadComponent: () => import('./pages/job-seeker/components/find-jobs/components/job-description/components/job-description/job-description.component'
+              ).then(mod => mod.JobDescriptionComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+          },
+
+            {
                 path: ApplicationRoutes.LocationJobSeeker,
                 loadComponent: () => import('./pages/job-seeker/components/questions-job-seeker/components/location-job-seeker/location-job-seeker.component'
                 ).then(mod => mod.LocationJobSeekerComponent),
