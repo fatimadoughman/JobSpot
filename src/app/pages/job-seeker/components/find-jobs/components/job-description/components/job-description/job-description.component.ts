@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { JobInfoComponent } from '../job-info/job-info.component';
 import { CompanyOverviewComponent } from '../company-overview/company-overview.component';
 import { ApplyToJobComponent } from '../apply-to-job/apply-to-job.component';
-import { JobTitleComponent } from '../job-title/job-title.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 
 
 
@@ -12,10 +12,12 @@ import { FooterComponent } from '@root/shared/components/footer/footer.component
   templateUrl: './job-description.component.html',
   styleUrls: ['./job-description.component.css'],
   standalone:true,
-  imports:[CompanyOverviewComponent,ApplyToJobComponent,JobInfoComponent,JobTitleComponent,FooterComponent],
+  imports:[CompanyOverviewComponent,ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule],
 })
 export class JobDescriptionComponent implements OnInit {
+  applybtn(){
 
+  }
   constructor() { }
 
   ngOnInit() {
