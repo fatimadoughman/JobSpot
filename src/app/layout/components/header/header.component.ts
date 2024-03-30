@@ -25,4 +25,13 @@ export class HeaderComponent {
     this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
   }
 
+  onTabChange(event: any){
+    const activeTabIndex = event.index;
+    if (activeTabIndex) {
+      this.router.navigate([`${ApplicationRoutes.BrowseCompanies}`]);
+    } else {
+      this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+    }
+  }
+
 }
