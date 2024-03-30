@@ -14,18 +14,11 @@
 
 }
 
-.parent {
+.featuredparent {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-column-gap: 25px;
-  grid-row-gap: 25px;
+  grid-column-gap: 17px;
+  grid-row-gap: 17px;
   }
 
-.parenttwo{
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-column-gap: 35px;
-      grid-row-gap: 20px;
-
-  }
 }

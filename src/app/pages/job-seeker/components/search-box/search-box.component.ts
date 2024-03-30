@@ -20,7 +20,8 @@ export class SearchBoxComponent extends BaseComponent implements OnInit {
   @Input() description: string;
   @Input() example: string;
   @Input() placeholder:string;
-  @Input() widthunderline:number;
+  @Input() lineSrc:string;
+  @Input() lineWidth:number;
   showErrorMessage = false;
   locationOptions: {name: string}[] = [
     { name: 'Beirut' },

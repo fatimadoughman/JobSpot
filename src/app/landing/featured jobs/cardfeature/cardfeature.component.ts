@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import { Component, Input, } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
@@ -5,7 +6,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 @Component({
   selector: 'app-cardfeature',
   standalone: true,
-  imports:[],
+  imports:[NgClass],
   templateUrl: './cardfeature.component.html',
   styleUrl: './cardfeature.component.scss'
 })
@@ -15,12 +16,14 @@ export class CardfeatureComponent {
   @Input() location: string;
   @Input() description:string;
   @Input() buttons:{text:string,bgcolor:string,color:string}[];
-  recommended:boolean=false
   @Input() jobsnum:string;
+
+  recommended:boolean = true;
+
   constructor(private router: Router) { }
 
   navigateToSignUp(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+    this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
 
 }

@@ -1,7 +1,5 @@
-@if (!signup) {
-<div class="h-full w-full flex flex-col justify-start items-center">
-  <div class="h-[5%] w-full"></div>
-  <div class="flex justify-between w-[85%]">
+<div class="h-full w-full flex flex-col justify-start items-center gap-5">
+  <div class="flex justify-between w-[85%] pt-5">
       <p class="text-4xl font-bold text-neutral-800">
           Featured<span class="text-primary"> jobs</span>
       </p>
@@ -11,23 +9,10 @@
           <span class="material-icons">arrow_forward</span>
       </button>
   </div>
-  <div class="h-[10%] w-full"></div>
-  <div class="parent w-[80%] h-full">
+  <div class="featuredparent w-[80%] h-full">
       @for(card of cardfeature; track card){
-      <button type="button" mat-button>
       <app-cardfeature class="h-full w-full" [icon]="card.icon" [title]="card.title" [location]="card.location"  [description]="card.description"  [buttons]="card.buttons">
       </app-cardfeature>
-    </button>}
+    }
   </div>
-  <div class="h-[10%] w-full"></div>
 </div>
-}
-@else {
-  <div class="parenttwo w-[80%] h-[50%]">
-    @for(card of cardbrowse; track card){
-    <button type="button" mat-button>
-    <app-cardfeature class="h-[80%] w-full" [icon]="card.icon" [title]="card.title" [description]="card.description"  [buttons]="card.buttons">
-    </app-cardfeature>
-  </button>}
-</div>
-}

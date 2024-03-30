@@ -11,4 +11,62 @@ import { FeaturedJobsComponent } from '@root/landing/featured jobs/featured-jobs
 })
 export class RecommendedCompaniesComponent {
 
+  cardbrowse:{icon: string, title: string ,description:string,buttons:{text:string,bgcolor:string,color:string}[]}[] = [
+    {
+        icon:'assets/images/svg-icons/browsecompanies.svg',
+        title: 'Nomad',
+        description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+        buttons: [
+          { text: 'Bussiness Service', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+    
+        ]
+    },
+    
+    {
+      icon:'assets/images/svg-icons/browsecompanies.svg',
+      title: 'Nomad',
+      description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+      buttons: [
+        { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+    
+      ]
+    },
+    {
+      icon:'assets/images/svg-icons/browsecompanies.svg',
+      title: 'Nomad',
+      description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+      buttons: [
+        { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+    
+      ]
+    },
+    {
+      icon:'assets/images/svg-icons/browsecompanies.svg',
+      title: 'Nomad',
+      description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+      buttons: [
+        { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+    
+      ]
+    },
+    {
+      icon:'assets/images/svg-icons/browsecompanies.svg',
+      title: 'Nomad',
+      description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+      buttons: [
+        { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+    
+      ]
+    },
+    {
+      icon:'assets/images/svg-icons/browsecompanies.svg',
+      title: 'Nomad',
+      description:'Nomad is located in Paris, France. Nomad has generates $728,000 in sales (USD).',
+      buttons: [
+        { text: 'Marketing', bgcolor: 'rgb(254, 240, 207)',color:'#FFB836'},
+    
+      ]
+    }
+    ]
+
 }

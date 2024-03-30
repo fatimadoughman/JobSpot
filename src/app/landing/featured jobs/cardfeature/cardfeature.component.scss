@@ -1,12 +1,22 @@
 ::ng-deep {
-  .each{
-    border: 2px solid;
-    border-color: #e1dddd !important;
+
+.featuredcard{
+  border-radius: 10px !important;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+  background-color: white !important;
 }
+
+// .card:hover {
+//   background-color: var(--accent-color) !important;
+//   color: white !important;
+//   .title,.location,.description{
+//       color: white !important;
+//   }
+// }
+
 .fulltime{
-  @apply text-[15px]  sm:text-xs md:text-sm px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+  @apply text-[15px] px-3 py-2 flex items-center justify-center;
   border: 1px !important;
-  height: 13%;
   border-color: var(--accent-color)!important;
   background-color: white !important;
   border-style: solid !important;

@@ -1,21 +1,23 @@
 
-<div class="w-full pt-[5%] each h-full">
-  <div class="flex flex-row items-center justify-around pb-4">
-    <img src="{{ icon }}">
-@if (recommended) {
-    <button class="fulltime" (click)="navigateToSignUp()">Full Time</button>}
+<div [ngClass]="{'gap-3 px-7': !recommended}" class="featuredcard w-fit h-fit flex flex-col justify-start items-start px-6 py-5 gap-2">
+  <div class="h-[25%] w-full flex items-center justify-between">
+    <img class="h-full" src="{{ icon }}">
+    @if (!recommended) {
+      <button class="fulltime" (click)="navigateToSignUp()">Full Time</button>}
     @else {
-      <button class="jobsnum text-accent">3 Jobs</button>
+      <button class="fulltime">3 Jobs</button>
     }
   </div>
-  <div class="flex-col flex justify-start items-start pl-4">
+  <div class="flex-col flex justify-start items-start">
     <p class="text-xl font-medium tracking-wider">{{ title }}</p>
-    <div class="w-full h-[1%]"></div>
-    <p class="text-sm"><span class="text-neutral-700">{{ location }}</span></p>
+    <!-- <div class="w-full h-[1%]"></div> -->
+    @if (!recommended) {
+      <p class="text-neutral-800 text-sm">{{ location }}</p>
+    }
   </div>
-    <div class="w-full h-[4%]"> </div>
-    <p class="text-neutral-700 max-w-[250px] text-start pl-4 text-sm">{{ description }}</p>
-    <div class="flex gap-3 justify-start items-start p-5">
+    <!-- <div class="w-full h-[4%]"> </div> -->
+    <p class="text-neutral-700 max-w-[250px] text-start text-sm">{{ description }}</p>
+    <div class="flex gap-3 justify-start items-start">
        @for( button of buttons ; track button){
         <button class="rounded-full text-sm  py-1 px-3"
                 [style.background-color]="button.bgcolor"
