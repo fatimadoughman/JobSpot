@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, Input, } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
@@ -17,11 +17,10 @@ export class CardfeatureComponent {
   @Input() description:string;
   @Input() buttons:{text:string,bgcolor:string,color:string}[];
   @Input() jobsnum:string;
-
-  recommended:boolean = true;
+  @Input() recommended:boolean = false;
 
   constructor(private router: Router) { }
-
+  
   navigateToSignUp(){
     this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }

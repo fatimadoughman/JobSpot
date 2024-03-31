@@ -8,6 +8,16 @@
         height: 37px !important;
     }
 
+    .p-inputtext{
+        border: 1px solid #C6C7CB !important;
+        border-radius: 8px !important;
+        padding: 7px !important;
+    }
+    
+    .p-inputtext:enabled:focus {
+        box-shadow: 0 0 0 0.13rem var(--accent-color) !important;
+    }
+
     .nextButton {
         @apply rounded-lg text-[15px] font-medium px-12 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
         border-width: 1px !important;

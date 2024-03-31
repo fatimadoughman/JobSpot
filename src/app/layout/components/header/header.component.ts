@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { MatIconModule } from '@angular/material/icon';
 import {MatTabsModule} from '@angular/material/tabs';
@@ -10,7 +10,7 @@ import {MatTabsModule} from '@angular/material/tabs';
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [MatToolbarModule, MatIconModule,MatTabsModule]
+  imports: [MatToolbarModule, MatIconModule,MatTabsModule,RouterModule]
 })
 export class HeaderComponent {
  auth:boolean=true;
@@ -18,11 +18,11 @@ export class HeaderComponent {
   constructor(private router: Router) { }
 
   Login(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.Login}`]);
+    this.router.navigate([`${ApplicationRoutes.Login}`]);
   }
 
   signUp(){
-    this.router.navigate([`${ApplicationRoutes.Auth}/${ApplicationRoutes.SignUp}`]);
+    this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
 
   onTabChange(event: any){

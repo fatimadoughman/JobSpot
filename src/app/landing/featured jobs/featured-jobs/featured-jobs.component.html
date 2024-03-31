@@ -11,7 +11,7 @@
   </div>
   <div class="featuredparent w-[80%] h-full">
       @for(card of cardfeature; track card){
-      <app-cardfeature class="h-full w-full" [icon]="card.icon" [title]="card.title" [location]="card.location"  [description]="card.description"  [buttons]="card.buttons">
+      <app-cardfeature class="h-full w-full" [recommended]="false" [icon]="card.icon" [title]="card.title" [location]="card.location"  [description]="card.description"  [buttons]="card.buttons">
       </app-cardfeature>
     }
   </div>

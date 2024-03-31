@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl } from '@angular/forms';
+import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { Router } from '@angular/router';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
@@ -10,11 +10,12 @@ import { AdditionalInfoFormGroupService } from '../../form-groups/additional-inf
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
+import { InputTextareaModule } from 'primeng/inputtextarea';
 
 @Component({
   selector: 'app-additional-info',
   standalone: true,
-  imports: [MatDividerModule, TextInputComponent, AsyncPipe],
+  imports: [MatDividerModule, TextInputComponent, AsyncPipe, ReactiveFormsModule, InputTextareaModule],
   templateUrl: './additional-info.component.html',
   styleUrl: './additional-info.component.scss'
 })

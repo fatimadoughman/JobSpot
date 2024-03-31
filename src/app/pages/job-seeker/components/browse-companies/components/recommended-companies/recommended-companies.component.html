@@ -21,7 +21,7 @@
   <div class="parent w-[75%] h-[80%]">
     @for(card of cardbrowse; track card){
       <button type="button" mat-button>
-      <app-cardfeature class="h-full w-full" [icon]="card.icon" [title]="card.title" [description]="card.description"  [buttons]="card.buttons">
+      <app-cardfeature class="h-full w-full" [recommended]="true" [icon]="card.icon" [title]="card.title" [description]="card.description"  [buttons]="card.buttons">
       </app-cardfeature>
     </button>}
   </div>
