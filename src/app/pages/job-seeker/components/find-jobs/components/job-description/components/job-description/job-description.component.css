@@ -1,5 +1,5 @@
 .applybtn {
-  @apply text-lg font-medium  px-12 py-3 xxl:px-6 xxl:py-2 flex items-center justify-center;
+  @apply text-lg font-medium  px-12 py-2 xxl:px-6 xxl:py-2 flex items-center justify-center;
   border-width: 2px !important;
   border-color: var(--accent-color) !important;
   background-color: var(--accent-color) !important;
