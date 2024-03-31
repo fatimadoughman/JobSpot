@@ -12,8 +12,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
   styleUrl: './featured-jobs.component.scss'
 })
 export class FeaturedJobsComponent {
-
-
+  
   cardfeature:{icon: string, title: string, location:string ,description:string,buttons:{text:string,bgcolor:string,color:string}[]}[] = [
     {
     icon:'assets/images/feature-logo-card/emailmar1.svg',

@@ -1,5 +1,4 @@
-::ng-
-deep{
+::ng-deep{
   .fulltime{
     @apply text-[15px] font-medium sm:text-xs md:text-sm px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
     border-width: 1px !important;
@@ -15,10 +14,11 @@ deep{
 
 }
 
-.parent {
+.featuredparent {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-column-gap: 25px;
-  grid-row-gap: 25px;
+  grid-column-gap: 17px;
+  grid-row-gap: 17px;
   }
+
 }
