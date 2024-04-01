@@ -15,4 +15,5 @@ export enum ApplicationRoutes {
     DesiredJob = 'desired-job',
     JobDescription='job-description',
     ApplyToJob='apply-to-job',
+    OnlinePresence = 'online-presence'
 }

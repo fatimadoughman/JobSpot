@@ -35,9 +35,9 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   ];
   benefitOptions: {label: string, value: string}[] = [
     { label: 'Health insurance', value: 'Health insurance' },
-    { label: 'Life insurance', value: 'Life insurance' },
-    { label: 'Dental/Vision insurance', value: 'Dental/Vision insurance' },
-    { label: 'Retirement/401(K)', value: 'Retirement/401(K)' }
+    { label: 'Team summits', value: 'Team summits' },
+    { label: 'Commuter benefits', value: 'Commuter benefits' },
+    { label: 'Performance bonus', value: 'Performance bonus' }
   ];
 
   constructor(private router: Router,

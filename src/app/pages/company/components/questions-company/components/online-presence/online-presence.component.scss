@@ -1,0 +1,73 @@
+::ng-deep{
+    
+    .box-shadox{
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    .mat-mdc-text-field-wrapper{
+        height: 37px !important;
+    }
+
+    .material-icons.attach {
+        @apply ml-1 sm:ml-0;
+        font-size: 30px !important;
+        color: var(--accent-color) !important;
+        transform: rotate(-45deg);
+    }
+
+    .p-checkbox .p-checkbox-box{
+        height: 20px !important;
+        width: 20px !important;
+        border: 1px solid #C6C7CB !important;
+    }
+
+    .p-checkbox .p-checkbox-box.p-highlight{
+        background: var(--accent-color) !important;
+    }
+
+    .nextButton {
+        @apply rounded-lg text-[15px] font-medium px-12 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        border-color: var(--accent-color) !important;
+        background-color: var(--accent-color) !important;
+        border-style: solid !important;
+        color: white !important;
+    }
+
+    .nextButton:hover {
+        background-color: white !important;
+        color: var(--accent-color) !important;
+    }
+
+    .backButton {
+        @apply rounded-lg text-[15px] border-neutral-500 font-medium px-12 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        border-width: 1px !important;
+        background-color: white !important;
+        border-style: solid !important;
+        color: var(--accent-color) !important;
+    }
+
+    .backButton:hover {
+        background-color: var(--accent-color) !important;
+        color: white !important;
+    }
+
+    .attachButton {
+        @apply rounded-lg text-[15px] border-neutral-500 font-medium px-6 py-2 flex items-center justify-center;
+        border-width: 1px !important;
+        background-color: #F8F8FD !important;
+        border-style: dashed !important;
+        border-color: var(--accent-color) !important;
+        color: #707070 !important;
+    }
+
+    .attachButton:hover {
+        background-color: var(--accent-color) !important;
+        color: white !important;
+        .material-icons{
+            color: rgba(255, 255, 255, 0.925) !important;
+        }
+    }
+
+
+}
