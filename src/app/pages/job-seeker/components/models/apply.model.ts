@@ -3,7 +3,7 @@ export interface ApplyToJob {
   fullname:string,
   phonenb:string,
   prevjob:string,
-  linkdin:string,
+  linkedin:string,
   facebook:string,
   coverletter:string,
   }

@@ -5,13 +5,14 @@ import { BaseComponent } from '@root/shared/components/base-component/base-compo
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApllyToJobFormGroupService } from '../../../../form-groups/apply-to-job-form-group.service';
 import { ReactiveFormsModule } from '@angular/forms';
+import { InputTextareaModule } from 'primeng/inputtextarea';
 
 @Component({
   selector: 'app-apply-to-job',
   templateUrl: './apply-to-job.component.html',
   standalone:true,
-  styleUrls: ['./apply-to-job.component.css'],
-  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule]
+  styleUrls: ['./apply-to-job.component.scss'],
+  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule]
 })
 export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   fg:FormGroup;

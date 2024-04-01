@@ -10,14 +10,14 @@ import { ButtonModule } from 'primeng/button';
 @Component({
   selector: 'app-job-description',
   templateUrl: './job-description.component.html',
-  styleUrls: ['./job-description.component.css'],
+  styleUrls: ['./job-description.component.scss'],
   standalone:true,
   imports:[ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule,DialogModule,ButtonModule],
 })
 export class JobDescriptionComponent implements OnInit {
 
   constructor() { }
-  visible: boolean = true;
+  visible: boolean = false;
   applybtn(){
 
       this.visible = true;
