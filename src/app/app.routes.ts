@@ -34,10 +34,17 @@ export const routes: Routes = [
               path: ApplicationRoutes.JobDescription,
               loadComponent: () => import('./pages/job-seeker/components/find-jobs/components/job-description/components/job-description/job-description.component'
               ).then(mod => mod.JobDescriptionComponent),
+              children: [
+               {
+                   path: ApplicationRoutes.ApplyToJob,
+                   loadComponent: () => import('./pages/job-seeker/components/find-jobs/components/job-description/components/apply-to-job/apply-to-job.component'
+                    ).then(mod => mod.ApplyToJobComponent)
+               },]
               // canActivate: [AuthenticationGuard],
               // data: {
               //     permission: Permission.CanAccessServicesManagement
               // },
+
           },
 
             {
