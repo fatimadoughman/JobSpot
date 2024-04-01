@@ -43,7 +43,7 @@ export class AdditionalInfoComponent extends BaseComponent implements OnInit {
 
   onClickNext() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.PayAndBenefits}`]);
+      this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
     } else {
       this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;

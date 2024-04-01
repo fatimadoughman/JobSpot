@@ -11,6 +11,14 @@ export interface PayAndBenefits {
     benefits: string;
 }
 
+export interface OnlinePresence {
+    logo: File;
+    images :File[];
+    linkedIn: string;
+    facebook: string;
+    others: string;
+}
+
 export interface AdditionalInfo {
     companySize: string;
     website: string;

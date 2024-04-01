@@ -94,6 +94,15 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
+            {
+                path: ApplicationRoutes.OnlinePresence,
+                loadComponent: () => import('./pages/company/components/questions-company/components/online-presence/online-presence.component'
+                ).then(mod => mod.OnlinePresenceComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
         ]
     },
     {

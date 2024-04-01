@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { SearchBox } from '../../models/search-box.model';
+import { SearchBox } from '../../../models/search-box.model';
 
 @Injectable({
   providedIn: 'root'
