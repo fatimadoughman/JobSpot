@@ -3,9 +3,8 @@ import { ApplyToJobComponent } from '../apply-to-job/apply-to-job.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { Router } from '@angular/router';
-
+import { DialogModule } from 'primeng/dialog';
+import { ButtonModule } from 'primeng/button';
 
 
 @Component({
@@ -13,18 +12,20 @@ import { Router } from '@angular/router';
   templateUrl: './job-description.component.html',
   styleUrls: ['./job-description.component.css'],
   standalone:true,
-  imports:[ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule],
+  imports:[ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule,DialogModule,ButtonModule],
 })
 export class JobDescriptionComponent implements OnInit {
 
-  constructor(private router:Router) { }
-
+  constructor() { }
+  visible: boolean = true;
   applybtn(){
-    this.router.navigate([`${ApplicationRoutes.Login}`]);
 
+      this.visible = true;
   }
 
   ngOnInit() {
   }
+  }
 
-}
+
+

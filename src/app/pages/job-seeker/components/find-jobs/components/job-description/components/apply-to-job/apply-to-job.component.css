@@ -1,0 +1,41 @@
+
+  .p-inputtext{
+  border: 1px solid #C6C7CB !important;
+  border-radius: 8px !important;
+  padding: 7px !important;
+}
+
+.p-inputtext:enabled:focus {
+  box-shadow: 0 0 0 0.13rem var(--accent-color) !important;}
+
+  .material-icons.attach {
+    @apply ml-1 sm:ml-0;
+    font-size: 30px !important;
+    color: var(--accent-color) !important;
+    transform: rotate(-45deg);
+  }
+.attachButton {
+  @apply rounded-lg text-[15px] border-neutral-500 font-medium px-6 py-2 flex items-center justify-center;
+  border-width: 1px !important;
+  background-color: #F8F8FD !important;
+  border-style: dashed !important;
+  border-color: var(--accent-color) !important;
+  color: #707070 !important;
+}
+.submitapp{
+  @apply  text-[15px] border-neutral-500 font-medium px-6 py-2 flex items-center justify-center;;
+    background-color: var(--accent-color) !important;
+    color: white !important;
+    border: 2px solid white !important}
+
+
+ .submitapp:hover {
+      background-color:white !important;
+      color: var(--accent-color) !important;
+      border: 2px solid var(--accent-color) !important}
+span{
+  color: var(--accent-color);
+}
+.p-dialog .p-dialog-header {
+  padding:  0rem !important;
+}

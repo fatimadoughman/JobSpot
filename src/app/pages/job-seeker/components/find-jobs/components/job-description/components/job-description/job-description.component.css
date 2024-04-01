@@ -40,12 +40,11 @@
 .catorangbtn{
   color: orange;
   @apply text-sm  px-4 py-1 xxl:px-2 xxl:py-1 flex items-center justify-center;
-background-color: rgb(255, 242, 219);
+  background-color: rgb(255, 242, 219);
   border-style: solid !important;
   border-radius: 5% !important;
   border:none !important;
 }
 .amountbtn{
-  color: orange;
-}
+  color: orange;}
 

@@ -31,8 +31,6 @@ export class SearchBoxComponent extends BaseComponent implements OnInit {
     { name: 'Beirut,Ashrafeye' }
   ];
 
-
-
   constructor(private searchBoxFormGroupService: SearchBoxFormGroupService,
     private cdr: ChangeDetectorRef) {
     super();
@@ -53,7 +51,7 @@ onClickSearch() {
   } else {
     this.showErrorMessage = true;
     this.cdr.detectChanges();
-    
+
   }
 }
 }

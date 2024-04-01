@@ -8,7 +8,7 @@
     }
 
     .mat-mdc-form-field-appearance-standard.mat-mdc-form-field-flex {
-        padding-top: 0em !important;
+        padding-top: 0rem !important;
     }
 
     .mat-mdc-form-field-subscript-wrapper {
@@ -23,4 +23,12 @@
         background-color: transparent !important;
     }
 
+    .mat-mdc-form-field-infix {
+      min-height:9% !important;
+      padding-bottom: 2% !important;
+
+}
+    .mat-label {
+     font-size:15% !important
+}
 }
