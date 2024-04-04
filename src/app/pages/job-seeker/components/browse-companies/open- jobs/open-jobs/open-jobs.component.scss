@@ -1,0 +1,20 @@
+.showButton {
+  @apply text-[15px] font-medium sm:text-xs md:text-sm px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+
+  border-style: solid !important;
+  color: var(--accent-color) !important;
+}
+
+.showButton:hover {
+  background-color: var(--accent-color) !important;
+  color: white !important;
+  .material-icons {
+      color: white !important;
+  }
+}
+.openjobparent {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-column-gap: 17px;
+  grid-row-gap: 17px;
+  }

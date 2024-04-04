@@ -5,6 +5,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
+import { CompanyProfileComponent } from '@root/pages/job-seeker/components/browse-companies/components/company profile/company-profile/company-profile.component';
 
 
 @Component({
@@ -12,10 +13,10 @@ import { ButtonModule } from 'primeng/button';
   templateUrl: './job-description.component.html',
   styleUrls: ['./job-description.component.scss'],
   standalone:true,
-  imports:[ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule,DialogModule,ButtonModule],
+  imports:[ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule,DialogModule,ButtonModule,CompanyProfileComponent],
 })
 export class JobDescriptionComponent implements OnInit {
-
+  company:boolean=true
   constructor() { }
   visible: boolean = false;
   applybtn(){

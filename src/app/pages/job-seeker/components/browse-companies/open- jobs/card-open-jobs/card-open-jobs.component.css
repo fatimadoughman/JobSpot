@@ -1,0 +1,28 @@
+
+.material-icons.card-icons {
+  @apply ml-1 sm:ml-0;
+  font-size: 45px !important;
+  color: var(--accent-color) !important;
+}
+
+.title,.jobsAvailable{
+  color: #333333 !important;
+}
+
+.material-icons.jobs {
+  @apply ml-1 sm:ml-0;
+  font-size: 18px !important;
+  color: #333333 !important;
+}
+
+.card{
+  border-radius: 10px !important;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.24) 0px 1px 2px;
+  background-color: white !important;
+}
+.vertical-divider {
+  width: 1px;
+  height: 20px; /* Adjust the height as needed */
+  background-color: #ccc; /* Adjust the color as needed */
+  margin: 0 8px; /* Adjust the margin as needed */
+}
