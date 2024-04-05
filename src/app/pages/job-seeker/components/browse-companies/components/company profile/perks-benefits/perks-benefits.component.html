@@ -3,31 +3,13 @@
     <p class="text-3xl font-semibold tracking-wider">Perks & Benefits</p>
     <p class="text-neutral-700">This job comes with several perks and benefits</p>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full h-[80%]">
+      @for(card of perks; track card){
       <div class="bg-white rounded-lg shadow-md p-6">
-        <img src="assets\images\svg-icons\fullhealth.svg" class="w-12 h-12" alt="Full Healthcare">
-        <h3 class="text-xl font-semibold">Full Healthcare</h3>
-        <p class="text-neutral-700">We believe in thriving communities and that starts with our team being happy and healthy.</p>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-6">
-        <img src="assets\images\svg-icons\teamsummits.svg" class="w-12 h-12" alt="Team Summits">
-        <h3 class="text-xl font-semibold">Team Summits</h3>
-        <p class="text-neutral-700">Every 6 months we have a full team summit where we have fun, reflect, and plan for the upcoming quarter.</p>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-6">
-        <img src="assets\images\svg-icons\commuterbenefits.svg" class="w-12 h-12" alt="Commuter Benefits">
-        <h3 class="text-xl font-semibold">Commuter Benefits</h3>
-        <p class="text-neutral-700">We believe in thriving communities and that starts with our team being happy and healthy.</p>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-6">
-        <img src="assets\images\svg-icons\performance.svg" class="w-12 h-12" alt="Performance Bonus">
-        <h3 class="text-xl font-semibold">Performance Bonus</h3>
-        <p class="text-neutral-700">We believe in thriving communities and that starts with our team being happy and healthy.</p>
-      </div>
-      <div class="bg-white rounded-lg shadow-md p-6">
-        <img src="assets\images\svg-icons\performance.svg" class="w-12 h-12" alt="Performance Bonus">
-        <h3 class="text-xl font-semibold">Others</h3>
-        <p class="text-neutral-700">We believe in thriving communities and that starts with our team being happy and healthy.</p>
-      </div>
+        <img src="{{card.icon}}" class="w-12 h-12" alt="Full Healthcare">
+        <h3 class="text-xl font-semibold">{{card.title}}</h3>
+        <p class="text-neutral-700">{{card.description}}</p>
+      </div>}
+
     </div>
   </div>
 </div>
