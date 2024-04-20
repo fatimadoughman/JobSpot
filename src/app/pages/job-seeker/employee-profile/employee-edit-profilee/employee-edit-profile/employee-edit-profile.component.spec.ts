@@ -3,21 +3,21 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
 
-import { ComponentsComponent } from './components.component';
+import { EmployeeEditProfileComponent } from './employee-edit-profile.component';
 
-describe('ComponentsComponent', () => {
-  let component: ComponentsComponent;
-  let fixture: ComponentFixture<ComponentsComponent>;
+describe('EmployeeEditProfileComponent', () => {
+  let component: EmployeeEditProfileComponent;
+  let fixture: ComponentFixture<EmployeeEditProfileComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ComponentsComponent ]
+      declarations: [ EmployeeEditProfileComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ComponentsComponent);
+    fixture = TestBed.createComponent(EmployeeEditProfileComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

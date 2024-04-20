@@ -31,6 +31,42 @@ export const routes: Routes = [
                 // },
             },
             {
+              path: ApplicationRoutes.EmployeeProfile,
+              loadComponent: () => import('./pages/job-seeker/employee-profile/employee-profile/employee-profile.component'
+              ).then(mod => mod.EmployeeProfileComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
+              path: ApplicationRoutes.EmployeeEditProfile,
+              loadComponent: () => import('./pages/job-seeker/employee-profile/employee-edit-profilee/employee-edit-profile/employee-edit-profile.component'
+              ).then(mod => mod.EmployeeEditProfileComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
+              path: ApplicationRoutes.Qualification,
+              loadComponent: () => import('./pages/job-seeker/employee-profile//employee-edit-profilee/qualification/qualification.component'
+              ).then(mod => mod.QualificationComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
+              path: ApplicationRoutes.JobPreference,
+              loadComponent: () => import('./pages/job-seeker/employee-profile//employee-edit-profilee/job-preference/job-preference.component'
+              ).then(mod => mod.JobPreferenceComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
               path: ApplicationRoutes.JobDescription,
               loadComponent: () => import('./pages/job-seeker/components/find-jobs/components/job-description/components/job-description/job-description.component'
               ).then(mod => mod.JobDescriptionComponent),
@@ -110,7 +146,9 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
+
         ]
+
     },
     {
         path: ApplicationRoutes.SignUp,

@@ -1,0 +1,18 @@
+
+.resumebtn{
+  @apply text-lg font-medium px-2 py-3 xxl:px-6  w-[50%] xxl:py-5 flex items-center justify-center;
+  border-width: 1px !important;
+  border-color:  rgb(201, 201, 201) !important;
+  background-color:white!important;
+  border-style: solid !important;
+  color:  var(--accent-color) !important;
+  border-radius: 10px;
+}
+
+.resumebtn:hover {
+  background-color:var(--accent-color)  !important;
+  color: white !important;
+}
+
+
+

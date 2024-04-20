@@ -1,5 +1,5 @@
 export enum ApplicationRoutes {
-  Empty = '',
+    Empty = '',
     Auth = 'auth',
     Login = 'login',
     SignUp = 'sign-up',
@@ -15,5 +15,9 @@ export enum ApplicationRoutes {
     DesiredJob = 'desired-job',
     JobDescription='job-description',
     ApplyToJob='apply-to-job',
-    OnlinePresence = 'online-presence'
+    OnlinePresence = 'online-presence',
+    EmployeeProfile='employee-profile',
+    EmployeeEditProfile='employee-edit-profile',
+    Qualification='qualification',
+    JobPreference='job-preference'
 }
