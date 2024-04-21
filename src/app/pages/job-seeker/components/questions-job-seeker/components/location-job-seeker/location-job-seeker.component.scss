@@ -4,6 +4,14 @@
         box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
     }
 
+    .mat-mdc-form-field-infix {
+        margin-top: 5px !important;
+    }
+
+    .p-component{
+        height: 44.94px !important;
+    }
+
     .p-selectbutton .p-button.p-highlight{
         background: var(--accent-color) !important;
         border-color: var(--accent-color) !important;

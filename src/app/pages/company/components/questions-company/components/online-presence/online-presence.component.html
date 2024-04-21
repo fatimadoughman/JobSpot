@@ -19,25 +19,67 @@
                     <p class="text-base text-neutral-800 font-medium">
                         Attach your company logo
                     </p>
-                    <button type="button" mat-button
-                    class="attachButton flex justify-around items-center gap-2">
-                    <span class="material-icons attach">
-                        attachment
+                    @if(uploadedLogo){
+                        <div class="relative flex gap-1 max-w-[200px] justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-max">
+                        <span class="material-icons">
+                            image
                         </span>
-                    <span>Attach Logo</span>
-                </button>
+                        <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{uploadedLogo.name}}</div>
+                        <button (click)="displayImage(logoLink)">    
+                            <mat-icon class="preview-icon">fullscreen</mat-icon>
+                        </button>
+                        <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedLogo()">
+                            <span class="material-icons delete-icon">
+                                close
+                            </span>
+                        </button>
+                    </div>
+                        } @else {
+                            <button (click)="logoInputEle.click()" type="button" mat-button
+                        class="attachButton flex justify-around items-center gap-2">
+                        <span class="material-icons attach">
+                            attachment
+                            </span>
+                        <span>Attach Logo</span>
+                    </button>}
+                    <form [formGroup]="fg">
+                        <div class="hidden-file-uploader">
+                            <input (change)="onLogoUploaded($event)" formControlName="logo" [accept]="imageExtensions" #logoInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+                        </div>
+                    </form>
                 </div>
                 <div class="w-full flex flex-col items-start justify-start gap-1">
                     <p class="text-base text-neutral-800 font-medium">
-                        Share company-related images
+                        Share a company-related image
                     </p>
-                    <button type="button" mat-button
-                    class="attachButton flex justify-around items-center gap-2">
-                    <span class="material-icons attach">
-                        attachment
+                    @if(uploadedImage){
+                        <div class="relative flex gap-1 max-w-[200px] justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-max">
+                        <span class="material-icons">
+                            image
                         </span>
-                    <span>Attach Images</span>
-                </button>
+                        <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{uploadedImage.name}}</div>
+                        <button (click)="displayImage(imageLink)">    
+                            <mat-icon class="preview-icon">fullscreen</mat-icon>
+                        </button>
+                        <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
+                            <span class="material-icons delete-icon">
+                                close
+                            </span>
+                        </button>
+                    </div>
+                        } @else {
+                            <button (click)="imageInputEle.click()" type="button" mat-button
+                        class="attachButton flex justify-around items-center gap-2">
+                        <span class="material-icons attach">
+                            attachment
+                            </span>
+                        <span>Attach Image</span>
+                    </button>}
+                    <form [formGroup]="fg">
+                        <div class="hidden-file-uploader">
+                            <input (change)="onImageUploaded($event)" formControlName="images" [accept]="imageExtensions" #imageInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+                        </div>
+                    </form>
                 </div>
             </div>
             <div class="w-full flex flex-col items-start justify-start gap-2">
@@ -51,7 +93,7 @@
                     <label for="others" class="text-sm text-neutral-700 font-light">Others</label>
                 </div>
                 @if (isOthers){
-                    <app-text-input [title]="'Other Links'" [control]="getFormControl('others')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg"></app-text-input>
+                    <app-text-input [title]="" [control]="getFormControl('others')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[45%]"></app-text-input>
                 }
             </div>
         </div>

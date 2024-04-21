@@ -72,7 +72,7 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   }
 
   onClickBack(){
-    this.router.navigate([`${ApplicationRoutes.AdditionalInfo}`]);
+    this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
   }
 
 }

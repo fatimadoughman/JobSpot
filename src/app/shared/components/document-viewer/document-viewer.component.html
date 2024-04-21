@@ -1,0 +1,8 @@
+<div class="relative h-full w-full">
+    <button type="button" class="absolute bg-[#515151] shadow-lg p-2 h-[40px] w-[40px] rounded-full z-40 top-4 right-4" mat-dialog-close>
+        <mat-icon>fullscreen_exit</mat-icon>
+    </button>
+    <div (keyup)="onKeyUp($event)">
+        <pdf-viewer [src]="document" [render-text]="true" [original-size]="true" style="height: 100vh"></pdf-viewer>
+    </div>
+</div>

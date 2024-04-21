@@ -1,0 +1,11 @@
+::ng-deep {
+    img,
+    .ngxImageZoomContainer {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .cdk-global-overlay-wrapper {
+        justify-content: center !important;
+    }
+}
