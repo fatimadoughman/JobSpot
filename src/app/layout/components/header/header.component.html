@@ -1,11 +1,11 @@
 <mat-toolbar color="white" class="border-[1px] bg-white border-[#00000029] border-solid">
     <mat-toolbar-row>
-           @if(!auth){ <div routerLink="/" class="flex w-1/2 h-full items-center justify-start gap-2 cursor-pointer">
+           @if(!auth){ <div routerLink="/" class="pl-[4%] flex w-1/2 h-full items-center justify-start gap-2 cursor-pointer">
                 <img src="assets/images/svg-icons/JobSpot-icon.svg" alt="" class="h-[55%]">
                 <img src="assets/images/svg-icons/JobSpot.svg" alt="" class="mt-1">
             </div>
 
-                <div class="flex w-1/2 h-full items-center justify-end gap-2">
+                <div class="flex w-1/2 h-full items-center justify-end gap-2 pr-[4%]">
                 <button type="button" (click)="Login()" mat-button
                     class="loginButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
                     <span>Login</span>

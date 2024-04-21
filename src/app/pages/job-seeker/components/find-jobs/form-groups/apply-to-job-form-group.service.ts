@@ -16,9 +16,8 @@ getFormGroup(): FormGroup {
     prevjob: new FormControl(null,),
     linkedin: new FormControl(null),
     facebook: new FormControl(null),
-    coverletter:new FormControl(null),
-
-
+    coverletter: new FormControl(null),
+    resume: new FormControl(null),
   });
 }
 
@@ -26,12 +25,12 @@ getValueFromFormGroup(fg: FormGroup):ApplyToJob {
   return {
     email: fg.controls.email.value,
     fullname:fg.controls.fullname.value,
-    phonenb:fg.controls.fullname.value,
-    prevjob:fg.controls.fullname.value,
-    linkedin:fg.controls.fullname.value,
-    facebook:fg.controls.fullname.value,
+    phonenb:fg.controls.phonenb.value,
+    prevjob:fg.controls.prevjob.value,
+    linkedin:fg.controls.linkedin.value,
+    facebook:fg.controls.facebook.value,
     coverletter:fg.controls.coverletter.value,
-
+    resume: fg.controls.resume.value,
   };
 }
 
