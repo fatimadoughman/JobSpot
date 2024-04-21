@@ -29,16 +29,37 @@
               <p class="font-semibold text-black">
                 Attach your resume
               </p>
-              <button type="button" mat-button
-              class="attachButton flex justify-around items-center gap-2">
-              <span class="material-icons attach">
-                  attachment
-                  </span>
-              <span>Attach Resume</span>
-          </button>
+              @if(uploadedFile){
+                <div class="relative flex gap-1 max-w-[200px] justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-max">
+                <span class="material-icons file">
+                    description
+                </span>
+                <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{fileName}}</div>
+                <button (click)="displayFile()">    
+                    <mat-icon class="preview-icon">fullscreen</mat-icon>
+                </button>
+                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
+                    <span class="material-icons delete-icon">
+                        close
+                    </span>
+                </button>
+            </div>
+                } @else {
+                    <button (click)="fileInputEle.click()" type="button" mat-button
+                class="attachButton flex justify-around items-center gap-2">
+                <span class="material-icons attach">
+                    attachment
+                    </span>
+                <span>Attach Resume</span>
+            </button>}
+            <form [formGroup]="fg">
+                <div class="hidden-file-uploader">
+                    <input (change)="onFileUploaded($event)" formControlName="resume" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+                </div>
+            </form>
             </div>
             <mat-divider class="w-full"></mat-divider>
-            <button class="submitapp">Submit Application</button>
+            <button class="submitapp" (click)="onClickSubmit()">Submit Application</button>
            <p class="text-neutral-700 text-sm pb-5">By sending the request you can confirm that you accept our <span>Terms of Service</span> and <span>Privacy Policy</span>  </p>
         </form>
 

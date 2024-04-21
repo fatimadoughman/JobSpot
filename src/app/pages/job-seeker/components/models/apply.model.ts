@@ -6,4 +6,5 @@ export interface ApplyToJob {
   linkedin:string,
   facebook:string,
   coverletter:string,
+  resume: File
   }

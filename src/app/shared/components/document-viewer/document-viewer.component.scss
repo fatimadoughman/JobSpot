@@ -1,0 +1,17 @@
+:host ::ng-deep {
+    .ng2-pdf-viewer-container {
+        overflow-x: hidden !important;
+    }
+    .pdfViewer.removePageBorders .page {
+        margin: 0 80px 0px !important;
+        overflow-x: hidden !important;
+    }
+
+    .cdk-global-overlay-wrapper {
+        justify-content: center !important;
+    }
+
+    .mdc-dialog__surface {
+        overflow-x: hidden !important;
+    }
+}

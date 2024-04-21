@@ -13,7 +13,7 @@ export class LocationJobSeekerFormGroupService {
         return new FormGroup({
             city: new FormControl(null, [Validators.required]),
             postalCode: new FormControl(null),
-            likeRemote: new FormControl(null),
+            likeRemote: new FormControl('Yes'),
         });
     }
 

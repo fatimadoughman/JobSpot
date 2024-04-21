@@ -33,9 +33,9 @@
       background-color:white !important;
       color: var(--accent-color) !important;
       border: 2px solid var(--accent-color) !important}
-span{
-  color: var(--accent-color);
-}
+// span{
+//   color: var(--accent-color);
+// }
 .p-dialog .p-dialog-header {
   padding:  0rem !important;
 }
@@ -47,4 +47,18 @@ span{
 
 .p-inputtext:enabled:focus {
   box-shadow: 0 0 0 0.13rem var(--accent-color) !important;
+}
+
+.preview-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+}
+
+.delete-icon {
+  font-size: 12px;
+  color: var(--accent-color) !important;
 }

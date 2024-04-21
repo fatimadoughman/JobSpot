@@ -1,0 +1,10 @@
+<div (keyup)="onKeyUp($event)" class="h-full w-full relative">
+    <div [style.background-image]="'url('+ imageSrc+ ')'"
+        class="w-full bg-contain relative bg-no-repeat bg-center shadow-md h-full">
+        <button type="button"
+            class="absolute bg-[#515151] shadow-lg p-2 h-[40px] w-[40px] rounded-full z-40 bottom-3 right-3"
+            mat-dialog-close>
+            <mat-icon>fullscreen_exit</mat-icon>
+        </button>
+    </div>
+</div>
