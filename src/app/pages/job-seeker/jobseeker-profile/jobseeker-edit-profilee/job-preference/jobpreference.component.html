@@ -1,0 +1,27 @@
+<div class="w-full h-full justify-center flex">
+  <div class="w-[40%] h-full p-2">
+    <button (click)="returntoprofile()" class="profilebtn"><mat-icon>arrow_back</mat-icon> Profile</button>
+    <div class="w-full h-[3%]"></div>
+    <div class="flex flex-col gap-4">
+    <p class="text-3xl font-semibold tracking-wider">Job preferences</p>
+    <p class="text-neutral-700  ">Tell us the job details you’re interested in to get better recommendations across Indeed.</p>
+    <p class="text-neutral-700">Employers may see these preferences when your resume is set to searchable.</p>
+    <mat-divider></mat-divider>
+  </div>
+  <div class="w-full h-[3%]"></div>
+  <div class="flex flex-col gap-4">
+     <app-jobtypes class="flex"></app-jobtypes>
+      <mat-divider></mat-divider>
+      <app-jobtitles></app-jobtitles>
+      <mat-divider></mat-divider>
+      <app-schedule class="flex"></app-schedule>
+     <mat-divider></mat-divider>
+     <app-minpay class="flex"></app-minpay>
+     <mat-divider></mat-divider>
+      <div class="w-full h-[5%]"></div>
+      <div class="flex justify-center">
+        <p class="text-neutral-800 text-sm">©2024 Indeed - Cookies, Privacy and Terms - Your Privacy Choices</p>
+      </div>
+
+  </div>
+</div>

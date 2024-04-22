@@ -1,0 +1,52 @@
+<div class="h-full w-full flex items-center justify-center p-4">
+<div class=" w-[40%] h-full ">
+
+  <div class="flex justify-between items-center ">
+    <p class="text-4xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
+    <img src="assets\images\feature-logo-card\emailmar2.svg" class="w-[15%] rounded-full">
+  </div>
+  <div class="w-full h-[5%]"></div>
+
+<div class="flex justify-between items-center cursor-pointer hover:bg-neutral-100 hover:rounded-xl" (click)="editinfo()">
+  <div class=" flex flex-col justify-start gap-2">
+   <p class="items-center flex gap-2 text-neutral-700"><mat-icon>mail</mat-icon >fatimadoughman710&#64;gmail.com </p>
+   <p class="items-center flex gap-2 text-neutral-700" ><mat-icon>phone</mat-icon> 76382904</p>
+   <p class="items-center flex gap-2 text-neutral-700"><mat-icon>location_on</mat-icon> Lebanon - Nabatieh</p>
+  </div>
+  <span class="material-symbols-outlined font-bold w-[10%]">chevron_right</span>
+ </div>
+ <div class="w-full h-[5%]"></div>
+
+ <div class="flex flex-col gap-3">
+  <p class="text-2xl font-medium">Resume</p>
+<div class="gap-5 flex">
+  <button class="resumebtn">Upload Resume</button>
+  <button class="resumebtn">Build an JobSpot Resume</button></div>
+  <p class="text-neutral-700">By continuing, you agree to receive job opportunities from JobSpot.</p>
+ </div>
+
+ <!-- <div class="w-full border border-neutral-500 flex items-center rounded-lg">
+  <img src="assets\images\svg-icons\image.png" >
+  <p class="text-xl font-medium">mycv.pdf</p>
+</div> -->
+
+<div class="w-full h-[7%]"></div>
+<div class=" flex flex-col h-[60%] w-full">
+  <p class="text-xl font-semibold tracking-wide">Improve your job matches</p>
+  <div class="w-full h-[10%]"></div>
+  @for (card of cardimprove; track card) {
+    <mat-divider ></mat-divider>
+    <div class="cursor-pointer hover:bg-neutral-100 h-[30%] items-center flex w-full justify-between" (click)="gotoPath(card.path)">
+      <div class="flex flex-col">
+      <p class=" font-medium text-lg">{{card.title}}</p>
+      <p class="text-neutral-700 text-sm">{{ card.desc}}</p>
+      </div>
+      <span class="material-symbols-outlined font-bold w-[10%] justify-end">chevron_right</span>
+    </div>
+  }
+</div>
+<mat-divider></mat-divider>
+<div class="w-full h-[5%]"></div>
+<div class="flex justify-center"><p class="text-neutral-700 text-sm">©2024 Indeed - Cookies, Privacy and Terms - Your Privacy Choices</p></div>
+</div>
+</div>

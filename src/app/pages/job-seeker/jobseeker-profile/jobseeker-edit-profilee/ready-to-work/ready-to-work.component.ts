@@ -1,0 +1,44 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { MatIcon } from '@angular/material/icon';
+import { Router } from '@angular/router';
+import { BaseComponent } from '@root/shared/components/base-component/base-component';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { SelectButtonModule } from 'primeng/selectbutton';
+import { ReadyToWorkFormGroupService } from '../form-Group/form-Groups-qualification/ready-to-work-form-group.service';
+
+@Component({
+  selector: 'app-ready-to-work',
+  templateUrl: './ready-to-work.component.html',
+  styleUrls: ['./ready-to-work.component.scss'],
+  standalone:true,
+  imports:[MatIcon,SelectButtonModule,ReactiveFormsModule]
+})
+export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
+  fg: FormGroup;
+  showErrorMessage = false;
+  stateOptions: any[] = [
+    { label: 'Yes', value: 'Yes' },
+    { label: 'No', value: 'No' }
+  ];
+
+  constructor(private router:Router,
+    private readytowork:ReadyToWorkFormGroupService,
+  ) {
+    super();
+  }
+
+
+  returntoprofile(){
+    this.router.navigate([`${ApplicationRoutes.JobseekerProfile}`]);
+  }
+
+  ngOnInit(): void {
+    this.fg = this.readytowork.getFormGroup();
+  }
+
+  getFormControl(key: string): FormControl {
+    return this.fg.controls[key] as FormControl;
+  }
+
+}

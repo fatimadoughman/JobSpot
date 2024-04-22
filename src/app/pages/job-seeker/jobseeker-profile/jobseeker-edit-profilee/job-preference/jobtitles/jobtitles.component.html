@@ -1,0 +1,36 @@
+ <div class=" h-[12%] items-center flex w-full justify-between">
+        <div class="flex gap-8">
+          <span class="material-icons text-neutral-700">business_center</span>
+          <div class="flex flex-col">
+            <p class=" font-medium text-lg">Job titles</p>
+            <p class=" text-sm">doctor</p>
+          </div>
+        </div>
+        <div class="flex">
+        <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
+        <p-dialog header="Add education" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+          <div class="w-full h-[5%]"></div>
+          <form class="w-full flex flex-col gap-2" [formGroup]="fg" >
+            <p class="font-semibold text-neutral-800">What are your desired job types?</p>
+            <div class="flex flex-col gap-4">
+            <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-[90%] border"></app-text-input>
+
+            @for (title of jobTitles; track title) {
+              <div class="flex items-center gap-2">
+                <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-[90%] border " ></app-text-input>
+                @if (jobTitles) {}<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(null)">close </span>
+                </div>
+            }
+            <button class="cancelbtn w-[35%]" (click)="addInput()" [disabled]="buttonDisabled"> + Add another</button>
+          </div>
+            <div class="w-full h-[5%]"></div>
+            <mat-divider></mat-divider>
+            <div class="flex gap-3 justify-end">
+              <button class="deletebtn "> Delete</button>
+              <button class="cancelbtn w-[15%]" (click)="cancel()"> Cancel</button>
+             <button  class="savebtn"> Save</button>
+       </div>
+          </form>
+        </p-dialog>
+        </div>
+      </div>

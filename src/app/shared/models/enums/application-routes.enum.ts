@@ -16,8 +16,20 @@ export enum ApplicationRoutes {
     JobDescription='job-description',
     ApplyToJob='apply-to-job',
     OnlinePresence = 'online-presence',
-    EmployeeProfile='employee-profile',
-    EmployeeEditProfile='employee-edit-profile',
+    JobseekerProfile='jobseeker-profile',
+    JobseekerEditProfile='jobseeker-edit-profile',
     Qualification='qualification',
-    JobPreference='job-preference'
+    JobPreference='job-preference',
+    HideJob='hide-job',
+    ReadyToWork='ready-to-work',
+    Education='education',
+    Skills='skills',
+    Certificate='certificate',
+    Recent='recent',
+    Language='language',
+    JobType='jobtype',
+    Jobtitle='jobtitle',
+    Schedule='schedule',
+    Minimum='minimumpay',
+
 }

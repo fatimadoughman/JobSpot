@@ -31,18 +31,18 @@ export const routes: Routes = [
                 // },
             },
             {
-              path: ApplicationRoutes.EmployeeProfile,
-              loadComponent: () => import('./pages/job-seeker/employee-profile/employee-profile/employee-profile.component'
-              ).then(mod => mod.EmployeeProfileComponent),
+              path: ApplicationRoutes.JobseekerProfile,
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/jobseeker-profile.component'
+              ).then(mod => mod.jobseekerProfileComponent),
               // canActivate: [AuthenticationGuard],
               // data: {
               //     permission: Permission.CanAccessServicesManagement
               // },
             },
             {
-              path: ApplicationRoutes.EmployeeEditProfile,
-              loadComponent: () => import('./pages/job-seeker/employee-profile/employee-edit-profilee/employee-edit-profile/employee-edit-profile.component'
-              ).then(mod => mod.EmployeeEditProfileComponent),
+              path: ApplicationRoutes.JobseekerEditProfile,
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/jobseeker-edit-profile/jobseeker-edit-profile.component'
+              ).then(mod => mod.jobseekerEditProfileComponent),
               // canActivate: [AuthenticationGuard],
               // data: {
               //     permission: Permission.CanAccessServicesManagement
@@ -50,17 +50,90 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.Qualification,
-              loadComponent: () => import('./pages/job-seeker/employee-profile//employee-edit-profilee/qualification/qualification.component'
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile//jobseeker-edit-profilee/qualification/qualification.component'
               ).then(mod => mod.QualificationComponent),
+               // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+              children: [
+                {
+                  path: ApplicationRoutes.Education,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/education/education.component'
+                     ).then(mod => mod.EducationComponent)
+                },
+                {
+                  path: ApplicationRoutes.Skills,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/skills/skills.component'
+                     ).then(mod => mod.SkillsComponent)
+                },
+                {
+                  path: ApplicationRoutes.Certificate,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/certificate/certificate.component'
+                     ).then(mod => mod.CertificateComponent)
+                },
+                {
+                  path: ApplicationRoutes.Recent,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/recentexp/recentexp.component'
+                     ).then(mod => mod.RecentexpComponent)
+                },
+                {
+                  path: ApplicationRoutes.Language,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/language/language.component'
+                     ).then(mod => mod.LanguageComponent)
+                }, ]
+
+            },
+
+            {
+              path: ApplicationRoutes.JobPreference,
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/job-preference/jobpreference.component'
+              ).then(mod => mod.JobPreferenceComponent),
+              children: [
+                {
+                  path: ApplicationRoutes.JobType,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/job-preference/jobtypes/jobtypes.component'
+                     ).then(mod => mod.jobtypesComponent)
+                },
+                {
+                  path: ApplicationRoutes.Jobtitle,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/job-preference/jobtitles/jobtitles.component'
+                     ).then(mod => mod.jobtitlesComponent)
+                },
+                {
+                  path: ApplicationRoutes.Minimum,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/certificate/certificate.component'
+                     ).then(mod => mod.CertificateComponent)
+                },
+                {
+                  path: ApplicationRoutes.Schedule,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/job-preference/schedule/schedule.component'
+                     ).then(mod => mod.scheduleComponent)
+                },
+                {
+                  path: ApplicationRoutes.MinimumPay,
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/job-preference/minpay/minpay.component'
+                     ).then(mod => mod.MinpayComponent)
+                }, ]
+
               // canActivate: [AuthenticationGuard],
               // data: {
               //     permission: Permission.CanAccessServicesManagement
               // },
             },
             {
-              path: ApplicationRoutes.JobPreference,
-              loadComponent: () => import('./pages/job-seeker/employee-profile//employee-edit-profilee/job-preference/job-preference.component'
-              ).then(mod => mod.JobPreferenceComponent),
+              path: ApplicationRoutes.HideJob,
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile//jobseeker-edit-profilee/hide-job/hide-job.component'
+              ).then(mod => mod.HideJobComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
+              path: ApplicationRoutes.ReadyToWork,
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile//jobseeker-edit-profilee/ready-to-work/ready-to-work.component'
+              ).then(mod => mod.ReadyToWorkComponent),
               // canActivate: [AuthenticationGuard],
               // data: {
               //     permission: Permission.CanAccessServicesManagement

@@ -1,0 +1,57 @@
+::ng-deep{
+
+
+.p-checkbox .p-checkbox-box{
+  height: 20px !important;
+  width: 20px !important;
+  border: 1px solid #C6C7CB !important;
+}
+
+
+.p-checkbox .p-checkbox-box.p-highlight{
+  background: var(--accent-color) !important;
+}
+
+.savebtn{
+  @apply text-lg font-medium px-2 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center w-[15%];
+  background-color:var(--accent-color)!important;
+  border-style: solid !important;
+  color:  white!important;
+  border-radius: 10px;
+
+}
+
+.savebtn:hover {
+  background-color:rgb(51, 20, 164)  !important;
+  color: whitesmoke !important;
+}
+
+.cancelbtn{
+  @apply text-lg font-medium px-3 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center ;
+  background-color:white!important;
+  border: 1px solid rgb(222, 221, 221) !important;
+  color:  var(--accent-color)!important;
+  border-radius: 10px !important;
+
+}
+
+.cancelbtn:hover {
+  background-color:rgb(224, 215, 255)  !important;
+  color: var(--accent-color) !important;
+}
+.deletebtn{
+  @apply text-lg font-semibold px-3 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center ;
+  background-color:white!important;
+  color:  rgb(176, 65, 65)!important;
+
+
+}
+
+.deletebtn:hover {
+  background-color:rgb(240, 227, 227)  !important;
+  border-radius: 10px !important;
+  border: 1px solid rgb(222, 221, 221) !important;
+  color:  rgb(98, 29, 29)!important;
+}
+
+}

@@ -1,0 +1,29 @@
+<div class=" h-[12%] items-center flex w-full justify-between">
+  <div class="flex gap-8 items-center">
+    <span class="material-icons text-neutral-700">work</span>
+    <div class="flex flex-col">
+      <p class=" font-medium text-lg">Job types</p>
+      <p class=" text-sm">full</p>
+    </div>
+  </div>
+  <div class="flex">
+  <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
+  <p-dialog header="Edit job types" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+    <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
+     <p class="font-semibold text-neutral-800">What are your desired job types?</p>
+      @for (job of jobtypeoption; track job) {
+          <div class="flex items-center gap-3">
+              <p-checkbox formControlName="jobtype" value="{{job.value}}" inputId="jobtype"></p-checkbox>
+              <label for="jobtype" class="text-lg text-neutral-800 ">{{ job.label }}</label>
+          </div>
+      }
+      <mat-divider></mat-divider>
+      <div class="flex gap-3 justify-end">
+        <button class="deletebtn "> Delete</button>
+        <button class="cancelbtn w-[15%]"> Cancel</button>
+       <button  class="savebtn"> Save</button>
+ </div>
+    </form>
+  </p-dialog>
+  </div>
+</div>

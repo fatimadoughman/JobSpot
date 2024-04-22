@@ -1,0 +1,47 @@
+import { Component, OnInit } from '@angular/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIcon } from '@angular/material/icon';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { EducationComponent } from './education/education.component';
+import { SkillsComponent } from './skills/skills.component';
+import { CertificateComponent } from './certificate/certificate.component';
+import { RecentexpComponent } from './recentexp/recentexp.component';
+import { LanguageComponent } from './language/language.component';
+
+
+@Component({
+  selector: 'app-qualification',
+  templateUrl: './qualification.component.html',
+  styleUrls: ['./qualification.component.scss'],
+  standalone:true,
+  imports:[MatIcon,MatDividerModule,DialogModule,ButtonModule,EducationComponent,SkillsComponent,CertificateComponent,RecentexpComponent,LanguageComponent]
+})
+
+export class QualificationComponent implements OnInit {
+
+  constructor(private router:Router) { }
+
+  ngOnInit() {
+  }
+
+  returntoprofile(){
+    this.router.navigate([`${ApplicationRoutes.JobseekerProfile}`]);
+  }
+
+visible: boolean = false;
+
+showDialog() {
+
+this.visible=true;
+
+  }
+
+}
+
+
+
+
+

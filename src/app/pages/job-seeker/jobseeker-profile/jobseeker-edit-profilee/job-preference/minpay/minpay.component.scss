@@ -1,0 +1,74 @@
+
+::ng-deep{
+
+.p-dropdown,.p-inputwrapper{
+  height: 40px !important;
+  display: flex !important;
+  border: 1px solid #C6C7CB !important;
+  border-radius: 8px !important;
+  width: 250px;
+
+}
+
+.p-dropdown {
+  display: flex !important;
+  align-items: center !important;
+
+}
+
+.p-dropdown-items-wrapper{
+  background: white !important;
+
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight.p-focus {
+  background: #c9c8ee !important;
+
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  color: var(--accent-color) !important;
+}
+.savebtn{
+  @apply text-lg font-medium px-2 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center w-[15%];
+  background-color:var(--accent-color)!important;
+  border-style: solid !important;
+  color:  white!important;
+  border-radius: 10px;
+
+}
+
+.savebtn:hover {
+  background-color:rgb(51, 20, 164)  !important;
+  color: whitesmoke !important;
+}
+
+.cancelbtn{
+  @apply text-lg font-medium px-3 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center ;
+  background-color:white!important;
+  border: 1px solid rgb(222, 221, 221) !important;
+  color:  var(--accent-color)!important;
+  border-radius: 10px !important;
+
+}
+
+.cancelbtn:hover {
+  background-color:rgb(224, 215, 255)  !important;
+  color: var(--accent-color) !important;
+}
+.deletebtn{
+  @apply text-lg font-semibold px-3 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center ;
+  background-color:white!important;
+  color:  rgb(199, 35, 35)!important;
+
+
+}
+.p-dialog .p-dialog-header{
+  padding-bottom:0px ;
+}
+
+.p-radiobutton .p-radiobutton-box.p-highlight {
+  background-color: var(--accent-color);
+}
+
+}

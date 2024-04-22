@@ -1,0 +1,29 @@
+ <div class=" h-[12%] items-center flex w-full justify-between">
+        <div class="flex gap-8 items-center">
+          <span class="material-icons text-neutral-700">school</span>
+          <div class="flex flex-col">
+            <p class=" font-medium text-lg">Education</p>
+            <p class=" text-sm">High school diploma or GED</p>
+          </div>
+        </div>
+        <div class="flex">
+        <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
+        <p-dialog header="Add education" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+          <div class="w-full h-[5%]"></div>
+          <form class="w-full flex flex-col gap-2" [formGroup]="fg" >
+            <p class="font-medium">Level of education<span class="text-accent">*</span></p>
+            <app-text-input [title]="''"  [control]="getFormControl('level')"  class="rounded-lg w-full border"></app-text-input>
+            <p class="font-medium">Field of study</p>
+            <app-text-input [title]="''"  [control]="getFormControl('field')" class="rounded-lg w-full border" ></app-text-input>
+             <div class="w-full h-[5%]"></div>
+            <mat-divider></mat-divider>
+            <div class="w-full h-[5%]"></div>
+            <div class="flex gap-3 justify-end">
+                  <button class="cancelbtn w-[15%]"> Cancel</button>
+                  <button class="cancelbtn "> Save and add another</button>
+                  <button  class="savebtn"> Save</button>
+            </div>
+          </form>
+        </p-dialog>
+        </div>
+      </div>
