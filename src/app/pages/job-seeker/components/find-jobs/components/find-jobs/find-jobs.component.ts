@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { SearchBoxComponent } from '../../../search-box/search-box.component';
 import { RouterOutlet } from '@angular/router';
+import { AllJobsComponent } from '../all-jobs/all-jobs.component';
+import { FooterComponent } from '@root/shared/components/footer/footer.component';
 
 @Component({
   selector: 'app-find-jobs',
   standalone: true,
-  imports: [SearchBoxComponent,RouterOutlet],
+  imports: [SearchBoxComponent, RouterOutlet, AllJobsComponent, FooterComponent],
   templateUrl: './find-jobs.component.html',
   styleUrl: './find-jobs.component.scss'
 })

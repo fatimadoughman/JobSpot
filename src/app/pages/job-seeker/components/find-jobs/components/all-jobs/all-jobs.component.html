@@ -1,1 +1,32 @@
-<p>all-jobs works!</p>
+<div class="w-[80%] flex flex-col justify-center items-start pb-5">
+    <div class="flex flex-col justify-center items-start w-full pt-10 gap-2">
+        <p class="text-3xl font-bold text-neutral-800 tracking-wide">All Jobs</p>
+        <p class="text-neutral-700 text-sm tracking-wider">Showing {{ totalCount }} results</p>
+    </div>
+    <p-table #table class="mt-4 w-full" [paginator]="true" [rows]="pageSize" [lazy]="true" (onLazyLoad)="onLazyLoad($event)" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
+        <ng-template pTemplate="body" let-item>
+                <tr (click)="openJobDescription()" class="cursor-pointer px-4">
+                    <td class="text-neutral-800 text-xs xxl:text-sm cursor-pointer relative w-fit">
+                        <div class=" w-full h-full bg-white items-start px-5 flex gap-6">
+                            <img src="assets\images\feature-logo-card\canva.svg" class="w-[7%]">
+                            <div class="flex flex-col gap-4 w-[50%]" >
+                                <div class="flex flex-col gap-2 items-start justify-center">
+                                    <p class="font-semibold text-lg tracking-wide">{{ item.jobTitle }}</p>
+                                    <p class="text-neutral-700 tracking-wider text-sm ">{{ item.companyName }} &bull; {{ item.location }}</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="catgreenbtn"> Full-Time</button>
+                                    <mat-divider [vertical]="true" class="divider"></mat-divider>
+                                    <button class="catorangbtn"> Marketing</button>
+                                    <button class="cataccentbtn"> Designer</button>
+                                </div>
+                            </div>
+                            <div class="items-center flex justify-end w-[50%] my-auto h-full gap-4">
+                           <button class="applybtn">Apply</button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+        </ng-template>
+    </p-table>
+</div>
