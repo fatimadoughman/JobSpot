@@ -1,3 +1,4 @@
+import { UserRoleService } from './../../services/user-role.service';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -32,7 +33,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
   constructor(private router: Router,
     private loginFormGroupService: LoginFormGroupService,
     private snackBarNotificationService: SnackBarNotificationService,
-    private cdr: ChangeDetectorRef,) {
+    private cdr: ChangeDetectorRef,
+    private userRoleService: UserRoleService ) {
       super();
     }
 
@@ -53,9 +55,11 @@ export class LoginComponent extends BaseComponent implements OnInit {
     if (activeTabIndex) {
       this.labelName = 'Company Name';
       this.role = 'Company';
+      this.userRoleService.setUserRole(this.role);
     } else {
       this.labelName = 'Full Name';
       this.role = 'Job Seeker';
+      this.userRoleService.setUserRole(this.role);
     }
   }
 
