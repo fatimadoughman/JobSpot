@@ -23,8 +23,13 @@ export class JobDescriptionComponent implements OnInit {
       this.visible = true;
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
+    const targetElement = document.getElementById('job-description')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
   }
+
   }
 
 

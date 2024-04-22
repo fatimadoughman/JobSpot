@@ -1,0 +1,81 @@
+:host ::ng-deep {
+
+    .material-icons {
+        font-size: 16px;
+    }
+
+    table {
+        border-spacing: 0 1rem !important;
+        border-collapse: separate;
+    }
+
+    .p-datatable .p-datatable-tbody>tr {
+        background-color: #fff;
+        box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+    }
+    
+    .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+        color: black !important;
+        background-color: #F0F0F0;
+        border-color: #F0F0F0;
+        min-width: 3rem !important;
+        height: 3rem !important;
+    }
+    .p-paginator .p-paginator-pages .p-paginator-page {
+        min-width: 2rem !important;
+        height: 2rem !important;
+        color: black !important;
+        background-color: #F5F5F5;
+        border-color: #F5F5F5;
+    }
+    .p-paginator-first,
+    .p-paginator-last {
+        display: none !important;
+    }
+    .p-paginator-element {
+        color: black !important;
+    }
+    .p-datatable-wrapper {
+        padding: 10px !important;
+        border-radius: 16px !important;
+    }
+
+    .applybtn {
+        @apply text-lg font-medium  px-12 py-2 xxl:px-6 xxl:py-2 flex items-center justify-center;
+        border-width: 2px !important;
+        border-color: var(--accent-color) !important;
+        background-color: var(--accent-color) !important;
+        border-style: solid !important;
+        color: white !important;
+      }
+      
+      .applybtn:hover {
+        background-color: white !important;
+        color: var(--accent-color) !important;
+      }
+
+      .jobbox{
+        border: 1px solid #e7e9ee;
+      }
+
+      .catgreenbtn{
+        @apply text-[13px] font-medium px-4 py-1.5 xxl:px-2 xxl:py-1 flex items-center justify-center;
+        background-color:  #d7fff4!important;
+        color: #56CDAD !important;
+        border-radius: 19px !important;
+      }
+
+      .catorangbtn{
+        color: orange;
+        @apply text-[13px] font-medium px-4 py-1.5 xxl:px-2 xxl:py-1 flex items-center justify-center;
+        border-radius: 19px !important;
+        border: 1px solid orange !important;
+      }
+
+      .cataccentbtn{
+        color: var(--accent-color);
+        @apply text-[13px] font-medium px-4 py-1.5 xxl:px-2 xxl:py-1 flex items-center justify-center;
+        border-radius: 19px !important;
+        border: 1px solid var(--accent-color) !important;
+      }
+    }
