@@ -12,6 +12,7 @@ import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-for
 import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/components/validator-parent-form.directive';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
+import { UserRoleService } from '@root/authentication/services/user-role.service';
 
 @Component({
   selector: 'app-sign-up',
@@ -33,7 +34,8 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   constructor(private router: Router,
     private signUpFormGroupService: SignUpFormGroupService,
     private snackBarNotificationService: SnackBarNotificationService,
-    private cdr: ChangeDetectorRef) {
+    private cdr: ChangeDetectorRef,
+    private userRoleService: UserRoleService) {
       super();
     }
 
@@ -54,9 +56,11 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     if (activeTabIndex) {
       this.labelName = 'Company Name';
       this.role = 'Company';
+      this.userRoleService.setUserRole(this.role);
     } else {
       this.labelName = 'Full Name';
       this.role = 'Job Seeker';
+      this.userRoleService.setUserRole(this.role);
     }
   }
 

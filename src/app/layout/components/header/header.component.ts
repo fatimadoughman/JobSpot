@@ -1,21 +1,86 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { MatIconModule } from '@angular/material/icon';
 import {MatTabsModule} from '@angular/material/tabs';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { MenuModule } from 'primeng/menu';
+import { MenuItem } from 'primeng/api';
+import { UserRoleService } from '@root/authentication/services/user-role.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [MatToolbarModule, MatIconModule,MatTabsModule,RouterModule]
+  imports: [MatToolbarModule,MatTabsModule,RouterModule, MenuModule, OverlayPanelModule]
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
  auth:boolean=true;
+ userRole$: Observable<string>;
+ items: MenuItem[]
+ title: string;
+ icon: string;
 
-  constructor(private router: Router) { }
+  constructor(private router: Router,
+    private userRoleService: UserRoleService
+  ) { }
+
+  ngOnInit(): void {
+    this.userRole$ = this.userRoleService.getUserRole();
+    this.userRole$ = 'Job Seeker' as any;
+    if (this.userRole$ == 'Job Seeker' as any) {
+      this.title = 'Resume'
+      this.icon = 'pi-compass'
+    } else {
+      this.title = 'Job Posting'
+      this.icon = 'pi-briefcase'
+    }
+
+    this.items = [
+      {
+          label: '',
+          items: [
+              {
+                  label: 'Profile',
+                  icon: 'pi pi-user',
+                  command: () => {
+                      // this.update();
+                  }
+              },
+              {
+                  label: this.title,
+                  icon: `pi ${this.icon}`,
+                  command: () => {
+                      // this.delete();
+                  }
+              },
+              {
+                  label: 'Settings',
+                  icon: 'pi pi-cog',
+                  command: () => {
+                      // this.delete();
+                  }
+              },
+              {
+                  label: 'Help Center',
+                  icon: 'pi pi-question-circle',
+                  command: () => {
+                      // this.delete();
+                  }
+              },
+              {
+                  label: 'Sign out',
+                  icon: 'pi pi-sign-out',
+                  command: () => {
+                      // this.delete();
+                  }
+              },
+          ]
+      }
+  ];
+  }
 
   Login(){
     this.router.navigate([`${ApplicationRoutes.Login}`]);
