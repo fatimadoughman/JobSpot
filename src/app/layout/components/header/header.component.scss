@@ -48,13 +48,28 @@
         background-color: var(--accent-color) !important;
         color: white !important;
     }
-    .icons {
-      width: 15px !important;
-    }
+    .material-icons.menu-icons {
+      font-size: 26px !important;
+      color: #919191 !important;
+  }
+    .material-icons.menu-icons.chat {
+      font-size: 24px !important;
+      margin-top: 4px !important;
+      color: #919191 !important;
+  }
+  .material-icons.menu-icons:hover,.material-icons.menu-icons.chat:hover{
+    color: var(--accent-color) !important;
+  }
   .mattt{
     height: fit-content !important;
   }
 
+  .p-menu .p-submenu-header{
+    display: none !important;
+  }
 
+  .p-overlaypanel .p-overlaypanel-content{
+    padding: 0.75rem !important;
+  }
 
 }
