@@ -25,12 +25,15 @@ export const routes: Routes = [
                 path: ApplicationRoutes.BrowseCompanies,
                 loadComponent: () => import('./pages/job-seeker/components/browse-companies/components/browse-companies/browse-companies.component'
                 ).then(mod => mod.BrowseCompaniesComponent),
-                children: [
-                  {
-                      path: ApplicationRoutes.CompanyProfile,
-                      loadComponent: () => import('./pages/job-seeker/components/browse-companies/components/company profile/company-profile/company-profile.component'
-                       ).then(mod => mod.CompanyProfileComponent)
-                  },]
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+                path: ApplicationRoutes.CompanyProfile,
+                loadComponent: () => import('./pages/job-seeker/components/browse-companies/components/company profile/company-profile/company-profile.component'
+                ).then(mod => mod.CompanyProfileComponent)
                 // canActivate: [AuthenticationGuard],
                 // data: {
                 //     permission: Permission.CanAccessServicesManagement
