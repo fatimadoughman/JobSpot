@@ -8,13 +8,15 @@ import { MenuModule } from 'primeng/menu';
 import { MenuItem } from 'primeng/api';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { Observable } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [MatToolbarModule,MatTabsModule,RouterModule, MenuModule, OverlayPanelModule]
+  imports: [MatToolbarModule,MatTabsModule,RouterModule, MenuModule, OverlayPanelModule,]
 })
 export class HeaderComponent implements OnInit {
  auth:boolean=true;
@@ -24,7 +26,8 @@ export class HeaderComponent implements OnInit {
  icon: string;
 
   constructor(private router: Router,
-    private userRoleService: UserRoleService
+    private userRoleService: UserRoleService,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -53,7 +56,7 @@ export class HeaderComponent implements OnInit {
                   label: this.title,
                   icon: `pi ${this.icon}`,
                   command: () => {
-                      // this.delete();
+                    this.openResumeDialog();
                   }
               },
               {
@@ -101,5 +104,14 @@ export class HeaderComponent implements OnInit {
   gotosettings(){
     this.router.navigate([`${ApplicationRoutes.Settings}`])
   }
+
+  openResumeDialog(): void {
+    this.dialog.open(ResumeComponent, {
+      width: '700px',
+      height:'250px',
+      data: {}
+    });
+  }
+
 
 }
