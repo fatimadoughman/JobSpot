@@ -1,0 +1,12 @@
+
+.link {
+  text-decoration: none;
+}
+
+.link:hover .text {
+  text-decoration: underline;
+}
+
+.link:hover .icon {
+  transform: translateX(5px);
+}
