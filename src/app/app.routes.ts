@@ -111,6 +111,26 @@ export const routes: Routes = [
                 // },
             },
             {
+                path: ApplicationRoutes.OnlinePresence,
+                loadComponent: () => import('./pages/company/components/questions-company/components/online-presence/online-presence.component'
+                ).then(mod => mod.OnlinePresenceComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+            },
+            {
+              path: ApplicationRoutes.HelpCenter,
+              loadComponent: () => import('./pages/help center/help-center-home-page/help-center-home-page.component'
+              ).then(mod => mod.HelpCenterHomePageComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+          },
+
+        ]
+    },
               path: ApplicationRoutes.Settings,
               loadComponent: () => import('./pages/settings/components/settings/settings.component'
             ).then(mod => mod.SettingsComponent),
