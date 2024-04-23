@@ -18,4 +18,5 @@ export enum ApplicationRoutes {
     OnlinePresence = 'online-presence',
     CompanyProfile='company-profile',
     Resume='resume'
+    HelpCenter='help'
 }

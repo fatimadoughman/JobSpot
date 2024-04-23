@@ -119,6 +119,16 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
+            {
+              path: ApplicationRoutes.HelpCenter,
+              loadComponent: () => import('./pages/help center/help-center-home-page/help-center-home-page.component'
+              ).then(mod => mod.HelpCenterHomePageComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+          },
+
         ]
     },
     {
