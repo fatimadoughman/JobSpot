@@ -1,0 +1,16 @@
+
+
+.upload-btn {
+  @apply text-xl sm:text-base  py-5 px-6 md:px-4 md:py-2 xxl:px-5 xxl:py-2 flex items-center justify-center w-[50%];
+  border-width: 1px;
+  border-color: var(--accent-color);
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 10px;
+  transition: background-color 0.7s ease;
+}
+
+.upload-btn:hover {
+  background-color: #290b61;
+}
+
