@@ -67,7 +67,7 @@ export class HeaderComponent implements OnInit {
                   label: 'Help Center',
                   icon: 'pi pi-question-circle',
                   command: () => {
-                      // this.delete();
+                      this.tohelp()
                   }
               },
               {
@@ -99,4 +99,7 @@ export class HeaderComponent implements OnInit {
     }
   }
 
+  tohelp(){
+    this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
+  }
 }
