@@ -119,6 +119,15 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
+            {
+              path: ApplicationRoutes.Resumeone,
+              loadComponent: () => import('./pages/resumes-template/resumeone/resumeone.component'
+              ).then(mod => mod.ResumeoneComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+          },
         ]
     },
     {
