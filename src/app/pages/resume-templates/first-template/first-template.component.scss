@@ -1,0 +1,19 @@
+::ng-deep {
+    .material-icons {
+        font-size: 20px !important;
+    }
+
+    .exportButton {
+        @apply text-base font-medium py-2 px-6 shadow flex items-center justify-center;
+        border-width: 1px !important;
+        border-color: var(--firstTemplate-color) !important;
+        background-color: var(--firstTemplate-color) !important;
+        border-style: solid !important;
+        color: white !important;
+    }
+
+    .exportButton:hover {
+        background-color: white !important;
+        color: var(--firstTemplate-color) !important;
+    }
+}
