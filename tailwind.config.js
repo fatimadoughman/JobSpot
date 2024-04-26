@@ -26,6 +26,15 @@ module.exports = {
         'success': {
           DEFAULT: 'var(--success-color)',
         },
+        'firstTemplate': {
+          DEFAULT: 'var(--firstTemplate-color)',
+        },
+        'secondTemplate': {
+          DEFAULT: 'var(--secondTemplate-color)',
+        },
+        'thirdTemplate': {
+          DEFAULT: 'var(--thirdTemplate-color)',
+        },
         'neutral': {
           50: '#FCFCFC',
           100: '#F7F7F7',

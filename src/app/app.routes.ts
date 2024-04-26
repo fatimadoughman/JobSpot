@@ -119,6 +119,33 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
             },
+            {
+              path: ApplicationRoutes.FirstTemplate,
+              loadComponent: () => import('./pages/resume-templates/first-template/first-template.component'
+              ).then(mod => mod.FirstTemplateComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
+              path: ApplicationRoutes.SecondTemplate,
+              loadComponent: () => import('./pages/resume-templates/second-template/second-template.component'
+              ).then(mod => mod.SecondTemplateComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
+              path: ApplicationRoutes.ThirdTemplate,
+              loadComponent: () => import('./pages/resume-templates/third-template/third-template.component'
+              ).then(mod => mod.ThirdTemplateComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
         ]
     },
     {
