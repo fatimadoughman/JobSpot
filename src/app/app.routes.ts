@@ -220,6 +220,28 @@ export const routes: Routes = [
                 // },
             },
             {
+              path: ApplicationRoutes.Settings,
+              loadComponent: () => import('./pages/setting/settings/settings.component'
+            ).then(mod => mod.SettingsComponent),
+              children: [
+                  {
+                      path: ApplicationRoutes.AccountSettings,
+                      loadComponent: () => import('./pages/setting/settings/account-settings/account-settings.component'
+                      ).then(mod => mod.AccountSettingsComponent)
+                  },
+                  {
+                      path: ApplicationRoutes.Privacysettings,
+                      loadComponent: () => import('./pages/setting/settings/private-settings/private-settings.component'
+                      ).then(mod => mod.PrivateSettingsComponent),
+                      // canActivate: [AuthenticationGuard],
+                      // data: {
+                      //     permission: Permission.CanAccessServicesManagement
+                      // },
+                  },]
+                },
+
+
+]},
                 path: ApplicationRoutes.OnlinePresence,
                 loadComponent: () => import('./pages/company/components/questions-company/components/online-presence/online-presence.component'
                 ).then(mod => mod.OnlinePresenceComponent),
