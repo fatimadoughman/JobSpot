@@ -60,7 +60,7 @@ export class HeaderComponent implements OnInit {
                   label: 'Settings',
                   icon: 'pi pi-cog',
                   command: () => {
-                      // this.delete();
+                      this.gotosettings();
                   }
               },
               {
@@ -97,6 +97,9 @@ export class HeaderComponent implements OnInit {
     } else {
       this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
     }
+  }
+  gotosettings(){
+    this.router.navigate([`${ApplicationRoutes.Settings}`])
   }
 
 }

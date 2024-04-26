@@ -17,4 +17,7 @@ export enum ApplicationRoutes {
     ApplyToJob='apply-to-job',
     OnlinePresence = 'online-presence',
     CompanyProfile='company-profile',
+    Settings='settings',
+    AccountSettings='accountsettings',
+    Privacysettings='privacysettings',
 }
