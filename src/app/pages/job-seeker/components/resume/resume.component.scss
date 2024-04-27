@@ -1,16 +1,28 @@
 
 
 .upload-btn {
-  @apply text-xl sm:text-base  py-5 px-6 md:px-4 md:py-2 xxl:px-5 xxl:py-2 flex items-center justify-center w-[50%];
-  border-width: 1px;
+  @apply text-base font-medium w-1/2 py-2;
+  border-width: 1.5px;
   border-color: var(--accent-color);
   background-color: var(--accent-color);
   color: white;
   border-radius: 10px;
-  transition: background-color 0.7s ease;
 }
 
 .upload-btn:hover {
-  background-color: #290b61;
+  background-color: white;
+  color: var(--accent-color);
 }
 
+.preview-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-accent);
+  display: flex;
+  align-items: center;
+}
+
+.delete-icon {
+  font-size: 12px;
+  color: var(--accent-color) !important;
+}
