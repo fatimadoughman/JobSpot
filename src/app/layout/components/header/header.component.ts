@@ -67,6 +67,10 @@ export class HeaderComponent implements OnInit {
     });
   }
 
+  openHelpCenter() {
+    this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
+  }
+
 
   tohelp(){
     this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
