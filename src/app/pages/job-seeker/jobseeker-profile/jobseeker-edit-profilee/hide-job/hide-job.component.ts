@@ -20,7 +20,7 @@ export class HideJobComponent implements OnInit {
 
 
   returntoprofile(){
-    this.router.navigate([`${ApplicationRoutes.JobseekerProfile}`]);
+    this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
   }
 
 

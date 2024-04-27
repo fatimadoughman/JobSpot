@@ -40,7 +40,7 @@ export const routes: Routes = [
                 // },
             },
             {
-              path: ApplicationRoutes.JobseekerProfile,
+              path: ApplicationRoutes.JobSeekerProfile,
               loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/jobseeker-profile.component'
               ).then(mod => mod.jobseekerProfileComponent),
               // canActivate: [AuthenticationGuard],
@@ -49,7 +49,7 @@ export const routes: Routes = [
               // },
             },
             {
-              path: ApplicationRoutes.JobseekerEditProfile,
+              path: ApplicationRoutes.JobSeekerEditProfile,
               loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/jobseeker-edit-profile/jobseeker-edit-profile.component'
               ).then(mod => mod.jobseekerEditProfileComponent),
               // canActivate: [AuthenticationGuard],
@@ -285,40 +285,6 @@ export const routes: Routes = [
                     },]
               },
         ]
-    },
-              path: ApplicationRoutes.Settings,
-              loadComponent: () => import('./pages/settings/components/settings/settings.component'
-            ).then(mod => mod.SettingsComponent),
-              children: [
-                  {
-                      path: ApplicationRoutes.AccountSettings,
-                      loadComponent: () => import('./pages/settings/components/account-settings/account-settings.component'
-                      ).then(mod => mod.AccountSettingsComponent)
-                  },
-                  {
-                      path: ApplicationRoutes.PrivacySettings,
-                      loadComponent: () => import('./pages/settings/components/private-settings/private-settings.component'
-                      ).then(mod => mod.PrivateSettingsComponent),
-                      // canActivate: [AuthenticationGuard],
-                      // data: {
-                      //     permission: Permission.CanAccessServicesManagement
-                      // },
-                  },]
-                },
-
-
-]},
-                path: ApplicationRoutes.OnlinePresence,
-                loadComponent: () => import('./pages/company/components/questions-company/components/online-presence/online-presence.component'
-                ).then(mod => mod.OnlinePresenceComponent),
-                // canActivate: [AuthenticationGuard],
-                // data: {
-                //     permission: Permission.CanAccessServicesManagement
-                // },
-            },
-
-        ]
-
     },
     {
         path: ApplicationRoutes.SignUp,

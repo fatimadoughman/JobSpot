@@ -1,19 +1,32 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import { MatDialog } from '@angular/material/dialog';
+import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
+import { NgStyle } from '@angular/common';
+import { OnlinePresenceFormGroupService } from '@root/pages/company/components/questions-company/form-groups/online-presence-form-group.service';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 
 @Component({
   selector: 'app-jobseeker-profile',
   templateUrl: './jobseeker-profile.component.html',
   styleUrls: ['./jobseeker-profile.component.scss'],
   standalone:true,
- imports:[MatDividerModule, MatIcon, MatTooltipModule]
+ imports:[MatDividerModule, MatIcon, MatTooltipModule, NgStyle, ReactiveFormsModule]
 })
 export class jobseekerProfileComponent implements OnInit {
-
+  fg: FormGroup;
+  uploadedImage: any;
+  uploadedProfile: any;
+  uploadedFile: any;
+  imageLink: string;
+  profileLink: string;
+  fileName: string;
+  fileUrl: any;
 
 cardimprove:{title:string,desc:string,path:string}[]=[{
 
@@ -37,18 +50,88 @@ desc: "Let employers know that you're available to start working as soon as poss
 path: ApplicationRoutes.ReadyToWork,}]
 
 
-editinfo(){
-  this.router.navigate([`${ApplicationRoutes.JobseekerEditProfile}`]);
-}
+  constructor(private router:Router,
+    private cdr: ChangeDetectorRef,
+    private dialog: MatDialog,
+    private onlinePresenceFormGroupService: OnlinePresenceFormGroupService,
+  ) { }
 
-  constructor(private router:Router) { }
-
-  ngOnInit() {
+  get imageExtensions() {
+    return ['.jpeg', '.png', '.svg', '.jpg', '.webp'].join(', ');
   }
 
+  get fileExtensions() {
+    return ['.pdf', '.word', '.excl'].join(', ');
+  }
+
+  ngOnInit(): void {
+    this.fg = this.onlinePresenceFormGroupService.getFormGroup();
+  }
+
+  getFormControl(key: string): FormControl {
+    return this.fg.controls[key] as FormControl;
+  }
+  
   gotoPath(path: string) {
     this.router.navigate([path]);
   }
+
+  onProfileUploaded(event: any) {
+    this.uploadedProfile = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      this.profileLink = e.target.result as string;
+      this.cdr.detectChanges();
+    };
+    reader.readAsDataURL(this.uploadedProfile);
+    this.onDeleteSelectedFile();
+  }
+
+  displayImage(imageLink: string) {
+    this.dialog.open(ImagePreviewComponent, {
+      data: imageLink,
+      width: '100%',
+      height: '100dvh',
+      hasBackdrop: true,
+      disableClose: true
+    });
+  }
+
+  onFileUploaded(event: any) {
+    this.uploadedFile = event.target.files[0];
+    this.fileUrl = URL.createObjectURL(this.uploadedFile);
+    this.fileName = this.uploadedFile.name;
+    this.onDeleteSelectedImage();
+  }
+
+  displayFile() {
+    this.dialog.open(DocumentViewerComponent, {
+      data: this.fileUrl,
+      width: '100%',
+      height: '100dvh',
+      hasBackdrop: true,
+      disableClose: true
+    });
+  }
+
+  onDeleteSelectedImage() {
+    this.imageLink = null;
+    this.uploadedImage = null;
+  }
+
+  onDeleteSelectedFile() {
+    this.uploadedFile = null;
+  }
+
+  onDeleteSelectedProfile() {
+    this.profileLink = null;
+    this.uploadedProfile = null;
+  }
+
+  editinfo(){
+    this.router.navigate([`${ApplicationRoutes.JobSeekerEditProfile}`]);
+  }
+
 }
 
 

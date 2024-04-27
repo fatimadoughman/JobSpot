@@ -31,7 +31,7 @@ export class jobseekerEditProfileComponent extends BaseComponent implements OnIn
 
 
 returntoprofile(){
-  this.router.navigate([`${ApplicationRoutes.JobseekerProfile}`]);
+  this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
 }
 
 }

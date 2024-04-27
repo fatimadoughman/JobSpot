@@ -26,7 +26,7 @@ export class JobPreferenceComponent implements OnInit {
 
 
   returntoprofile(){
-    this.router.navigate([`${ApplicationRoutes.JobseekerProfile}`]);
+    this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
   }
 
 visible: boolean = false;

@@ -6,6 +6,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { CompanyProfileComponent } from '@root/pages/job-seeker/components/browse-companies/components/company profile/company-profile/company-profile.component';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 
 @Component({
@@ -17,7 +19,7 @@ import { CompanyProfileComponent } from '@root/pages/job-seeker/components/brows
 })
 export class JobDescriptionComponent implements OnInit {
   company:boolean=true
-  constructor() { }
+  constructor(private router: Router,) { }
   visible: boolean = false;
   applybtn(){
 
@@ -29,6 +31,10 @@ export class JobDescriptionComponent implements OnInit {
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
+  }
+
+  toCompanyProfile() {
+    this.router.navigate([`${ApplicationRoutes.CompanyProfile}`]);
   }
 
   }

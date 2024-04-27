@@ -55,8 +55,9 @@ export class HeaderComponent implements OnInit {
       this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
     }
   }
-  gotosettings(){
-    this.router.navigate([`${ApplicationRoutes.Settings}`])
+
+  openJobSeekerProfile() {
+    this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
   }
 
   openResumeDialog() {
@@ -75,25 +76,4 @@ export class HeaderComponent implements OnInit {
     this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
   }
 
-
-  openResumeDialog() {
-    this.dialog.open(ResumeComponent, {
-      width: '600px',
-      height:'250px',
-      data: {}
-    });
-  }
-
-  openSettings() {
-    this.router.navigate([`${ApplicationRoutes.Settings}`]);
-  }
-
-  openHelpCenter() {
-    this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
-  }
-
-
-  tohelp(){
-    this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
-  }
 }

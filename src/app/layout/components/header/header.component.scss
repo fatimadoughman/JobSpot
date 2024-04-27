@@ -21,7 +21,7 @@
     }
 
     .signupButton {
-        @apply text-[15px] font-medium sm:text-xs md:text-xs px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        @apply text-sm font-medium px-4 py-2;
         border-width: 1px !important;
         border-color: var(--accent-color) !important;
         background-color: var(--accent-color) !important;
@@ -35,7 +35,7 @@
     }
 
     .loginButton {
-        @apply text-[15px] font-medium sm:text-xs md:text-xs px-4 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center;
+        @apply text-sm font-medium px-4 py-2;
         border-width: 1px !important;
         border-color: white !important;
         background-color: white !important;

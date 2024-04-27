@@ -3,9 +3,20 @@
 
   <div class="flex justify-between items-center ">
     <p class="text-3xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
-    <button class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
-      <img src="assets/images/profile-avatar.jpeg" class="w-full rounded-full">
-    </button>
+    @if(uploadedProfile){
+      <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
+        <img src="{{imageLink}}" alt="profile" class="w-full rounded-full"/>
+      </button>
+      } @else {
+        <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
+      <img src="assets/images/profile-avatar.jpeg" class="w-full rounded-full"/>
+    </button>}
+  <form [formGroup]="fg">
+      <div class="hidden-file-uploader">
+          <input (change)="onProfileUploaded($event)" formControlName="logo" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+      </div>
+  </form>
+    
   </div>
 
 
@@ -22,7 +33,30 @@
  <div class="flex flex-col gap-3 mb-3">
   <p class="text-2xl font-medium">Resume</p>
 <div class="gap-5 flex">
-  <button class="resumebtn">Upload Resume</button>
+  @if(uploadedFile){
+    <div class="relative flex gap-2 justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-1/2">
+      <div class="flex gap-1 items-center justify-center">
+      <span class="material-icons file">
+          description
+      </span>
+      <div class="text-nowrap overflow-hidden text-ellipsis">{{fileName}}</div>
+    </div>
+    <button (click)="displayFile()">    
+        <mat-icon class="preview-icon">fullscreen</mat-icon>
+    </button>
+    <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
+        <span class="material-icons delete-icon">
+            close
+        </span>
+    </button>
+</div>
+    } @else {
+  <button (click)="fileInputEle.click()" class="resumebtn">Upload resume</button>}
+  <!-- <form [formGroup]="fg"> -->
+    <div class="hidden-file-uploader">
+        <input (change)="onFileUploaded($event)" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+    </div>
+<!-- </form> -->
   <button class="resumebtn">Build an JobSpot Resume</button></div>
   <p class="text-neutral-700 text-base">By continuing, you agree to receive job opportunities from JobSpot.</p>
  </div>

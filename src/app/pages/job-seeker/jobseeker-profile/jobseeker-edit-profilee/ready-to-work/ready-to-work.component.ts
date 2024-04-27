@@ -30,7 +30,7 @@ export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
 
 
   returntoprofile(){
-    this.router.navigate([`${ApplicationRoutes.JobseekerProfile}`]);
+    this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
   }
 
   ngOnInit(): void {
