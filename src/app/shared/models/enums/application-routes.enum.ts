@@ -20,6 +20,6 @@ export enum ApplicationRoutes {
     FirstTemplate='first-template',
     SecondTemplate='second-template',
     ThirdTemplate='third-template',
-    Resume='resume'
-    HelpCenter='help'
+    // Resume='resume',
+    HelpCenter='help-center'
 }
