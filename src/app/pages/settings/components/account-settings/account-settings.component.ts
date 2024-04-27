@@ -4,7 +4,7 @@ import { MatDivider } from '@angular/material/divider';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { AccountTypeFormGroupService } from '../form-groups/account-type-form-group.service';
+import { AccountTypeFormGroupService } from '../../form-groups/account-type-form-group.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { MatSnackBar } from '@angular/material/snack-bar';

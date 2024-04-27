@@ -18,6 +18,6 @@ export enum ApplicationRoutes {
     OnlinePresence = 'online-presence',
     CompanyProfile='company-profile',
     Settings='settings',
-    AccountSettings='accountsettings',
-    Privacysettings='privacysettings',
+    AccountSettings='account-settings',
+    PrivacySettings='privacy-settings',
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { AccountSettings } from '../../models/settings';
+import { AccountSettings } from '../models/settings';
 
 @Injectable({
   providedIn: 'root'

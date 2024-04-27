@@ -4,7 +4,7 @@ import { MatDivider } from '@angular/material/divider';
 @Component({
   selector: 'app-private-settings',
   templateUrl: './private-settings.component.html',
-  styleUrls: ['./private-settings.component.css'],
+  styleUrls: ['./private-settings.component.scss'],
   standalone:true,
   imports:[MatDivider]
 })
