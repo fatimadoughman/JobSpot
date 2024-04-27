@@ -11,13 +11,15 @@ constructor(public fb: FormBuilder) { }
 
 getFormGroup(): FormGroup {
     return new FormGroup({
-        readytowork: new FormControl('Yes'),
+        readytowork: new FormControl(null),
+        dateofbeingready:new FormControl(null)
     });
 }
 
 getValueFromFormGroup(fg: FormGroup):ReadyToWork {
     return {
        readytowork: fg.controls.readytowork.value,
+       dateofbeingready:fg.controls.dateofbeingready.value,
     };
 }
 }

@@ -21,7 +21,7 @@
             </div>
           </form>
           <div class="flex gap-4">
-             <button class="savebtn" >Save</button>
+             <button class="savebtn" (click)="savebutton()" >Save</button>
           <button class="setButton" (click)="cancel()" >Cancel</button>
           </div>
         </p-dialog>
@@ -47,7 +47,7 @@
               <app-text-input [control]="getFormControl('currentemail')" title="" class="rounded-lg border"></app-text-input>
             </div>
           <div class="flex gap-4">
-            <button class="savebtn" >Save email</button>
+            <button class="savebtn" (click)="savebutton()">Save email</button>
          <button class="setButton" (click)="cancel()">Cancel changes</button>
          </div>
           </form>
@@ -75,7 +75,7 @@
             <app-text-input [control]="getFormControl('newpass')" title="" class="rounded-lg border"></app-text-input>
           </div>
           <div class="flex gap-4">
-            <button class="savebtn" >Save email</button>
+            <button class="savebtn" (click)="savebutton()">Save email</button>
          <button class="setButton" (click)="cancel()">Cancel changes</button>
          </div>
           </form>
@@ -98,3 +98,6 @@
     @if (clickcancel) {
         <button mat-button (click)="openSnackbar()">Show Snackbar</button>
   }
+@if (clicksave) {
+  <button mat-button (click)="openSnackbar1()">Show Snackbar</button>
+}

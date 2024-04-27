@@ -10,7 +10,7 @@
     <div class="flex flex-col">
       <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
       <div class="dialog">
-        <p-dialog mindialog header="Edit pay" [(visible)]="visible" [modal]="true" [style]="{ width: '35vw' }" [draggable]="false" [resizable]="false">
+        <p-dialog mindialog header="Edit pay" [closable]="false" [(visible)]="visible" [modal]="true" [style]="{ width: '35vw' }" [draggable]="false" [resizable]="false">
           <div class="flex gap-4 flex-col">
             <p class="font-semibold text-neutral-800">What is the minimum pay you'll consider in your search?</p>
             <div class="w-full p-4 flex items-center gap-2 border border-neutral-500 rounded-lg bg-[#f0f0ff]">
@@ -33,9 +33,9 @@
             </div>
             <mat-divider></mat-divider>
             <div class="flex gap-3 justify-end">
-              <button class="deletebtn">Delete</button>
-              <button class="cancelbtn">Cancel</button>
-              <button class="savebtn">Save</button>
+              <button class="deletebtn" (click)="delete()">Delete</button>
+              <button class="cancelbtn" (click)="cancel()">Cancel</button>
+              <button class="savebtn" (click)="save()">Save</button>
             </div>
           </div>
         </p-dialog>

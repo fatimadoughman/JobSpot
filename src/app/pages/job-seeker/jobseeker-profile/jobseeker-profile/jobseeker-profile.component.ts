@@ -11,6 +11,7 @@ import { OnlinePresenceFormGroupService } from '@root/pages/company/components/q
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 
+
 @Component({
   selector: 'app-jobseeker-profile',
   templateUrl: './jobseeker-profile.component.html',
@@ -28,26 +29,30 @@ export class jobseekerProfileComponent implements OnInit {
   fileName: string;
   fileUrl: any;
 
-cardimprove:{title:string,desc:string,path:string}[]=[{
 
-  title:"Qualifications",
-  desc: "Tune the qualifications we'll use to match you to jobs.",
-    path: ApplicationRoutes.Qualification,
-},
-{
-  title:"Job preferences",
-  desc: "Save specific details like minimum desired pay and schedule.",
-  path: ApplicationRoutes.JobPreference,
-},
-{
-title:"Hide jobs with these details",
-desc: "Manage the qualifications or preferences used to hide jobs from your search.",
-path: ApplicationRoutes.HideJob,
-},
-{
-   title:"Ready to work",
-desc: "Let employers know that you're available to start working as soon as possible.",
-path: ApplicationRoutes.ReadyToWork,}]
+   cardimprove: {title: string, desc: string, path: string}[] = [
+    {
+      title: "Qualifications",
+      desc: "Tune the qualifications we'll use to match you to jobs.",
+      path:ApplicationRoutes.Qualification
+    },
+    {
+      title: "Job preferences",
+      desc: "Save specific details like minimum desired pay and schedule.",
+      path: ApplicationRoutes.JobPreference
+    },
+    {
+      title: "Hide jobs with these details",
+      desc: "Manage the qualifications or preferences used to hide jobs from your search.",
+      path: ApplicationRoutes.HideJob
+    },
+    {
+      title: "Ready to work",
+      desc: "Let employers know that you're available to start working as soon as possible.",
+      path: ApplicationRoutes.ReadyToWork
+    }
+  ];
+
 
 
   constructor(private router:Router,
@@ -71,7 +76,7 @@ path: ApplicationRoutes.ReadyToWork,}]
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
-  
+
   gotoPath(path: string) {
     this.router.navigate([path]);
   }

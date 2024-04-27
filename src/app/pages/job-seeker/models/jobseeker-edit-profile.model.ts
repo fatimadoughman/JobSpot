@@ -7,8 +7,8 @@ location:string;
   }
 export interface ReadyToWork{
     readytowork: boolean;
+    dateofbeingready:Date;
 }
-
 export interface Education{
    level:string;
    field:string;

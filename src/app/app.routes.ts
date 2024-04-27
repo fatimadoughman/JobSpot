@@ -59,7 +59,7 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.Qualification,
-              loadComponent: () => import('./pages/job-seeker/jobseeker-profile//jobseeker-edit-profilee/qualification/qualification.component'
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/qualification/qualification.component'
               ).then(mod => mod.QualificationComponent),
                // canActivate: [AuthenticationGuard],
               // data: {
@@ -68,27 +68,27 @@ export const routes: Routes = [
               children: [
                 {
                   path: ApplicationRoutes.Education,
-                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/education/education.component'
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/qualification/education/education.component'
                      ).then(mod => mod.EducationComponent)
                 },
                 {
                   path: ApplicationRoutes.Skills,
-                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/skills/skills.component'
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/qualification/skills/skills.component'
                      ).then(mod => mod.SkillsComponent)
                 },
                 {
                   path: ApplicationRoutes.Certificate,
-                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/certificate/certificate.component'
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/qualification/certificate/certificate.component'
                      ).then(mod => mod.CertificateComponent)
                 },
                 {
                   path: ApplicationRoutes.Recent,
-                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/recentexp/recentexp.component'
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/qualification/recentexp/recentexp.component'
                      ).then(mod => mod.RecentexpComponent)
                 },
                 {
                   path: ApplicationRoutes.Language,
-                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/language/language.component'
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-profile/qualification/language/language.component'
                      ).then(mod => mod.LanguageComponent)
                 }, ]
 
@@ -111,8 +111,8 @@ export const routes: Routes = [
                 },
                 {
                   path: ApplicationRoutes.Minimum,
-                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/qualification/certificate/certificate.component'
-                     ).then(mod => mod.CertificateComponent)
+                    loadComponent: () => import('./pages/job-seeker/jobseeker-profile/jobseeker-edit-profilee/job-preference/minpay/minpay.component'
+                     ).then(mod => mod.MinpayComponent)
                 },
                 {
                   path: ApplicationRoutes.Schedule,
@@ -264,7 +264,7 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
               },
-              {    
+              {
                 path: ApplicationRoutes.Settings,
                 loadComponent: () => import('./pages/settings/components/settings/settings.component'
                 ).then(mod => mod.SettingsComponent),

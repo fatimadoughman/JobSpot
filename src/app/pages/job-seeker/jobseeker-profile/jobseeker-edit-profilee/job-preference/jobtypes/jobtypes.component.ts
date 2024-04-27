@@ -41,6 +41,13 @@ export class jobtypesComponent extends  BaseComponent implements OnInit {
     { label: 'Internship', value: 'Internship' },
     { label: 'Contract', value: 'Contract' }
   ];
+  cancel(){
+    this.visible=false;
+  }
+  save(){  this.visible=false; }
+ delete(){
+  this.visible=false;
+ }
 
 }
 

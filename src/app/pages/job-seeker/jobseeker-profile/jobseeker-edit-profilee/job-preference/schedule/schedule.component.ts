@@ -63,5 +63,9 @@ export class scheduleComponent extends  BaseComponent implements OnInit {
     { label: 'Overtime', value: 'Overtime' }
   ];
 
+  cancel(){
+    this.visible=false;
+  }
+  save(){  this.visible=false; }
 
 }
