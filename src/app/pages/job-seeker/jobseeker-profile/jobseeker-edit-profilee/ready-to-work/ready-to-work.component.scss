@@ -22,25 +22,24 @@
 }
 
 .savebtn{
-  @apply text-lg font-medium px-2 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center w-[15%];
+  @apply text-base font-medium px-3 py-2;
   background-color:var(--accent-color)!important;
-  border-style: solid !important;
+  border: 1.5px solid var(--accent-color) !important;
   color:  white!important;
   border-radius: 10px;
-
 }
 
 .savebtn:hover {
-  background-color:rgb(51, 20, 164)  !important;
-  color: whitesmoke !important;
+  background-color:white  !important;
+  color: var(--accent-color) !important;
 }
 
 .cancelbtn{
-  @apply text-lg font-medium px-3 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center w-[15%];
+  @apply text-base font-medium px-3 py-2;
   background-color:white!important;
-  border: 1px solid rgb(222, 221, 221) !important;
+  border: 1.5px solid rgb(222, 221, 221) !important;
   color:  var(--accent-color)!important;
-  border-radius: 10% !important;
+  border-radius: 10px !important;
 
 }
 
@@ -48,7 +47,5 @@
   background-color:rgb(224, 215, 255)  !important;
   color: var(--accent-color) !important;
 }
-
-
 
 }

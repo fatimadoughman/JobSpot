@@ -10,3 +10,43 @@
   border-radius: 10px;
   padding: 10px;
 }
+
+.savebtn{
+  @apply text-base font-medium px-3 py-2;
+  background-color:var(--accent-color)!important;
+  border: 1.5px solid var(--accent-color) !important;
+  color:  white!important;
+  border-radius: 10px;
+}
+
+.savebtn:hover {
+  background-color:white  !important;
+  color: var(--accent-color) !important;
+}
+
+.cancelbtn{
+  @apply text-base font-medium px-3 py-2;
+  background-color:white!important;
+  border: 1.5px solid rgb(222, 221, 221) !important;
+  color:  var(--accent-color)!important;
+  border-radius: 10px !important;
+
+}
+
+.cancelbtn:hover {
+  background-color:rgb(224, 215, 255)  !important;
+  color: var(--accent-color) !important;
+}
+
+.deletebtn{
+  @apply text-base font-semibold px-3 py-2;
+  background-color:white!important;
+  color:  rgb(176, 65, 65)!important;
+}
+
+.deletebtn:hover {
+  background-color:rgb(176, 65, 65)  !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgb(222, 221, 221) !important;
+  color:  white!important;
+}

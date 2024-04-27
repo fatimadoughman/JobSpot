@@ -8,7 +8,7 @@
   </div>
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
-  <p-dialog header="Edit job types" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+  <p-dialog header="Job types" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
     <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
      <p class="font-semibold text-neutral-800">What are your desired job types?</p>
       @for (job of jobtypeoption; track job) {
@@ -19,8 +19,8 @@
       }
       <mat-divider></mat-divider>
       <div class="flex gap-3 justify-end">
-        <button class="deletebtn "> Delete</button>
-        <button class="cancelbtn w-[15%]"> Cancel</button>
+        <button class="deletebtn"> Delete</button>
+        <button class="cancelbtn"> Cancel</button>
        <button  class="savebtn"> Save</button>
  </div>
     </form>

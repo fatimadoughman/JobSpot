@@ -1,5 +1,5 @@
 <div class=" h-[12%] items-center flex w-full justify-between">
-  <div class="flex gap-8">
+  <div class="flex gap-8 items-center">
     <span class="material-icons text-neutral-700">schedule</span>
     <div class="flex flex-col">
       <p class=" font-medium text-lg">Add work schedule</p>
@@ -9,37 +9,40 @@
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="Add work schedule"  [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
-    <div class="w-full h-[5%]"></div>
     <form class="w-full flex flex-col gap-2" [formGroup]="fg" >
      <p class="font-semibold text-neutral-800">What are your desired schedules?</p>
      <div class="flex flex-col gap-4 ">
-     <p class="font-bold">Days</p>
-     @for (day of dayOption; track day) {
-      <div class="flex items-center gap-3">
-          <p-checkbox formControlName="days" value="{{day.value}}" inputId="day"></p-checkbox>
-          <label for="jobtype" class="text-lg text-neutral-800 ">{{ day.label }}</label>
-      </div>
-  } <p class="font-bold">Schedule</p>
-  @for ( schedule of scheduleOption; track schedule) {
-    <div class="flex items-center gap-3">
-        <p-checkbox formControlName="schedule" value="{{schedule.value}}" inputId="day"></p-checkbox>
-        <label for="jobtype" class="text-lg text-neutral-800 ">{{ schedule.label }}</label>
-    </div>
-} <p class="font-bold">Shift</p>
-   @for (shift of shiftOption; track shift) {
-  <div class="flex items-center gap-3">
-      <p-checkbox formControlName="shift" value="{{shift.value}}" inputId="day"></p-checkbox>
-      <label for="jobtype" class="text-lg text-neutral-800 ">{{shift.label }}</label>
-  </div> }
-  <div class="h-[15%] w-full"></div>
+       <div class="flex flex-col gap-1">
+       <p class="font-bold mb-1">Days</p>
+       @for (day of dayOption; track day) {
+        <div class="flex items-center gap-3">
+            <p-checkbox formControlName="days" value="{{day.value}}" inputId="day"></p-checkbox>
+            <label for="jobtype" class="text-base text-neutral-800 ">{{ day.label }}</label>
+        </div>}
+     </div>
+     <div class="flex flex-col gap-1">
+       <p class="font-bold mb-1">Schedule</p>
+      @for ( schedule of scheduleOption; track schedule) {
+        <div class="flex items-center gap-3">
+            <p-checkbox formControlName="schedule" value="{{schedule.value}}" inputId="day"></p-checkbox>
+            <label for="jobtype" class="text-base text-neutral-800 ">{{ schedule.label }}</label>
+        </div>}
+     </div>
+     <div class="flex flex-col gap-1">
+       <p class="font-bold mb-1">Shift</p>
+         @for (shift of shiftOption; track shift) {
+        <div class="flex items-center gap-3">
+            <p-checkbox formControlName="shift" value="{{shift.value}}" inputId="day"></p-checkbox>
+            <label for="jobtype" class="text-base text-neutral-800 ">{{shift.label }}</label>
+        </div> }
+     </div>
+     <mat-divider></mat-divider>
+           <div class="flex gap-3 justify-end">
+                 <button class="cancelbtn w-[15%]"> Cancel</button>
+                 <button  class="savebtn"> Save</button>
+           </div>
 </div>
 
-<mat-divider></mat-divider>
-      <div class="w-full h-[5%]"></div>
-      <div class="flex gap-3 justify-end custom-dialog-footer">
-            <button class="cancelbtn w-[15%]"> Cancel</button>
-            <button  class="savebtn"> Save</button>
-      </div>
     </form>
   </p-dialog>
   </div>

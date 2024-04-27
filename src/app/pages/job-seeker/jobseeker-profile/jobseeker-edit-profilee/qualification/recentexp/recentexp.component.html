@@ -9,18 +9,19 @@
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="More recent work experience" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
-    <div class="w-full h-[5%]"></div>
-    <form class="w-full flex flex-col gap-2" [formGroup]="fg" >
-      <p class="font-medium">Job title<span class="text-accent">*</span></p>
-      <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-full border"></app-text-input>
-      <p class="font-medium">Company</p>
-      <app-text-input [title]="''"  [control]="getFormControl('company')" class="rounded-lg w-full border" ></app-text-input>
-       <div class="w-full h-[5%]"></div>
-      <mat-divider></mat-divider>
-      <div class="w-full h-[5%]"></div>
+    <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
+      <div class="flex flex-col gap-1">
+        <p class="font-medium">Job title<span class="text-accent">*</span></p>
+        <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-full border"></app-text-input>
+      </div>
+      <div class="flex flex-col gap-1">
+        <p class="font-medium">Company</p>
+        <app-text-input [title]="''"  [control]="getFormControl('company')" class="rounded-lg w-full border" ></app-text-input>
+      </div>
+      <mat-divider class="my-3"></mat-divider>
       <div class="flex gap-3 justify-end">
              <button class="deletebtn "> Delete</button>
-             <button class="cancelbtn w-[15%]"> Cancel</button>
+             <button class="cancelbtn"> Cancel</button>
             <button  class="savebtn"> Save</button>
       </div>
     </form>

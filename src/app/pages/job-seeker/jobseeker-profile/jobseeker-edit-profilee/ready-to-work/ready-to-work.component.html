@@ -1,27 +1,23 @@
 
 <div class="w-full h-full justify-center flex">
-  <div class="w-[40%] h-full p-2">
-    <button (click)="returntoprofile()" class="profilebtn"><mat-icon>arrow_back</mat-icon> Profile</button>
-    <div class="w-full h-[3%]"></div>
-    <p class="text-3xl font-semibold tracking-wider">Ready to work</p>
-    <p class="text-neutral-700 py-3 text-lg">Let employers know that you can begin working right away.</p>
-    <div class="w-full h-[5%]"></div>
+  <div class="w-[40%] h-full p-2 flex flex-col gap-5">
+    <button (click)="returntoprofile()" class="profilebtn gap-2"><mat-icon>arrow_back</mat-icon> Profile</button>
+    <p class="text-[27px] font-medium tracking-wide">Ready to work</p>
+    <p class="text-neutral-700 py-3 text-base">Let employers know that you can begin working right away.</p>
     <div class="w-full flex  items-center justify-start gap-2">
        <form [formGroup]="fg" class="flex justify-center items-center">
           <p-selectButton [options]="stateOptions" formControlName="readytowork" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg text-sm "></p-selectButton>
       </form>
-      <p class=" text-neutral-800 text-xl font-extralight">
+      <p class=" text-neutral-800 text-base font-extralight">
           I'm available to start immediately.
       </p>
   </div>
-  <div class="w-full h-[5%]"></div>
-  <div class="flex gap-4 ">
+  <div class="flex justify-end gap-3">
+    <button class="cancelbtn"> Cancel</button>
         <button  class="savebtn"> Save</button>
-        <button class="cancelbtn"> Cancel</button>
       </div>
-      <div class="w-full h-[5%]"></div>
   <div class="flex justify-center">
-    <p class="text-neutral-800 text-sm">©2024 Indeed - Cookies, Privacy and Terms - Your Privacy Choices</p>
+    <p class="text-neutral-700 text-xs">©2024 Indeed - Cookies, Privacy and Terms - Your Privacy Choices</p>
   </div>
   </div>
 

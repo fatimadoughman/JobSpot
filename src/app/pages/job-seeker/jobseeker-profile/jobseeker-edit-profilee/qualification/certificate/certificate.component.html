@@ -9,17 +9,12 @@
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="Add certificate" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
-    <div class="w-full h-[5%]"></div>
     <form class="w-full flex flex-col gap-2" [formGroup]="fg" >
       <p class="font-medium">Certification name<span class="text-accent">*</span></p>
       <app-text-input [title]="''"  [control]="getFormControl('name')"  class="rounded-lg w-full border"></app-text-input>
-
-
-       <div class="w-full h-[5%]"></div>
-      <mat-divider></mat-divider>
-      <div class="w-full h-[5%]"></div>
+      <mat-divider class="my-3"></mat-divider>
       <div class="flex gap-3 justify-end">
-            <button class="cancelbtn w-[15%]"> Cancel</button>
+            <button class="cancelbtn"> Cancel</button>
             <button class="cancelbtn "> Save and add another</button>
             <button  class="savebtn"> Save</button>
       </div>

@@ -11,40 +11,32 @@
       <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
       <div class="dialog">
         <p-dialog mindialog header="Edit pay" [(visible)]="visible" [modal]="true" [style]="{ width: '35vw' }" [draggable]="false" [resizable]="false">
-          <div class="w-full h-[5%]"></div>
-          <p class="font-semibold text-neutral-800">What is the minimum pay you'll consider in your search?</p>
-
-
-          <div class="flex gap-10">
-            <div class="flex flex-col">
-              <div class="w-full h-[10%]"></div><div class="w-full p-4 flex items-center gap-2 border border-neutral-500 rounded-lg bg-[#f0f0ff]">
-                <span class="material-icons text-accent">error</span>
-                <p class="text-sm text-neutral-800 font-light">Employers can't see this.</p>
-              </div>
+          <div class="flex gap-4 flex-col">
+            <p class="font-semibold text-neutral-800">What is the minimum pay you'll consider in your search?</p>
+            <div class="w-full p-4 flex items-center gap-2 border border-neutral-500 rounded-lg bg-[#f0f0ff]">
+              <span class="material-icons text-accent">error</span>
+              <p class="text-sm text-neutral-800 font-light">Employers can't see this.</p>
+            </div>
+            <div class="flex flex-col gap-1">
               <p class="text-neutral-800 font-semibold">Minimum base pay</p>
               <app-text-input title="" [control]="getFormControl('base')" class="rounded-lg w-full border" [icon]="'&#36;'" ></app-text-input>
-              <div class="w-full h-[5%]"></div>
-
             </div>
             <div class="flex flex-col">
-              <div class="w-full h-[20px]"></div>
-              <p class="text-neutral-800 font-semibold">Pay period</p>
-              <form class="w-full flex flex-col gap-2 " [formGroup]="fg">
+              <p class="text-neutral-800 font-semibold mb-1">Pay period</p>
+              <form class="w-full flex flex-col gap-1 " [formGroup]="fg">
                 @for (period of paymentUnit; track period){
                   <div class="flex items-center gap-4">
                     <p-radioButton formControlName="period" [value]="period.name" class="border-x-neutral-700 border rounded-full"></p-radioButton>
-                    <label for="{{ period.name }}" class="cursor-pointer text-neutral-800">{{ period.name }}</label>
+                    <label for="{{ period.name }}" class="cursor-pointer text-base text-neutral-800">{{ period.name }}</label>
                   </div>
                 } </form>
             </div>
-          </div>
-          <div class="w-full h-8"></div>
-          <mat-divider></mat-divider>
-          <div class="w-full h-5"></div>
-          <div class="flex gap-3 justify-end">
-            <button class="deletebtn">Delete</button>
-            <button class="cancelbtn w-[15%]">Cancel</button>
-            <button class="savebtn">Save</button>
+            <mat-divider></mat-divider>
+            <div class="flex gap-3 justify-end">
+              <button class="deletebtn">Delete</button>
+              <button class="cancelbtn">Cancel</button>
+              <button class="savebtn">Save</button>
+            </div>
           </div>
         </p-dialog>
       </div>

@@ -3,15 +3,14 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-
-
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-jobseeker-profile',
   templateUrl: './jobseeker-profile.component.html',
   styleUrls: ['./jobseeker-profile.component.scss'],
   standalone:true,
- imports:[MatDividerModule,MatIcon]
+ imports:[MatDividerModule, MatIcon, MatTooltipModule]
 })
 export class jobseekerProfileComponent implements OnInit {
 

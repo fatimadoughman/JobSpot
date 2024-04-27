@@ -2,16 +2,18 @@
 <div class=" w-[40%] h-full ">
 
   <div class="flex justify-between items-center ">
-    <p class="text-4xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
-    <img src="assets\images\feature-logo-card\emailmar2.svg" class="w-[15%] rounded-full">
+    <p class="text-3xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
+    <button class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
+      <img src="assets/images/profile-avatar.jpeg" class="w-full rounded-full">
+    </button>
   </div>
 
 
-<div class="my-3 flex justify-between items-center cursor-pointer hover:bg-neutral-100 hover:rounded-xl" (click)="editinfo()">
+<div class="my-4 flex justify-between items-center cursor-pointer p-2 hover:bg-neutral-100 hover:rounded-xl" (click)="editinfo()">
   <div class=" flex flex-col justify-start gap-2 p-2">
-   <p class="items-center flex gap-2 text-neutral-700"><mat-icon>mail</mat-icon >fatimadoughman710&#64;gmail.com </p>
-   <p class="items-center flex gap-2 text-neutral-700" ><mat-icon>phone</mat-icon> 76382904</p>
-   <p class="items-center flex gap-2 text-neutral-700"><mat-icon>location_on</mat-icon> Lebanon - Nabatieh</p>
+   <p class="items-center flex gap-2 text-neutral-700 text-base"><mat-icon>mail</mat-icon >fatimadoughman710&#64;gmail.com </p>
+   <p class="items-center flex gap-2 text-neutral-700 text-base" ><mat-icon>phone</mat-icon> 76382904</p>
+   <p class="items-center flex gap-2 text-neutral-700 text-base"><mat-icon>location_on</mat-icon> Lebanon - Nabatieh</p>
   </div>
   <span class="material-symbols-outlined font-bold w-[10%]">chevron_right</span>
  </div>
@@ -22,7 +24,7 @@
 <div class="gap-5 flex">
   <button class="resumebtn">Upload Resume</button>
   <button class="resumebtn">Build an JobSpot Resume</button></div>
-  <p class="text-neutral-700">By continuing, you agree to receive job opportunities from JobSpot.</p>
+  <p class="text-neutral-700 text-base">By continuing, you agree to receive job opportunities from JobSpot.</p>
  </div>
 
  <!-- <div class="w-full border border-neutral-500 flex items-center rounded-lg">
@@ -30,11 +32,11 @@
   <p class="text-xl font-medium">mycv.pdf</p>
 </div> -->
 
-<div class=" flex flex-col h-[66%] w-full">
-  <p class="text-xl font-semibold tracking-wide py-4">Improve your job matches</p>
+<div class=" flex flex-col w-full">
+  <p class="text-2xl font-medium py-4">Improve your job matches</p>
   @for (card of cardimprove; track card) {
     <mat-divider ></mat-divider>
-    <div class="pl-2 cursor-pointer hover:bg-neutral-100 py-2 items-center flex w-full justify-between" (click)="gotoPath(card.path)">
+    <div class="pl-2 cursor-pointer hover:bg-neutral-100 py-3 items-center flex w-full justify-between" (click)="gotoPath(card.path)">
       <div class="flex flex-col">
       <p class=" font-medium text-lg">{{card.title}}</p>
       <p class="text-neutral-700 text-sm">{{ card.desc}}</p>
