@@ -264,6 +264,26 @@ export const routes: Routes = [
                 //     permission: Permission.CanAccessServicesManagement
                 // },
               },
+              {    
+                path: ApplicationRoutes.Settings,
+                loadComponent: () => import('./pages/settings/components/settings/settings.component'
+                ).then(mod => mod.SettingsComponent),
+                children: [
+                    {
+                        path: ApplicationRoutes.AccountSettings,
+                        loadComponent: () => import('./pages/settings/components/account-settings/account-settings.component'
+                        ).then(mod => mod.AccountSettingsComponent)
+                    },
+                    {
+                        path: ApplicationRoutes.PrivacySettings,
+                        loadComponent: () => import('./pages/settings/components/private-settings/private-settings.component'
+                        ).then(mod => mod.PrivateSettingsComponent),
+                        // canActivate: [AuthenticationGuard],
+                        // data: {
+                        //     permission: Permission.CanAccessServicesManagement
+                        // },
+                    },]
+              },
         ]
     },
               path: ApplicationRoutes.Settings,

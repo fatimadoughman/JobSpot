@@ -47,7 +47,7 @@
                     <span class="ml-3">{{title}}</span>
                   </button>
                 }
-                <button mat-menu-item class="flex">
+                <button mat-menu-item (click)="openSettings()" class="flex">
                   <i class="pi pi-cog"></i>
                   <span class="ml-3">Settings</span>
                 </button>
@@ -55,7 +55,7 @@
                   <i class="pi pi-question-circle"></i>
                   <span class="ml-3">Help Center</span>
                 </button>
-                <button mat-menu-item class="flex">
+                <button mat-menu-item (click)="signUp()" class="flex">
                   <i class="pi pi-sign-out"></i>
                   <span class="ml-3">Sign out</span>
                 </button>
