@@ -221,17 +221,17 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.Settings,
-              loadComponent: () => import('./pages/setting/settings/settings.component'
+              loadComponent: () => import('./pages/settings/components/settings/settings.component'
             ).then(mod => mod.SettingsComponent),
               children: [
                   {
                       path: ApplicationRoutes.AccountSettings,
-                      loadComponent: () => import('./pages/setting/settings/account-settings/account-settings.component'
+                      loadComponent: () => import('./pages/settings/components/account-settings/account-settings.component'
                       ).then(mod => mod.AccountSettingsComponent)
                   },
                   {
-                      path: ApplicationRoutes.Privacysettings,
-                      loadComponent: () => import('./pages/setting/settings/private-settings/private-settings.component'
+                      path: ApplicationRoutes.PrivacySettings,
+                      loadComponent: () => import('./pages/settings/components/private-settings/private-settings.component'
                       ).then(mod => mod.PrivateSettingsComponent),
                       // canActivate: [AuthenticationGuard],
                       // data: {

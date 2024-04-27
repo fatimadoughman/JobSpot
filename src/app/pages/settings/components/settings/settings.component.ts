@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { AccountSettingsComponent } from './account-settings/account-settings.component';
-import { PrivateSettingsComponent } from './private-settings/private-settings.component';
+import { AccountSettingsComponent } from '../account-settings/account-settings.component';
+import { PrivateSettingsComponent } from '../private-settings/private-settings.component';
 import { Router, RouterOutlet } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 @Component({
   selector: 'app-settings',
   templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.css'],
+  styleUrls: ['./settings.component.scss'],
   standalone:true,
   imports:[AccountSettingsComponent,PrivateSettingsComponent,RouterOutlet]
 })
@@ -25,7 +25,7 @@ export class SettingsComponent implements OnInit {
     if (section === 'account') {
       this.router.navigate([`${ApplicationRoutes.Settings}/${ApplicationRoutes.AccountSettings}`]);
     } else if (section === 'privacy') {
-      this.router.navigate([`${ApplicationRoutes.Settings}/${ApplicationRoutes.Privacysettings}`]);
+      this.router.navigate([`${ApplicationRoutes.Settings}/${ApplicationRoutes.PrivacySettings}`]);
     }
 
   }

@@ -1,0 +1,33 @@
+<div class="h-full w-full flex">
+  <div class="w-[30%] bg-[#F3F2F1]  flex flex-col " [class.h-[110vh]]="activeSection === 'privacy'">
+    <p class="text-[25px] font-semibold tracking-wide font-sans p-6">Settings</p>
+
+    <div class="items-center flex hover:border-neutral-500 gap-6 py-4 px-3 cursor-pointer"
+         [class.bg-white]="activeSection === 'account'"
+         [class.border-2]="activeSection === 'account'"
+         [class.border-neutral-500]="activeSection === 'account'"
+         (click)="setActiveSection('account')">
+      <span class="material-icons">person</span>
+      <div class="flex flex-col gap-1">
+        <p class="text-xl font-medium">Account settings</p>
+        <p class="text-xs">Contact information and password</p>
+      </div>
+      <span class="material-icons ml-14">chevron_right</span>
+    </div>
+
+    <div class="items-center flex hover:border-neutral-500 gap-6 p-4 cursor-pointer"
+         [class.bg-white]="activeSection === 'privacy'"
+         [class.border-2]="activeSection === 'privacy'"
+         [class.border-neutral-500]="activeSection === 'privacy'"
+         (click)="setActiveSection('privacy')">
+      <span class="material-icons">lock</span>
+      <div class="flex flex-col gap-1">
+        <p class="text-xl font-medium">Privacy settings</p>
+        <p class="text-xs">Information about JobSpot privacy settings</p>
+      </div>
+      <span class="material-icons">chevron_right</span>
+    </div>
+
+  </div>
+  <div class="w-[60%]"> <router-outlet></router-outlet></div>
+</div>
