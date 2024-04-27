@@ -3,25 +3,22 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import {MatTabsModule} from '@angular/material/tabs';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { MenuModule } from 'primeng/menu';
-import { MenuItem } from 'primeng/api';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
+import {MatMenuModule} from '@angular/material/menu';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [MatToolbarModule,MatTabsModule,RouterModule, MenuModule, OverlayPanelModule,]
+  imports: [MatToolbarModule,MatTabsModule,RouterModule, MatMenuModule]
 })
 export class HeaderComponent implements OnInit {
  auth:boolean=true;
  userRole$: Observable<string>;
- items: MenuItem[]
  title: string;
  icon: string;
 
@@ -40,49 +37,6 @@ export class HeaderComponent implements OnInit {
       this.title = 'Job Posting'
       this.icon = 'pi-briefcase'
     }
-
-    this.items = [
-      {
-          label: '',
-          items: [
-              {
-                  label: 'Profile',
-                  icon: 'pi pi-user',
-                  command: () => {
-                      // this.update();
-                  }
-              },
-              {
-                  label: this.title,
-                  icon: `pi ${this.icon}`,
-                  command: () => {
-                    this.openResumeDialog();
-                  }
-              },
-              {
-                  label: 'Settings',
-                  icon: 'pi pi-cog',
-                  command: () => {
-                      // this.delete();
-                  }
-              },
-              {
-                  label: 'Help Center',
-                  icon: 'pi pi-question-circle',
-                  command: () => {
-                      // this.delete();
-                  }
-              },
-              {
-                  label: 'Sign out',
-                  icon: 'pi pi-sign-out',
-                  command: () => {
-                      // this.delete();
-                  }
-              },
-          ]
-      }
-  ];
   }
 
   Login(){
@@ -102,9 +56,9 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  openResumeDialog(): void {
+  openResumeDialog() {
     this.dialog.open(ResumeComponent, {
-      width: '700px',
+      width: '600px',
       height:'250px',
       data: {}
     });
