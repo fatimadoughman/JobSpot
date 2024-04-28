@@ -3,7 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
-import { ApllyToJobFormGroupService } from '../../../../form-groups/apply-to-job-form-group.service';
+import { ApllyToJobFormGroupService } from '../../form-groups/apply-to-job-form-group.service';
 import { ReactiveFormsModule } from '@angular/forms';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { MatIconModule } from '@angular/material/icon';
