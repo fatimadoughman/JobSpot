@@ -25,6 +25,10 @@ export class QualificationComponent implements OnInit {
   constructor(private router:Router) { }
 
   ngOnInit() {
+    const targetElement = document.getElementById('qualifications')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
   }
 
   returntoprofile(){

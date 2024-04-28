@@ -11,7 +11,7 @@ constructor(public fb: FormBuilder) { }
 
 getFormGroup(): FormGroup {
     return new FormGroup({
-        readytowork: new FormControl(null),
+        readytowork: new FormControl('Yes'),
         dateofbeingready:new FormControl(null)
     });
 }

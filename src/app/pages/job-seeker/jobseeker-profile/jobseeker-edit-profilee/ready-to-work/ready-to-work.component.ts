@@ -19,6 +19,7 @@ export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
   fg: FormGroup;
   showErrorMessage = false;
   visibile:boolean=false;
+  minDate: Date = new Date();
   stateOptions: any[] = [
     { label: 'Yes', value: 'Yes' },
     { label: 'No', value: 'No' }
@@ -47,5 +48,12 @@ cancel(){
 }
 save(){
   this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
+}
+
+onShowCalendar() {
+  const targetElement = document.getElementById('down')
+    if (targetElement) {
+      targetElement.scrollIntoView({ block: "start" });
+    }
 }
 }
