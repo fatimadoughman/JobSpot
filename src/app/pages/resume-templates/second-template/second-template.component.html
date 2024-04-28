@@ -1,4 +1,10 @@
-<div class="w-full flex flex-col justify-center items-center pt-14 pb-7">
+<div class="relative w-full flex flex-col justify-center items-center pt-14 pb-7">
+  <button (click)="backToChooseTemplate()" class="absolute top-6 left-6 profilebtn flex items-center justify-center gap-2">
+    <span class="material-icons">
+      arrow_back
+      </span>
+    <span>Back</span>
+  </button>
   <div class="w-[70%] flex justify-center items-center border border-b-0 border-neutral-200">
     <div class="bg-[#DCD0D0] w-4 h-[52px]"></div>
     <div class="bg-secondTemplate w-[33.3%] h-[52px]"></div>
@@ -22,7 +28,7 @@
       <div class="absolute top-0 left-0 z-20 h-64 w-4 bg-[#DCD0D0]"></div>
       <div class="absolute top-0 left-4 z-20 w-[33%] h-full text-white bg-secondTemplate p-7 flex flex-col gap-6">
         <div class="w-full flex items-center justify-center mb-7">
-          <img class="border-4 rounded-full h-64 w-64 border-white bg-white" src="assets/images/avatar.webp"/>
+          <img class="border-4 rounded-full h-64 w-64 border-white bg-white" src="assets/images/template-avatar.jpeg"/>
         </div>
         <div class="flex flex-col gap-2">
           <p class="font-semibold text-xl tracking-wider">PROFILE</p>
@@ -69,7 +75,7 @@
     <div class="flex flex-col w-[66%] justify-start items-center">
       <div class="h-64 w-full bg-[#DCD0D0] flex items-center pl-10">
         <div class="w-[60%] flex flex-col gap-1">
-          <p class="text-6xl font-medium tracking-wider w-1/2">FATIMA TARHINI</p>
+          <p class="text-6xl font-medium tracking-wider w-1/2">TONNIE THOMSEN</p>
           <p class="text-lg font-serif font-medium tracking-wider">Full Stack Developer</p>
         </div>
       </div>

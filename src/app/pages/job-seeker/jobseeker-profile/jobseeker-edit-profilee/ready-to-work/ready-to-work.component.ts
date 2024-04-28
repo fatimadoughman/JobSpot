@@ -7,13 +7,16 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { ReadyToWorkFormGroupService } from '../form-Group/form-group-ready-to-work/ready-to-work-form-group.service';
 import { CalendarModule } from 'primeng/calendar';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-ready-to-work',
   templateUrl: './ready-to-work.component.html',
   styleUrls: ['./ready-to-work.component.scss'],
   standalone:true,
-  imports:[MatIcon,SelectButtonModule,ReactiveFormsModule,CalendarModule]
+  providers: [MessageService],
+  imports:[MatIcon,SelectButtonModule,ReactiveFormsModule,CalendarModule, ToastModule]
 })
 export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
   fg: FormGroup;
@@ -27,6 +30,7 @@ export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
 
   constructor(private router:Router,
     private readytowork:ReadyToWorkFormGroupService,
+    private messageService: MessageService
   ) {
     super();
   }
@@ -47,7 +51,10 @@ cancel(){
   this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
 }
 save(){
-  this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
+  this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
+  setTimeout(() => {
+     this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
+  }, 3000);
 }
 
 onShowCalendar() {

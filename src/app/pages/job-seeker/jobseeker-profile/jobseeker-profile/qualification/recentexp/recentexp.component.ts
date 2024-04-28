@@ -7,13 +7,16 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { RecentFormGroupService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/recent-form-group.service';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-recentexp',
   templateUrl: './recentexp.component.html',
   styleUrls: ['./recentexp.component.scss'],
   standalone:true,
-  imports:[MatIcon,DialogModule,ButtonModule,ReactiveFormsModule,MatDivider,TextInputComponent]
+  providers: [MessageService],
+  imports:[MatIcon,DialogModule,ButtonModule,ReactiveFormsModule,MatDivider,TextInputComponent, ToastModule]
 })
 export class RecentexpComponent extends  BaseComponent implements OnInit {
   fg:FormGroup;
@@ -27,7 +30,7 @@ export class RecentexpComponent extends  BaseComponent implements OnInit {
 
     }
     constructor(
-                private recentformgroupservice:RecentFormGroupService ) {
+                private recentformgroupservice:RecentFormGroupService ,private messageService: MessageService ) {
         super();  }
 
     ngOnInit(): void {
@@ -39,6 +42,7 @@ export class RecentexpComponent extends  BaseComponent implements OnInit {
   }
  delete(){
   this.visible=false;
+  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your recent work experience has been deleted.' });
  }
   save(){
      this.visible=false;

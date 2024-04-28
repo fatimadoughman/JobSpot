@@ -2,7 +2,9 @@ import { NgStyle } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { Router } from '@angular/router';
 import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 @Component({
   selector: 'app-resume',
@@ -20,6 +22,7 @@ export class ResumeComponent implements OnInit {
   imageLink: string;
 
   constructor(private dialogRef: MatDialogRef<ResumeComponent>,
+    private router: Router,
     private dialog: MatDialog
   ) { }
 
@@ -58,5 +61,10 @@ export class ResumeComponent implements OnInit {
 
   onDeleteSelectedFile() {
     this.uploadedFile = null;
+  }
+
+  openChooseTemplate() {
+    this.router.navigate([`${ApplicationRoutes.ChooseTemplate}`]);
+    this.close();
   }
 }

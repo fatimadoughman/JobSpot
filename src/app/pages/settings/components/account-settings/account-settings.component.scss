@@ -36,5 +36,18 @@
   color: var(--accent-color) !important;
 }
 
+.closebtn{
+  @apply text-base font-semibold px-3 py-2 w-[25%];
+  background-color:white!important;
+  color:  rgb(176, 65, 65)!important;
+}
+
+.closebtn:hover {
+  background-color:rgb(176, 65, 65)  !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgb(222, 221, 221) !important;
+  color:  white!important;
+}
+
 
 }

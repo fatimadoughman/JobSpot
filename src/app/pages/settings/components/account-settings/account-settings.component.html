@@ -91,13 +91,7 @@
         <p-button label="Sign out" class="setButton" (onClick)="signout()"></p-button>
     </div>
     <mat-divider></mat-divider>
-    <p class="text-[#a32222] font-semibold cursor-pointer">Close my account</p>
+    <button class="closebtn" (click)="close()">Close my account</button>
   </div>
 </div>
-
-    @if (clickcancel) {
-        <button mat-button (click)="openSnackbar()">Show Snackbar</button>
-  }
-@if (clicksave) {
-  <button mat-button (click)="openSnackbar1()">Show Snackbar</button>
-}
+<p-toast position="bottom-center" key="bc"></p-toast>

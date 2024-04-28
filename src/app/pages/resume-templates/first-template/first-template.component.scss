@@ -16,4 +16,18 @@
         background-color: white !important;
         color: var(--firstTemplate-color) !important;
     }
+
+    .profilebtn{
+        @apply text-lg font-medium px-2 py-2 w-[7%];
+        background-color:white!important;
+        border-style: solid !important;
+        color:  var(--firstTemplate-color) !important;
+        border-radius: 10px;
+      
+      }
+      
+      .profilebtn:hover {
+        background-color: #e8dcf8  !important;
+        color: var(--firstTemplate-color) !important;
+      }
 }

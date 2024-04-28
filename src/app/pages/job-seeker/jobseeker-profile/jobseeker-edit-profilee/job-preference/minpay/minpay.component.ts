@@ -7,13 +7,16 @@ import { DialogModule } from 'primeng/dialog';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { MinumimpaymentService } from '../../form-Group/form-group-job/minimumpayment-form-group.service';
 import { RadioButtonModule } from 'primeng/radiobutton';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-minpay',
   templateUrl: './minpay.component.html',
   styleUrls: ['./minpay.component.scss'],
   standalone:true,
-  imports:[DialogModule,MatDividerModule,ButtonModule,TextInputComponent,ReactiveFormsModule,RadioButtonModule],
+  providers: [MessageService],
+  imports:[DialogModule,MatDividerModule,ButtonModule,TextInputComponent,ReactiveFormsModule,RadioButtonModule, ToastModule],
 })
 export class MinpayComponent extends  BaseComponent implements OnInit {
 
@@ -29,7 +32,7 @@ export class MinpayComponent extends  BaseComponent implements OnInit {
 
     }
     constructor(
-                private minpayformgroupservice:MinumimpaymentService) {
+                private minpayformgroupservice:MinumimpaymentService,private messageService: MessageService) {
         super();  }
 
     ngOnInit(): void {
@@ -50,5 +53,7 @@ export class MinpayComponent extends  BaseComponent implements OnInit {
      this.visible=false; }
  delete(){
   this.visible=false;
+  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your payment information has been deleted.' });
+
  }
 }

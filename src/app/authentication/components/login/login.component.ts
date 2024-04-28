@@ -12,7 +12,6 @@ import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-for
 import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/components/validator-parent-form.directive';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 
 @Component({
   selector: 'app-login',
@@ -32,7 +31,6 @@ export class LoginComponent extends BaseComponent implements OnInit {
 
   constructor(private router: Router,
     private loginFormGroupService: LoginFormGroupService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService ) {
       super();
@@ -72,7 +70,6 @@ export class LoginComponent extends BaseComponent implements OnInit {
         this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
       }
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

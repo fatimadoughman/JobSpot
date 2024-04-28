@@ -28,7 +28,7 @@
               <input (change)="onFileUploaded($event)" formControlName="resume" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
           </div>
       <!-- </form> -->
-        <button class="upload-btn text-nowrap">Build a JobSpot Resume</button>
+        <button (click)="openChooseTemplate()" class="upload-btn text-nowrap">Build a JobSpot Resume</button>
       </div>
       <p class="text-neutral-700 text-sm">By continuing, you agree to create a <u>public resume</u> and agree to receiving job opportunities from employers.</p>
     </div>

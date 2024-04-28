@@ -11,7 +11,6 @@ import { DropdownModule } from 'primeng/dropdown';
 import { CompanyNameService } from '../../services/company-name.service';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 
 @Component({
   selector: 'app-pay-and-benefits',
@@ -43,7 +42,6 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   constructor(private router: Router,
     private payAndBenefitsFormGroupService: PayAndBenefitsFormGroupService,
     private companyNameService: CompanyNameService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,) {
       super();
     }
@@ -65,7 +63,6 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

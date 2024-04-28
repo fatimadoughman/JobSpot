@@ -22,4 +22,18 @@
         background-color: white !important;
         color: var(--secondTemplate-color) !important;
     }
+
+    .profilebtn{
+        @apply text-lg font-medium px-2 py-2 w-[7%];
+        background-color:white!important;
+        border-style: solid !important;
+        color:  var(--secondTemplate-color) !important;
+        border-radius: 10px;
+      
+      }
+      
+      .profilebtn:hover {
+        background-color: #ede6e6 !important;
+        color: var(--secondTemplate-color) !important;
+      }
 }

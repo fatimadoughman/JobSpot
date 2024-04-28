@@ -17,4 +17,11 @@ describbrowse:string="Find and explore the dream companies where you envision yo
 examplebrowse:string="Popular : Twitter, Microsoft, Apple, Facebook"
 placeholderbrowse:string="Company name or keyword"
 
+ngOnInit() {
+  const targetElement = document.getElementById('browse-companies')
+    if (targetElement) {
+      targetElement.scrollIntoView({ block: "end" });
+    }
+}
+
 }

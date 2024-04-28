@@ -5,15 +5,17 @@ import { TextInputComponent } from '@root/shared/components/text-input/text-inpu
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { CertificateService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/certificate-form-group.service';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-certificate',
   templateUrl: './certificate.component.html',
   styleUrls: ['./certificate.component.scss'],
   standalone:true,
-  imports:[ReactiveFormsModule,MatDivider,ButtonModule,DialogModule,TextInputComponent]
+  providers: [MessageService],
+  imports:[ReactiveFormsModule,MatDivider,ButtonModule,DialogModule,TextInputComponent, ToastModule]
 })
 export class CertificateComponent extends  BaseComponent implements OnInit {
   fg:FormGroup;
@@ -25,8 +27,8 @@ export class CertificateComponent extends  BaseComponent implements OnInit {
       return this.fg.controls[key] as FormControl;
 
     }
-    constructor(
-                private certificateformgroupservice:CertificateService,private _snackBar: MatSnackBar ) {
+    constructor(private certificateformgroupservice:CertificateService,
+      private messageService: MessageService) {
         super();  }
 
     ngOnInit(): void {
@@ -37,12 +39,9 @@ export class CertificateComponent extends  BaseComponent implements OnInit {
   cancel(){
     this.visible=false;
   }
-  openSnackbar1() {
-    this._snackBar.open('All changes have successfully saved!  Waiting for another', 'Close', {
-      duration: 3000,
-    });}
+
   saveandopenagain(){
-    this.openSnackbar1();
+    this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
      this.visible=true;
    }
 save(){

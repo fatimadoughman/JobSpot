@@ -1,4 +1,10 @@
-<div class="w-full flex flex-col justify-center items-center py-7">
+<div class="relative w-full flex flex-col justify-center items-center py-7">
+  <button (click)="backToChooseTemplate()" class="absolute top-6 left-6 profilebtn flex items-center justify-center gap-2">
+    <span class="material-icons">
+      arrow_back
+      </span>
+    <span>Back</span>
+  </button>
   <div class="w-[70%] bg-[#FBFAFD] flex justify-end border border-b-0 border-neutral-200">
     @if (!isEditMode) {
       <button (click)="onClickEdit()">
@@ -16,9 +22,9 @@
   </div>
   <div id="thirdTemplate" class="w-[70%] flex flex-col justify-center items-start bg-[#FBFAFD] border border-t-0 border-neutral-200 p-12 pt-2 gap-10">
       <div class="relative w-full h-32 border-2 flex justify-center items-center gap-40">
-        <img class="absolute left-3 top-3 h-[80%] bg-neutral-100" src="assets/images/avatar.webp"/>
-        <p class="text-[42px] tracking-wider">FATIMA DOUGHMAN</p>
-          <p class="absolute -bottom-5 text-xl text-white py-1 px-14 bg-thirdTemplate">GRAPHIC DESIGNER</p>
+        <img class="absolute left-3 top-3 h-[80%] bg-neutral-100" src="assets/images/template-avatar.jpeg"/>
+        <p class="text-[42px] tracking-wider">TONNIE THOMSEN</p>
+          <p class="absolute -bottom-5 text-xl text-white py-1 px-14 bg-thirdTemplate">Full Stack Developer</p>
       </div>
       <div class="w-full flex justify-evenly gap-4">
         <div class="flex gap-2 items-center">

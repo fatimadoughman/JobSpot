@@ -3,7 +3,7 @@ import { Component, Input, OnInit } from '@angular/core';
 @Component({
   selector: 'app-card-open-jobs',
   templateUrl: './card-open-jobs.component.html',
-  styleUrls: ['./card-open-jobs.component.css'],
+  styleUrls: ['./card-open-jobs.component.scss'],
   standalone:true
 })
 export class CardOpenJobsComponent implements OnInit {

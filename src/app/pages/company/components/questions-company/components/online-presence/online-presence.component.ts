@@ -7,7 +7,6 @@ import { Router } from '@angular/router';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 import { CheckboxModule } from 'primeng/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
@@ -32,7 +31,6 @@ export class OnlinePresenceComponent extends BaseComponent implements OnInit {
 
   constructor(private router: Router,
     private onlinePresenceFormGroupService: OnlinePresenceFormGroupService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,
     private dialog: MatDialog) {
       super();
@@ -104,7 +102,6 @@ export class OnlinePresenceComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       this.router.navigate([`${ApplicationRoutes.PayAndBenefits}`]);
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

@@ -7,7 +7,6 @@ import { Router } from '@angular/router';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 
 @Component({
   selector: 'app-about-company',
@@ -23,7 +22,6 @@ export class AboutCompanyComponent extends BaseComponent implements OnInit {
   constructor(private router: Router,
     private aboutCompanyFormGroupService: AboutCompanyFormGroupService,
     private companyNameService: CompanyNameService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,) {
       super();
     }
@@ -43,7 +41,6 @@ export class AboutCompanyComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       this.router.navigate([`${ApplicationRoutes.AdditionalInfo}`]);
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

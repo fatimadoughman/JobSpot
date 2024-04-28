@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 @Component({
   selector: 'app-perks-benefits',
   templateUrl: './perks-benefits.component.html',
-  styleUrls: ['./perks-benefits.component.css'],
+  styleUrls: ['./perks-benefits.component.scss'],
   standalone:true,
 })
 export class PerksBenefitsComponent implements OnInit {

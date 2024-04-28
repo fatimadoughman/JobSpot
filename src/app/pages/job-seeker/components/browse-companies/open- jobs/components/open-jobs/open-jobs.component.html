@@ -1,0 +1,35 @@
+<div class=" w-full bg-neutral-100">
+  <div class="w-full flex flex-col justify-start items-center">
+    <div class="flex justify-start w-[70%] py-6">
+        <p class="text-4xl font-bold text-neutral-800">
+           Open Jobs
+        </p>
+    </div>
+    <div class="w-[70%] openjobparent grid-cols-2 grid-rows-3">
+      @for(card of cardopenjobs.slice(currentIndex, currentIndex + slotsToShow); track card){
+      <app-card-open-jobs class="h-full w-full"  [icon]="card.icon" [title]="card.title" [location]="card.location"  [buttons]="card.buttons">
+      </app-card-open-jobs>
+    }
+  </div>
+  <div class="card flex justify-center w-[70%] py-7">
+    <div class="flex gap-12">
+      <!-- First button -->
+      <button (click)="updateVisibleCardOpenJobs('first')"  [disabled]="isFirstButtonDisabled">
+          <i class="pi pi-angle-double-left" [ngClass]="{'text-neutral-300' : isFirstButtonDisabled}"></i>
+      </button>
+      <!-- Next button -->
+      <button (click)="updateVisibleCardOpenJobs('previous')"  [disabled]="isPreviousButtonDisabled">
+          <i class="pi pi-angle-left" [ngClass]="{'text-neutral-300' : isPreviousButtonDisabled}"></i>
+      </button>
+      <!-- Previous button -->
+      <button (click)="updateVisibleCardOpenJobs('next')" [disabled]="isNextButtonDisabled">
+          <i class="pi pi-angle-right" [ngClass]="{'text-neutral-300' : isNextButtonDisabled}"></i>
+      </button>
+      <!-- Last button -->
+      <button (click)="updateVisibleCardOpenJobs('last')"  [disabled]="isLastButtonDisabled">
+        <i class="pi pi-angle-double-right" [ngClass]="{'text-neutral-300' : isLastButtonDisabled}"></i>
+    </button>
+  </div>
+  </div>
+</div>
+</div>

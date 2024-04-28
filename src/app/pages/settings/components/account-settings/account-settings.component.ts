@@ -7,7 +7,8 @@ import { RadioButtonModule } from 'primeng/radiobutton';
 import { AccountTypeFormGroupService } from '../../form-groups/account-type-form-group.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
@@ -16,7 +17,8 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
   templateUrl: './account-settings.component.html',
   styleUrls: ['./account-settings.component.scss'],
   standalone:true,
-  imports:[MatDivider,DialogModule,ButtonModule,RadioButtonModule,ReactiveFormsModule,TextInputComponent]
+  providers: [MessageService],
+  imports:[MatDivider,DialogModule,ButtonModule,RadioButtonModule,ReactiveFormsModule,TextInputComponent, ToastModule]
 })
 export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   fg: FormGroup;
@@ -25,7 +27,7 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   visible1: boolean = false;
   visible2: boolean = false;
   visible3: boolean = false;
-  constructor( private accountformgroupservice:AccountTypeFormGroupService,private _snackBar: MatSnackBar,
+  constructor( private accountformgroupservice:AccountTypeFormGroupService,private messageService: MessageService,
     private router:Router,) {
     super();}
 
@@ -54,26 +56,24 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
      this.visible1=false;
      this.visible2=false;
      this.visible3=false;
-     this.openSnackbar();
-    }
-    openSnackbar() {
-      this._snackBar.open('No changes were made to your account.', 'Close', {
-        duration: 3000,
-      });}
+     this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Warn', detail: 'No changes detected.' });    }
 savebutton(){
   this.visible1=false;
   this.visible2=false;
   this.visible3=false;
-  this.openSnackbar1();
+  this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
+
 }
-openSnackbar1() {
-  this._snackBar.open('All changes have successfully saved!', 'Close', {
-    duration: 3000,
-  });}
 
  signout(){
   this.router.navigate([`${ApplicationRoutes.SignUp}`]);
  }
 
+ close(){
+   this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your account has been closed.' });
+   setTimeout(() => {
+    this.router.navigate([`${ApplicationRoutes.Empty}`]);
+  }, 3000);
+}
 
 }

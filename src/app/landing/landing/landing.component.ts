@@ -15,4 +15,11 @@ import { FeaturedJobsComponent } from '../featured jobs/featured-jobs/featured-j
 })
 export class LandingComponent {
 
+  ngOnInit() {
+    const targetElement = document.getElementById('landing')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
+  }
+
 }

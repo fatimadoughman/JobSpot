@@ -2,7 +2,7 @@
 <div class=" w-[40%] h-full ">
 
   <div class="flex justify-between items-center ">
-    <p class="text-3xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
+    <p id="profile" class="text-3xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
     @if(uploadedProfile){
       <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
         <img src="{{imageLink}}" alt="profile" class="w-full rounded-full"/>
@@ -57,7 +57,7 @@
         <input (change)="onFileUploaded($event)" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
     </div>
 <!-- </form> -->
-  <button class="resumebtn">Build an JobSpot Resume</button></div>
+  <button (click)="openChooseTemplate()" class="resumebtn">Build an JobSpot Resume</button></div>
   <p class="text-neutral-700 text-base">By continuing, you agree to receive job opportunities from JobSpot.</p>
  </div>
 

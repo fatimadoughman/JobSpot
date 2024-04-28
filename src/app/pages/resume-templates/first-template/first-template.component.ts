@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-first-template',
@@ -13,7 +15,7 @@ export class FirstTemplateComponent implements OnInit {
 
   isEditMode: boolean = false
   
-  constructor() { }
+  constructor(private router:Router,) { }
 
   ngOnInit() {
   }
@@ -33,6 +35,10 @@ export class FirstTemplateComponent implements OnInit {
       pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 211, 298);
       pdf.save('myResume.pdf');
     })
+  }
+
+  backToChooseTemplate() {
+    this.router.navigate([`${ApplicationRoutes.ChooseTemplate}`]);
   }
 
 }
