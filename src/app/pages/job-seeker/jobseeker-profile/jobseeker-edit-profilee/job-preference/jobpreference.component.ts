@@ -22,8 +22,11 @@ export class JobPreferenceComponent implements OnInit {
   constructor(private router:Router) { }
 
   ngOnInit() {
+    const targetElement = document.getElementById('job-preferences')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
   }
-
 
   returntoprofile(){
     this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);

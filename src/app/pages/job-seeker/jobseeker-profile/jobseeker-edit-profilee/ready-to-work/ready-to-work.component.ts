@@ -5,18 +5,21 @@ import { Router } from '@angular/router';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { ReadyToWorkFormGroupService } from '../form-Group/form-Groups-qualification/ready-to-work-form-group.service';
+import { ReadyToWorkFormGroupService } from '../form-Group/form-group-ready-to-work/ready-to-work-form-group.service';
+import { CalendarModule } from 'primeng/calendar';
 
 @Component({
   selector: 'app-ready-to-work',
   templateUrl: './ready-to-work.component.html',
   styleUrls: ['./ready-to-work.component.scss'],
   standalone:true,
-  imports:[MatIcon,SelectButtonModule,ReactiveFormsModule]
+  imports:[MatIcon,SelectButtonModule,ReactiveFormsModule,CalendarModule]
 })
 export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
   fg: FormGroup;
   showErrorMessage = false;
+  visibile:boolean=false;
+  minDate: Date = new Date();
   stateOptions: any[] = [
     { label: 'Yes', value: 'Yes' },
     { label: 'No', value: 'No' }
@@ -40,5 +43,17 @@ export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
+cancel(){
+  this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
+}
+save(){
+  this.router.navigate([`${ApplicationRoutes.JobSeekerProfile}`]);
+}
 
+onShowCalendar() {
+  const targetElement = document.getElementById('down')
+    if (targetElement) {
+      targetElement.scrollIntoView({ block: "start" });
+    }
+}
 }

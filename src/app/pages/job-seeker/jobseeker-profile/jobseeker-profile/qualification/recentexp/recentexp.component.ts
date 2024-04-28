@@ -5,8 +5,8 @@ import { MatIcon } from '@angular/material/icon';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
-import { RecentFormGroupService } from '../../form-Group/form-Groups-qualification/recent-form-group.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
+import { RecentFormGroupService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/recent-form-group.service';
 
 @Component({
   selector: 'app-recentexp',
@@ -34,4 +34,16 @@ export class RecentexpComponent extends  BaseComponent implements OnInit {
       this.fg = this.recentformgroupservice.getFormGroup();
 
   }
+  cancel(){
+    this.visible=false;
+  }
+ delete(){
+  this.visible=false;
+ }
+  save(){
+     this.visible=false;
+   }
+
 }
+
+

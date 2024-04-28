@@ -51,4 +51,8 @@ export class jobtitlesComponent  extends  BaseComponent implements OnInit{
     cancel(){
       this.visible=false;
     }
+    save(){  this.visible=false; }
+   delete(){
+    this.visible=false;
+   }
   }

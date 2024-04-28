@@ -4,17 +4,18 @@ import { MatDividerModule } from '@angular/material/divider';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
-import { EducationFormGroupService } from '../../form-Group/form-Groups-qualification/education-form-group.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
-
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { LanguageFromGroupService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/language-form-group.service';
 @Component({
-  selector: 'app-education',
-  templateUrl: './education.component.html',
-  styleUrls: ['./education.component.scss'],
+  selector: 'app-language',
+  templateUrl: './language.component.html',
+  styleUrls: ['./language.component.scss'],
   standalone:true,
   imports:[DialogModule,MatDividerModule,ButtonModule,TextInputComponent,ReactiveFormsModule]
 })
-export class EducationComponent  extends  BaseComponent implements OnInit{
+export class LanguageComponent extends  BaseComponent implements OnInit {
+
   fg:FormGroup;
 
   visible: boolean = false;
@@ -27,12 +28,24 @@ export class EducationComponent  extends  BaseComponent implements OnInit{
 
     }
     constructor(
-                private educationformgroupservice:EducationFormGroupService ) {
+                private languageformgroupservice:LanguageFromGroupService,private _snackBar: MatSnackBar ) {
         super();  }
 
     ngOnInit(): void {
-      this.fg = this.educationformgroupservice.getFormGroup();
-
+      this.fg = this.languageformgroupservice.getFormGroup();
   }
-
+  cancel(){
+    this.visible=false;
+  }
+  openSnackbar1() {
+    this._snackBar.open('All changes have successfully saved! Waiting for another', 'Close', {
+      duration: 3000,
+    });}
+  saveandopenagain(){
+    this.openSnackbar1();
+     this.visible=true;
+   }
+save(){
+  this.visible=false;
+ }
 }

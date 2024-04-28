@@ -1,24 +1,20 @@
-
-<div class="w-full h-full justify-center flex">
-  <div class="w-[40%] h-full p-2 flex flex-col gap-5">
-    <button (click)="returntoprofile()" class="profilebtn gap-2"><mat-icon>arrow_back</mat-icon> Profile</button>
-    <p class="text-[27px] font-medium tracking-wide">Ready to work</p>
-    <p class="text-neutral-700 py-3 text-base">Let employers know that you can begin working right away.</p>
-    <div class="w-full flex  items-center justify-start gap-2">
-       <form [formGroup]="fg" class="flex justify-center items-center">
-          <p-selectButton [options]="stateOptions" formControlName="readytowork" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg text-sm "></p-selectButton>
-      </form>
-      <p class=" text-neutral-800 text-base font-extralight">
-          I'm available to start immediately.
-      </p>
+<div class="w-full justify-center flex" [class.h-[110vh]]="fg.get('readytowork')?.value === 'No'">
+  <div class="w-[40%] h-full p-2 flex flex-col gap-3">
+    <button (click)="returntoprofile()" class="profilebtn flex items-center gap-2"><mat-icon>arrow_back</mat-icon> Profile</button>
+    <p class="text-[27px] font-medium tracking-wide">Ready to Work</p>
+    <p class="text-neutral-700 py-3 text-lg">Let employers know that you can begin working right away.</p>
+    <form [formGroup]="fg" class="flex flex-col gap-4">
+      <p-selectButton [options]="stateOptions" formControlName="readytowork" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg text-sm w-fit"></p-selectButton>
+     @if (fg.get('readytowork')?.value === 'No') {
+        <p class="font-medium text-base">Please choose a time that you will be ready to start with:</p>
+        <p-calendar (onFocus)="onShowCalendar()" formControlName="dateofbeingready" [showIcon]="true" [minDate]="minDate" inputId="buttondisplay" class="border rounded-lg w-[30%]"></p-calendar>}
+    </form>
+    <div class="flex justify-end gap-3">
+      <button class="cancelbtn" (click)="cancel()">Cancel</button>
+      <button class="savebtn" (click)="save()">Save</button>
+    </div>
+    <div id="down" class="flex justify-center">
+      <p class="text-neutral-700 text-xs">©2024 Indeed - Cookies, Privacy and Terms - Your Privacy Choices</p>
+    </div>
   </div>
-  <div class="flex justify-end gap-3">
-    <button class="cancelbtn"> Cancel</button>
-        <button  class="savebtn"> Save</button>
-      </div>
-  <div class="flex justify-center">
-    <p class="text-neutral-700 text-xs">©2024 Indeed - Cookies, Privacy and Terms - Your Privacy Choices</p>
-  </div>
-  </div>
-
 </div>

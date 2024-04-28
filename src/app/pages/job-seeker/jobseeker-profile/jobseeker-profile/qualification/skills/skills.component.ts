@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
-import { SkillsFormGroupService } from '../../form-Group/form-Groups-qualification/skills-form-group.service';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { TextInputComponent } from "../../../../../../shared/components/text-input/text-input.component";
 import { MatDivider } from '@angular/material/divider';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { SkillsFormGroupService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/skills-form-group.service';
 
 @Component({
     selector: 'app-skills',
@@ -28,13 +29,27 @@ export class SkillsComponent extends  BaseComponent implements OnInit {
 
     }
     constructor(
-                private skills:SkillsFormGroupService) {
+                private skills:SkillsFormGroupService,private _snackBar: MatSnackBar) {
         super();  }
 
     ngOnInit(): void {
       this.fg = this.skills.getFormGroup();
 
   }
+  cancel(){
+    this.visible=false;
+  }
+  openSnackbar1() {
+    this._snackBar.open('All changes have successfully saved! Waiting for another', 'Close', {
+      duration: 3000,
+    });}
+  saveandopenagain(){
+    this.openSnackbar1();
+     this.visible=true;
+   }
+save(){
+  this.visible=false;
+ }
 
 }
 

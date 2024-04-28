@@ -21,6 +21,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   fg: FormGroup;
   clickcancel:boolean=false;
+  clicksave:boolean=false;
   visible1: boolean = false;
   visible2: boolean = false;
   visible3: boolean = false;
@@ -58,9 +59,17 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
     openSnackbar() {
       this._snackBar.open('No changes were made to your account.', 'Close', {
         duration: 3000,
-      });
-
+      });}
+savebutton(){
+  this.visible1=false;
+  this.visible2=false;
+  this.visible3=false;
+  this.openSnackbar1();
 }
+openSnackbar1() {
+  this._snackBar.open('All changes have successfully saved!', 'Close', {
+    duration: 3000,
+  });}
 
  signout(){
   this.router.navigate([`${ApplicationRoutes.SignUp}`]);

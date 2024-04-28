@@ -43,5 +43,12 @@ export class MinpayComponent extends  BaseComponent implements OnInit {
     { name: 'per day' },
     { name: 'per hour' }
   ];
-
+  cancel(){
+    this.visible=false;
+  }
+  save(){
+     this.visible=false; }
+ delete(){
+  this.visible=false;
+ }
 }

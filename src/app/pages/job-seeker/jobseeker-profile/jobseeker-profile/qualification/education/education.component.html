@@ -8,7 +8,7 @@
         </div>
         <div class="flex">
         <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
-        <p-dialog header="Add education" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+        <p-dialog header="Add education" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false" [closable]="false">
           <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
             <div class="flex flex-col gap-1">
               <p class="font-medium">Level of education<span class="text-accent">*</span></p>
@@ -20,9 +20,9 @@
             </div>
             <mat-divider class="my-3"></mat-divider>
             <div class="flex gap-3 justify-end">
-                  <button class="cancelbtn"> Cancel</button>
-                  <button class="cancelbtn "> Save and add another</button>
-                  <button  class="savebtn"> Save</button>
+                  <button class="cancelbtn" (click)="cancel()"> Cancel</button>
+                  <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button>
+                  <button  class="savebtn"(click)="save()"> Save</button>
             </div>
           </form>
         </p-dialog>
