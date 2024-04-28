@@ -70,6 +70,10 @@ export class jobseekerProfileComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    const targetElement = document.getElementById('profile')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
     this.fg = this.onlinePresenceFormGroupService.getFormGroup();
   }
 
@@ -135,6 +139,10 @@ export class jobseekerProfileComponent implements OnInit {
 
   editinfo(){
     this.router.navigate([`${ApplicationRoutes.JobSeekerEditProfile}`]);
+  }
+
+  openChooseTemplate() {
+    this.router.navigate([`${ApplicationRoutes.ChooseTemplate}`]);
   }
 
 }

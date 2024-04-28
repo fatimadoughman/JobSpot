@@ -9,7 +9,6 @@ import { CompanyNameService } from '../../services/company-name.service';
 import { AdditionalInfoFormGroupService } from '../../form-groups/additional-info-form-group.service';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 
 @Component({
@@ -26,7 +25,6 @@ export class AdditionalInfoComponent extends BaseComponent implements OnInit {
 
   constructor(private router: Router,
     private additionalInfoFormGroupService: AdditionalInfoFormGroupService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private companyNameService: CompanyNameService,
     private cdr: ChangeDetectorRef,) {
       super();
@@ -45,7 +43,6 @@ export class AdditionalInfoComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

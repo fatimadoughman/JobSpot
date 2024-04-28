@@ -7,7 +7,6 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { MatDividerModule } from '@angular/material/divider';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 
 @Component({
   selector: 'app-location-job-seeker',
@@ -28,7 +27,6 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
 
   constructor(private router: Router,
     private locationJobSeekerFormGroupService: LocationJobSeekerFormGroupService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,) {
       super();
     }
@@ -45,7 +43,6 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
     if (this.fg.valid) {
       this.router.navigate([`${ApplicationRoutes.MinimumPay}`]);
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

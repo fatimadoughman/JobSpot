@@ -229,6 +229,15 @@ export const routes: Routes = [
                 // },
             },
             {
+              path: ApplicationRoutes.ChooseTemplate,
+              loadComponent: () => import('./pages/resume-templates/choose-template/choose-template.component'
+              ).then(mod => mod.ChooseTemplateComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
+            {
               path: ApplicationRoutes.FirstTemplate,
               loadComponent: () => import('./pages/resume-templates/first-template/first-template.component'
               ).then(mod => mod.FirstTemplateComponent),

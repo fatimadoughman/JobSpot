@@ -5,7 +5,8 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { TextInputComponent } from "../../../../../../shared/components/text-input/text-input.component";
 import { MatDivider } from '@angular/material/divider';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 import { SkillsFormGroupService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/skills-form-group.service';
 
 @Component({
@@ -13,7 +14,8 @@ import { SkillsFormGroupService } from '../../../jobseeker-edit-profilee/form-Gr
     templateUrl: './skills.component.html',
     styleUrls: ['./skills.component.scss'],
     standalone: true,
-    imports: [ButtonModule, DialogModule, TextInputComponent,MatDivider,ReactiveFormsModule]
+    providers: [MessageService],
+    imports: [ButtonModule, DialogModule, TextInputComponent,MatDivider,ReactiveFormsModule, ToastModule]
 })
 export class SkillsComponent extends  BaseComponent implements OnInit {
 
@@ -29,7 +31,7 @@ export class SkillsComponent extends  BaseComponent implements OnInit {
 
     }
     constructor(
-                private skills:SkillsFormGroupService,private _snackBar: MatSnackBar) {
+                private skills:SkillsFormGroupService,private messageService: MessageService) {
         super();  }
 
     ngOnInit(): void {
@@ -39,12 +41,8 @@ export class SkillsComponent extends  BaseComponent implements OnInit {
   cancel(){
     this.visible=false;
   }
-  openSnackbar1() {
-    this._snackBar.open('All changes have successfully saved! Waiting for another', 'Close', {
-      duration: 3000,
-    });}
   saveandopenagain(){
-    this.openSnackbar1();
+    this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
      this.visible=true;
    }
 save(){

@@ -1,4 +1,10 @@
-<div class="w-full flex flex-col justify-center items-center pt-14 pb-7">
+<div class="relative w-full flex flex-col justify-center items-center pt-14 pb-7">
+  <button (click)="backToChooseTemplate()" class="absolute top-6 left-6 profilebtn flex items-center justify-center gap-2">
+    <span class="material-icons">
+      arrow_back
+      </span>
+    <span>Back</span>
+  </button>
   <div class="w-[70%] bg-[#FBFAFD] flex justify-end border border-b-0 border-neutral-200">
     @if (!isEditMode) {
       <button (click)="onClickEdit()">

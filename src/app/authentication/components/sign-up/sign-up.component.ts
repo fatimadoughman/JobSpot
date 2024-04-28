@@ -11,7 +11,6 @@ import { FormControlContainerValidatorDirective } from '@root/shared/automatic-f
 import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-form-validation/components/submission-validation-trigger.directive';
 import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/components/validator-parent-form.directive';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 
 @Component({
@@ -33,7 +32,6 @@ export class SignUpComponent extends BaseComponent implements OnInit {
 
   constructor(private router: Router,
     private signUpFormGroupService: SignUpFormGroupService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService) {
       super();
@@ -73,7 +71,6 @@ export class SignUpComponent extends BaseComponent implements OnInit {
         this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
       }
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

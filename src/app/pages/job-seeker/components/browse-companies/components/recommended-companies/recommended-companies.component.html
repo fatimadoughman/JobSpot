@@ -1,29 +1,32 @@
-<!-- <div class="h-full w-full flex flex-col items-center justify-center">
-  <div class="w-[90%] h-[90%] justify-center items-center">
-    <div class=" flex flex-col justify-center items-start w-[60%]">
-      <p class="text-2xl text-neutral-800 font-semibold tracking-widest"> Recommended Companies</p>
-      <p class="text-neutral-700 text-sm">Based on your profile, company preferences, and recent activity</p>
-  </div>
-  <app-featured-jobs class="w-full flex h-full justify-center"></app-featured-jobs>
-</div>
-</div> -->
-
-
-
-
 <div class="h-full w-full flex flex-col justify-start items-center gap-6">
-  <!-- <div class="h-[5%] w-full"></div> -->
   <div class="flex flex-col justify-center items-start w-[80%] pt-6 gap-2">
       <p class="text-3xl font-bold text-neutral-800">Recommended Companies</p>
       <p class="text-neutral-700 text-sm tracking-wider">Based on your profile, company preferences, and recent activity</p>
   </div>
-  <!-- <div class="h-[3%] w-full"></div> -->
-  <div class="parent w-[75%] h-[80%]">
-    @for(card of cardbrowse; track card){
-      <button type="button" mat-button>
+  <div class="parent w-[75%] grid-cols-3 grid-rows-2">
+    @for(card of cardbrowse.slice(currentIndex, currentIndex + slotsToShow); track card){
+      <button type="button" mat-button (click)="openCompanyProfile()">
       <app-cardfeature class="h-full w-full" [recommended]="true" [icon]="card.icon" [title]="card.title" [description]="card.description"  [buttons]="card.buttons">
       </app-cardfeature>
     </button>}
   </div>
-  <!-- <div class="h-[10%] w-full"></div> -->
+  <div class="card flex justify-center w-[75%] py-7">
+    <div class="flex gap-12">
+      <!-- First button -->
+      <button (click)="updateVisibleCardBrowse('first')"  [disabled]="isFirstButtonDisabled">
+          <i class="pi pi-angle-double-left" [ngClass]="{'text-neutral-300' : isFirstButtonDisabled}"></i>
+      </button>
+      <!-- Next button -->
+      <button (click)="updateVisibleCardBrowse('previous')"  [disabled]="isPreviousButtonDisabled">
+          <i class="pi pi-angle-left" [ngClass]="{'text-neutral-300' : isPreviousButtonDisabled}"></i>
+      </button>
+      <!-- Previous button -->
+      <button (click)="updateVisibleCardBrowse('next')" [disabled]="isNextButtonDisabled">
+          <i class="pi pi-angle-right" [ngClass]="{'text-neutral-300' : isNextButtonDisabled}"></i>
+      </button>
+      <!-- Last button -->
+      <button (click)="updateVisibleCardBrowse('last')"  [disabled]="isLastButtonDisabled">
+        <i class="pi pi-angle-double-right" [ngClass]="{'text-neutral-300' : isLastButtonDisabled}"></i>
+    </button>
+  </div>
 </div>

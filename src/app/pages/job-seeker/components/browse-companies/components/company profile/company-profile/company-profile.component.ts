@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { OpenJobsComponent } from '../../../open- jobs/open-jobs/open-jobs.component';
+import { OpenJobsComponent } from '../../../open- jobs/components/open-jobs/open-jobs.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { PerksBenefitsComponent } from '../perks-benefits/perks-benefits.component';
 
@@ -16,6 +16,17 @@ export class CompanyProfileComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    const targetElement = document.getElementById('company-profile')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
+  }
+
+  onScroll(){
+    const targetElement1 = document.getElementById('open-jobs')
+      if (targetElement1) {
+        targetElement1.scrollIntoView({ behavior: 'smooth' });
+      }
   }
 
 }

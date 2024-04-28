@@ -1,12 +1,12 @@
-<div class="flex w-full h-full flex-col items-center justify-center gap-4">
-    <div class="w-full h-[50%] bg-neutral-100 items-center justify-center flex">
+<div class="flex w-full flex-col items-center justify-center gap-4">
+    <div id="company-profile" class="w-full h-[50%] bg-neutral-100 items-center justify-center flex">
         <div class="w-[80%] items-start justify-start flex p-20 gap-8 h-full">
             <img src="assets\images\feature-logo-card\canva.svg" class="w-[15%]">
             <div class="gap-6 flex flex-col">
                 <div class="flex flex-col gap-4 items-start">
                     <div class="flex gap-5 items-center">
                         <p class="font-semibold text-5xl">Canva</p>
-                        <button class="jobsnbbtn mt-1">3 jobs</button>
+                        <button (click)="onScroll()" class="jobsnbbtn mt-1">3 jobs</button>
                     </div>
                     <p class="underline text-accent tracking-wider font-medium">https://Canva.com</p>
                 </div>
@@ -44,8 +44,8 @@
         </div>
     </div>
 
-<div class="w-full mt-7 flex items-center justify-center h-[80%]">
-<div class="items-start flex-col flex justify-center w-[70%] gap-4 h-full ">
+<div class="w-full mt-7 flex items-center justify-center">
+<div class="items-start flex-col flex justify-center w-[70%] gap-4">
     <p class="text-3xl font-semibold tracking-wider">Company Profile</p>
     <p class="text-neutral-700">Canva is a software platform for starting and running internet businesses. Millions of businesses rely on Stripe’s software tools to accept payments, expand globally, and manage their businesses online. Stripe has been at the forefront of expanding internet commerce, powering new business models, and supporting the latest platforms, from marketplaces to mobile commerce sites. We believe that growing the GDP of the internet is a problem rooted in code and design, not finance. Stripe is built for developers, makers, and creators. We work on solving the hard technical problems necessary to build global economic infrastructure—from designing highly reliable systems to developing advanced machine learning algorithms to prevent fraud.</p>
     <p class="text-3xl font-semibold">Contact</p>
@@ -69,12 +69,11 @@
             </div>
         </button>
     </div>
+    <img class="w-full" src="assets/images/svg-icons/businessimg.png" alt="photo" />
 </div>
 </div>
 
 </div>
-
 <app-perks-benefits class="h-fullflex"></app-perks-benefits>
-<app-open-jobs class="h-full flex"></app-open-jobs>
-<div class="w-full h-[5%]  bg-neutral-100"></div>
+<app-open-jobs id="open-jobs" class="flex"></app-open-jobs>
 <app-footer class="h-[60%] flex"></app-footer>

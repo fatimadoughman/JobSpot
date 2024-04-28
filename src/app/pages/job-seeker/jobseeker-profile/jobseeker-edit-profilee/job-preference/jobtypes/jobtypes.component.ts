@@ -7,13 +7,16 @@ import { TextInputComponent } from "../../../../../../shared/components/text-inp
 import { MatDivider } from '@angular/material/divider';
 import { CheckboxModule } from 'primeng/checkbox';
 import { JobtypesService } from '../../form-Group/form-group-job/jobtypes-form-group.service';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
     selector: 'app-jobtypes',
     templateUrl: './jobtypes.component.html',
     styleUrls: ['./jobtypes.component.scss'],
     standalone: true,
-    imports: [ButtonModule, DialogModule, TextInputComponent,MatDivider,ReactiveFormsModule,CheckboxModule]
+    providers: [MessageService],
+    imports: [ButtonModule, DialogModule, TextInputComponent,MatDivider,ReactiveFormsModule,CheckboxModule, ToastModule]
 })
 export class jobtypesComponent extends  BaseComponent implements OnInit {
 
@@ -29,7 +32,7 @@ export class jobtypesComponent extends  BaseComponent implements OnInit {
 
     }
     constructor(
-                private jobtypesservice:JobtypesService) {
+                private jobtypesservice:JobtypesService,private messageService: MessageService) {
         super();  }
 
     ngOnInit(): void {
@@ -47,6 +50,8 @@ export class jobtypesComponent extends  BaseComponent implements OnInit {
   save(){  this.visible=false; }
  delete(){
   this.visible=false;
+  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your job type has been deleted.' });
+
  }
 
 }

@@ -14,11 +14,12 @@
       <app-text-input [title]="''"  [control]="getFormControl('name')"  class="rounded-lg w-full border"></app-text-input>
       <mat-divider class="my-3"></mat-divider>
       <div class="flex gap-3 justify-end">
-            <button class="cancelbtn" (click)="cancel()"> Cancel</button>
-            <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button>
-            <button  class="savebtn" (click)="save()"> Save</button>
+        <button class="cancelbtn" (click)="cancel()"> Cancel</button>
+        <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button>
+        <button  class="savebtn" (click)="save()"> Save</button>
       </div>
     </form>
   </p-dialog>
-  </div>
 </div>
+</div>
+<p-toast position="bottom-center" key="bc"></p-toast>

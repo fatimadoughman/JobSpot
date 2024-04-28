@@ -36,5 +36,5 @@ export enum ApplicationRoutes {
     Jobtitle='job-title',
     Schedule='schedule',
     Minimum='minimum-pay',
-
+    ChooseTemplate = 'choose-template'
 }

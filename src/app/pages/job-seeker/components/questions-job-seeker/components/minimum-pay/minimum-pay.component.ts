@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { SnackBarNotificationService } from '@root/shared/notifications/services/snackbar-notification.service';
 import { DropdownModule } from 'primeng/dropdown';
 
 @Component({
@@ -31,7 +30,6 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
 
   constructor(private router: Router,
     private minimumPayFormGroupService: MinimumPayFormGroupService,
-    private snackBarNotificationService: SnackBarNotificationService,
     private cdr: ChangeDetectorRef,) {
       super();
     }
@@ -48,7 +46,6 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       this.router.navigate([`${ApplicationRoutes.DesiredJob}`]);
     } else {
-      this.snackBarNotificationService.warning("Please fill the needed information.");
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }

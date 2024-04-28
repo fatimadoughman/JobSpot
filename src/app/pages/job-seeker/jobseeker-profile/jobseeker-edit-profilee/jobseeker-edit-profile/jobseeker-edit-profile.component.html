@@ -28,7 +28,8 @@
         <p class="text-xl ">Country<span class="text-accent"> *</span></p>
         <app-text-input [title]="''"  [control]="getFormControl('location')" placeholder="Enter your Location" class="rounded-lg w-full border" ></app-text-input>
       </div>
-      <button class="savebtn">Save</button>
+      <button (click)="onSave()" class="savebtn">Save</button>
       <div class="w-full h-[5%]"></div>
     </form></div>
 </div>
+<p-toast position="bottom-center" key="bc"></p-toast>

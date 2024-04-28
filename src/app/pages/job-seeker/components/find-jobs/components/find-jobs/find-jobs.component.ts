@@ -18,4 +18,11 @@ export class FindJobsComponent {
   examplefind:string="Popular: UI Designer, UX Researcher, Android, Admin"
   placeholderfind:string="Job title or keyword"
   widthfind:number=280
+
+  ngOnInit() {
+    const targetElement = document.getElementById('find-jobs')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
+  }
 }

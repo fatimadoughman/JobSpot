@@ -5,6 +5,12 @@
   @apply  px-4 py-0 h-8;
 }
 
+.jobsnbbtn:hover {
+  color: white;
+  background-color:var(--accent-color);
+  border: 1.5px solid white;
+}
+
 .socialmediabtn{
   @apply  px-3 py-2;
   color:var(--accent-color);

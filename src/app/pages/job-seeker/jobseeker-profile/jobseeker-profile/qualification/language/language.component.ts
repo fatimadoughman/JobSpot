@@ -5,14 +5,16 @@ import { TextInputComponent } from '@root/shared/components/text-input/text-inpu
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 import { LanguageFromGroupService } from '../../../jobseeker-edit-profilee/form-Group/form-Groups-qualification/language-form-group.service';
 @Component({
   selector: 'app-language',
   templateUrl: './language.component.html',
   styleUrls: ['./language.component.scss'],
   standalone:true,
-  imports:[DialogModule,MatDividerModule,ButtonModule,TextInputComponent,ReactiveFormsModule]
+  providers: [MessageService],
+  imports:[DialogModule,MatDividerModule,ButtonModule,TextInputComponent,ReactiveFormsModule, ToastModule]
 })
 export class LanguageComponent extends  BaseComponent implements OnInit {
 
@@ -28,7 +30,7 @@ export class LanguageComponent extends  BaseComponent implements OnInit {
 
     }
     constructor(
-                private languageformgroupservice:LanguageFromGroupService,private _snackBar: MatSnackBar ) {
+                private languageformgroupservice:LanguageFromGroupService,private messageService: MessageService ) {
         super();  }
 
     ngOnInit(): void {
@@ -37,12 +39,9 @@ export class LanguageComponent extends  BaseComponent implements OnInit {
   cancel(){
     this.visible=false;
   }
-  openSnackbar1() {
-    this._snackBar.open('All changes have successfully saved! Waiting for another', 'Close', {
-      duration: 3000,
-    });}
+
   saveandopenagain(){
-    this.openSnackbar1();
+    this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
      this.visible=true;
    }
 save(){
