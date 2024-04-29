@@ -5,6 +5,9 @@ phone:string;
 email:string;
 location:string;
   }
+export interface JobSeekerProfilePhoto{
+  profilePhoto: File;
+}
 export interface ReadyToWork{
     readytowork: boolean;
     dateofbeingready:Date;

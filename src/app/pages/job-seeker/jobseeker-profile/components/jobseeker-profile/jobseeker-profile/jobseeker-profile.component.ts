@@ -4,13 +4,10 @@ import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import {MatTooltipModule} from '@angular/material/tooltip';
-import { MatDialog } from '@angular/material/dialog';
-import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
 import { NgStyle } from '@angular/common';
-import { OnlinePresenceFormGroupService } from '@root/pages/company/components/questions-company/form-groups/online-presence-form-group.service';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
+import { JobSeekerProfilePhotoFormGroupService } from '../form-groups/job-seeker-profile-photo-form-group.service';
 
 
 @Component({
@@ -58,8 +55,7 @@ export class jobseekerProfileComponent implements OnInit {
 
   constructor(private router:Router,
     private cdr: ChangeDetectorRef,
-    private dialog: MatDialog,
-    private onlinePresenceFormGroupService: OnlinePresenceFormGroupService,
+    private jobSeekerProfilePhotoFormGroupService: JobSeekerProfilePhotoFormGroupService,
   ) { }
 
   get imageExtensions() {
@@ -75,7 +71,7 @@ export class jobseekerProfileComponent implements OnInit {
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
-    this.fg = this.onlinePresenceFormGroupService.getFormGroup();
+    this.fg = this.jobSeekerProfilePhotoFormGroupService.getFormGroup();
   }
 
   getFormControl(key: string): FormControl {
@@ -92,50 +88,15 @@ export class jobseekerProfileComponent implements OnInit {
     reader.onload = (e) => {
       this.profileLink = e.target.result as string;
       this.cdr.detectChanges();
+      console.log(this.fg.value)
     };
     reader.readAsDataURL(this.uploadedProfile);
     this.onDeleteSelectedFile();
-  }
-
-  displayImage(imageLink: string) {
-    this.dialog.open(ImagePreviewComponent, {
-      data: imageLink,
-      width: '100%',
-      height: '100dvh',
-      hasBackdrop: true,
-      disableClose: true
-    });
-  }
-
-  onFileUploaded(event: any) {
-    this.uploadedFile = event.target.files[0];
-    this.fileUrl = URL.createObjectURL(this.uploadedFile);
-    this.fileName = this.uploadedFile.name;
-    this.onDeleteSelectedImage();
-  }
-
-  displayFile() {
-    this.dialog.open(DocumentViewerComponent, {
-      data: this.fileUrl,
-      width: '100%',
-      height: '100dvh',
-      hasBackdrop: true,
-      disableClose: true
-    });
-  }
-
-  onDeleteSelectedImage() {
-    this.imageLink = null;
-    this.uploadedImage = null;
+    console.log(this.fg.value)
   }
 
   onDeleteSelectedFile() {
     this.uploadedFile = null;
-  }
-
-  onDeleteSelectedProfile() {
-    this.profileLink = null;
-    this.uploadedProfile = null;
   }
 
   editinfo(){
