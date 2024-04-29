@@ -10,6 +10,7 @@ import { NgStyle } from '@angular/common';
 import { OnlinePresenceFormGroupService } from '@root/pages/company/components/questions-company/form-groups/online-presence-form-group.service';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
+import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
 
 
 @Component({
@@ -17,7 +18,7 @@ import { DocumentViewerComponent } from '@root/shared/components/document-viewer
   templateUrl: './jobseeker-profile.component.html',
   styleUrls: ['./jobseeker-profile.component.scss'],
   standalone:true,
- imports:[MatDividerModule, MatIcon, MatTooltipModule, NgStyle, ReactiveFormsModule]
+ imports:[MatDividerModule, MatIcon, MatTooltipModule, NgStyle, ReactiveFormsModule, ResumeComponent]
 })
 export class jobseekerProfileComponent implements OnInit {
   fg: FormGroup;
