@@ -1,7 +1,7 @@
 <div class="h-full w-full flex items-center justify-center p-4">
-<div class=" w-[40%] h-full ">
+<div class=" w-[45%] h-full ">
 
-  <div class="flex justify-between items-center ">
+  <div class="flex justify-between items-center px-5">
     <p id="profile" class="text-3xl text-neutral-800 font-medium tracking-wider">Fatima Doughman</p>
     @if(uploadedProfile){
       <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
@@ -20,53 +20,19 @@
   </div>
 
 
-<div class="my-4 flex justify-between items-center cursor-pointer p-2 hover:bg-neutral-100 hover:rounded-xl" (click)="editinfo()">
+<div class="my-4 flex justify-between items-center cursor-pointer w-[95%] pl-5 p-2 hover:bg-neutral-100 hover:rounded-xl" (click)="editinfo()">
   <div class=" flex flex-col justify-start gap-2 p-2">
    <p class="items-center flex gap-2 text-neutral-700 text-base"><mat-icon>mail</mat-icon >fatimadoughman710&#64;gmail.com </p>
    <p class="items-center flex gap-2 text-neutral-700 text-base" ><mat-icon>phone</mat-icon> 76382904</p>
    <p class="items-center flex gap-2 text-neutral-700 text-base"><mat-icon>location_on</mat-icon> Lebanon - Nabatieh</p>
   </div>
-  <span class="material-symbols-outlined font-bold w-[10%]">chevron_right</span>
+  <span class="material-symbols-outlined font-bold w-[7%]">chevron_right</span>
  </div>
 
 
  <div class="flex flex-col gap-3 mb-3">
-  <p class="text-2xl font-medium">Resume</p>
-<div class="gap-5 flex">
-  @if(uploadedFile){
-    <div class="relative flex gap-2 justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-1/2">
-      <div class="flex gap-1 items-center justify-center">
-      <span class="material-icons file">
-          description
-      </span>
-      <div class="text-nowrap overflow-hidden text-ellipsis">{{fileName}}</div>
-    </div>
-    <button (click)="displayFile()">    
-        <mat-icon class="preview-icon">fullscreen</mat-icon>
-    </button>
-    <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
-        <span class="material-icons delete-icon">
-            close
-        </span>
-    </button>
-</div>
-    } @else {
-  <button (click)="fileInputEle.click()" class="resumebtn">Upload resume</button>}
-  <!-- <form [formGroup]="fg"> -->
-    <div class="hidden-file-uploader">
-        <input (change)="onFileUploaded($event)" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
-    </div>
-<!-- </form> -->
-  <button (click)="openChooseTemplate()" class="resumebtn">Build an JobSpot Resume</button></div>
-  <p class="text-neutral-700 text-base">By continuing, you agree to receive job opportunities from JobSpot.</p>
- </div>
-
- <!-- <div class="w-full border border-neutral-500 flex items-center rounded-lg">
-  <img src="assets\images\svg-icons\image.png" >
-  <p class="text-xl font-medium">mycv.pdf</p>
-</div> -->
-
-<div class=" flex flex-col w-full">
+   <app-resume class="w-[95%]"></app-resume>
+<div class=" flex flex-col w-full px-5">
   <p class="text-2xl font-medium py-4">Improve your job matches</p>
   @for (card of cardimprove; track card) {
     <mat-divider ></mat-divider>
