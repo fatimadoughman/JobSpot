@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
-import { MatDividerModule } from '@angular/material/divider';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
@@ -10,7 +9,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
   templateUrl: './third-template.component.html',
   styleUrls: ['./third-template.component.scss'],
   standalone: true,
-  imports: [MatDividerModule]
+  imports: []
 })
 export class ThirdTemplateComponent implements OnInit {
 

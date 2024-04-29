@@ -41,7 +41,7 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.JobSeekerProfile,
-              loadComponent: () => import('./pages/job-seeker/jobseeker-profile/components/jobseeker-profile/jobseeker-profile.component'
+              loadComponent: () => import('./pages/job-seeker/jobseeker-profile/components/jobseeker-profile/jobseeker-profile/jobseeker-profile.component'
               ).then(mod => mod.jobseekerProfileComponent),
               // canActivate: [AuthenticationGuard],
               // data: {

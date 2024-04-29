@@ -13,7 +13,7 @@
     </button>}
   <form [formGroup]="fg">
       <div class="hidden-file-uploader">
-          <input (change)="onProfileUploaded($event)" formControlName="logo" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+          <input (change)="onProfileUploaded($event)" formControlName="profilePhoto" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
       </div>
   </form>
     
