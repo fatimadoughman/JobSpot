@@ -269,6 +269,15 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.DescribeJob,
+                loadComponent: () => import('./pages/company/components/questions-company/components/describe-job/describe-job/describe-job.component'
+                ).then(mod => mod.DescribeJobComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+              },
+              {
                 path: ApplicationRoutes.Settings,
                 loadComponent: () => import('./pages/settings/components/settings/settings.component'
                 ).then(mod => mod.SettingsComponent),
