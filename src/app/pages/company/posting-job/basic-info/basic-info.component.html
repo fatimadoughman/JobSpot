@@ -1,0 +1,47 @@
+<div class=" w-full justify-center flex bg-neutral-400 ">
+<div class="w-[60%]  flex flex-col p-4 gap-6">
+  <div class="bg-white rounded-2xl flex p-10 h-[15%]  justify-between items-center">
+  <p class="text-4xl font-medium w-[40%] tracking-wider">Provide basic information</p>
+  <img src="assets\images\svg-icons\Office worker study infographic.jpeg" width="230px" height="10px">
+  </div>
+  <div class="bg-white rounded-2xl flex p-10 flex-col ">
+    <p class="text-xl font-medium  tracking-wider">Country:
+    <span class="text-neutral-700 text-xl">Lebanon</span>
+    <button>
+    <span class="material-icons ml-3 mt-4 h-9 w-9 flex items-center justify-center text-accent rounded-full ">edit</span>
+    </button>
+    </p>
+    <p class="text-xl font-medium  tracking-wider">Language:
+      <span class="text-neutral-700 text-xl">English</span>
+      <button>
+      <span class="material-icons ml-3 mt-4 h-9 w-9 flex items-center justify-center text-accent rounded-full ">edit</span>
+      </button>
+      </p>
+      <p class="text-xl font-medium  tracking-wider">Company name:
+        <span class="text-neutral-700 text-xl">Canva</span>
+        <button>
+        <span class="material-icons ml-3 mt-4 h-9 w-9 flex items-center justify-center text-accent rounded-full ">edit</span>
+        </button>
+        </p>
+    </div>
+    <div class="bg-white rounded-2xl flex flex-col p-10 gap-1">
+      <p class="text-xl font-medium  tracking-wider">Job title<span class="text-accent">*</span></p>
+      <app-text-input title="" [control]="getFormControl('jobtitle')" class="rounded-lg border mb-6"></app-text-input>
+      <p class="text-xl font-medium  tracking-wider">What is the schedule for this job?<span class="text-accent">*</span></p>
+      <p-dropdown  formControlName="schedule" [options]="schedule" optionLabel="name" placeholder="Select a duration" class=" border rounded-lg"></p-dropdown>
+    </div>
+
+      <div class="bg-white rounded-2xl flex p-10 h-[30%] flex-col gap-1">
+        <p class="text-xl font-medium tracking-wider">How many people do you want to hire for this opening?<span class="text-accent">*</span></p>
+        <p class="text-neutral-700">The more opnening you have the more application you'll need</p>
+        <app-text-input title="" [control]="getFormControl('nbofposition')" class="rounded-lg border mb-10" ></app-text-input>
+        <p class="text-xl font-medium tracking-wider">What is the expiry for this job posting?<span class="text-accent">*</span></p>
+        <p-dropdown  [options]="periodexp" optionLabel="name" placeholder="Select a duration" class=" border rounded-lg"></p-dropdown>
+        </div>
+
+        <div class="bg-white rounded-2xl flex p-10 h-[5%] flex-col gap-1 items-end justify-center">
+          <button type="button" class="saveandcontButton"><span>Save and continue</span>
+      </button>
+        </div>
+</div>
+</div>

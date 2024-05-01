@@ -269,6 +269,15 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.BasicInfo,
+                loadComponent: () => import('./pages/company/posting-job/basic-info/basic-info.component'
+                ).then(mod => mod.BasicInfoComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+              },
+              {
                 path: ApplicationRoutes.Settings,
                 loadComponent: () => import('./pages/settings/components/settings/settings.component'
                 ).then(mod => mod.SettingsComponent),
