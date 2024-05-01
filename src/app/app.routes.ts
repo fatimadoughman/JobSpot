@@ -269,6 +269,9 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.DescribeJob,
+                loadComponent: () => import('./pages/company/components/questions-company/components/describe-job/describe-job/describe-job.component'
+                ).then(mod => mod.DescribeJobComponent),
                 path: ApplicationRoutes.BasicInfo,
                 loadComponent: () => import('./pages/company/posting-job/basic-info/basic-info.component'
                 ).then(mod => mod.BasicInfoComponent),
