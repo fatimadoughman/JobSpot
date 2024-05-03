@@ -1,0 +1,18 @@
+.saveandcontbtn
+{
+
+
+    @apply rounded-lg text-[15px] font-medium px-8 py-2 xxl:px-5 xxl:py-1.5 flex items-center justify-center w-[30%];
+    border-width: 1px !important;
+    border-color: var(--accent-color) !important;
+    background-color: var(--accent-color) !important;
+    border-style: solid !important;
+    color: white !important;
+
+
+.saveandcontbtn:hover {
+    background-color: white !important;
+    color: var(--accent-color) !important;
+}
+
+}
