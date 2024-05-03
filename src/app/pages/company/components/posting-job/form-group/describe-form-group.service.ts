@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Decsribe } from '../describe-job/model/describe-form-group-model';
+import { Decsribe } from '../models/posting-job-model';
 
 @Injectable({
   providedIn: 'root'
