@@ -5,13 +5,15 @@ import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { ResumeFormGroupService } from './form-group/resume-form-group.service';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-resume',
   templateUrl: './resume.component.html',
   styleUrls: ['./resume.component.scss'],
   standalone: true,
-  imports: [MatIconModule, NgStyle, MatDialogModule]
+  imports: [MatIconModule, NgStyle, MatDialogModule,ReactiveFormsModule]
 })
 export class ResumeComponent implements OnInit {
   visible: boolean = false;
@@ -20,18 +22,26 @@ export class ResumeComponent implements OnInit {
   fileUrl: any;
   uploadedImage: any;
   imageLink: string;
+  fg: FormGroup;
 
   constructor(
     private router: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private resumeformgroupservice:ResumeFormGroupService,
   ) { }
 
   get fileExtensions() {
     return ['.pdf', '.word', '.excl'].join(', ');
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.fg = this.resumeformgroupservice.getFormGroup();
   }
+
+  getFormControl(key: string): FormControl {
+    return this.fg.controls[key] as FormControl;
+
+}
 
   onFileUploaded(event: any) {
     this.uploadedFile = event.target.files[0];

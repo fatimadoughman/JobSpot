@@ -10,7 +10,7 @@
             </span>
             <div class="text-nowrap overflow-hidden text-ellipsis">{{fileName}}</div>
           </div>
-          <button (click)="displayFile()">    
+          <button (click)="displayFile()">
               <mat-icon class="preview-icon">fullscreen</mat-icon>
           </button>
           <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
@@ -21,11 +21,11 @@
       </div>
           } @else {
         <button (click)="fileInputEle.click()" class="upload-btn">Upload resume</button>}
-        <!-- <form [formGroup]="fg"> -->
+        <form [formGroup]="fg">
           <div class="hidden-file-uploader">
-              <input (change)="onFileUploaded($event)" formControlName="resume" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+              <input (change)="onFileUploaded($event)" formControlName="uploadResume" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
           </div>
-      <!-- </form> -->
+      </form>
         <button (click)="openChooseTemplate()" class="upload-btn text-nowrap">Build a JobSpot Resume</button>
       </div>
       <p class="text-neutral-700 text-sm">By continuing, you agree to create a <u>public resume</u> and agree to receiving job opportunities from employers.</p>

@@ -3,11 +3,13 @@ import { SearchBoxComponent } from '../../../search-box/search-box.component';
 import { RouterOutlet } from '@angular/router';
 import { AllJobsComponent } from '../all-jobs/all-jobs.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
+import { SearchBoxFormGroupService } from '../../../search-box/form-groups/search-box-form-group.service';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-find-jobs',
   standalone: true,
-  imports: [SearchBoxComponent, RouterOutlet, AllJobsComponent, FooterComponent],
+  imports: [SearchBoxComponent, RouterOutlet, AllJobsComponent, FooterComponent,ReactiveFormsModule],
   templateUrl: './find-jobs.component.html',
   styleUrl: './find-jobs.component.scss'
 })
@@ -18,11 +20,14 @@ export class FindJobsComponent {
   examplefind:string="Popular: UI Designer, UX Researcher, Android, Admin"
   placeholderfind:string="Job title or keyword"
   widthfind:number=280
+  fg: FormGroup;
 
   ngOnInit() {
     const targetElement = document.getElementById('find-jobs')
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
+      this.fg = this.searchBoxFormGroupService.getFormGroup();
   }
+  constructor(private searchBoxFormGroupService:SearchBoxFormGroupService,){}
 }
