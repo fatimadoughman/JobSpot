@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { DescribeFormGroupService } from '../form-group/describe-form-group.service';
+import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
 
 @Component({
   selector: 'app-describe-job',
@@ -14,7 +14,10 @@ export class DescribeJobComponent implements OnInit {
 fg:FormGroup
 constructor(private describejobformservice:DescribeFormGroupService){}
 ngOnInit(): void {
-
+  const targetElement = document.getElementById('describe-job')
+    if (targetElement) {
+      targetElement.scrollIntoView({ block: "end" });
+    }
   this.fg = this.describejobformservice.getFormGroup();
 }
 

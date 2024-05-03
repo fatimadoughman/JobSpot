@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
-import { BasicInfoFormGroupService } from '../form-group/basic-info-form-group.service';
+import { BasicInfoFormGroupService } from '../../form-group/basic-info-form-group.service';
 import { DropdownModule } from 'primeng/dropdown';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 @Component({
   selector: 'app-basic-info',
@@ -27,7 +29,10 @@ fg:FormGroup
     { name: 'More than three weeks' },
   ];
 
- constructor( private basicinfoformgroupservice:BasicInfoFormGroupService){}
+ constructor( private basicinfoformgroupservice:BasicInfoFormGroupService,
+  private router: Router,
+  private cdr: ChangeDetectorRef,
+ ){}
   ngOnInit(): void {
     this.fg = this.basicinfoformgroupservice.getFormGroup();
   }
@@ -37,7 +42,11 @@ fg:FormGroup
   }
 
   onClickSave() {
-    console.log(this.fg.value);
+    if (this.fg.valid) {
+      this.router.navigate([`${ApplicationRoutes.DescribeJob}`]);
+    } else {
+      this.cdr.detectChanges();
+    }
   }
 
 }
