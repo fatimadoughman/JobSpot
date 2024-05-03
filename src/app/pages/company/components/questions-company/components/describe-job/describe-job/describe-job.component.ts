@@ -22,4 +22,8 @@ getFormControl(key: string): FormControl {
   return this.fg.controls[key] as FormControl;
 }
 
+onClickSave() {
+  console.log(this.fg.value);
+}
+
 }
