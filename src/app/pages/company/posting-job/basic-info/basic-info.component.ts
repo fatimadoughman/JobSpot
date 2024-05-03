@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { BasicInfoFormGroupService } from '../form-group/basic-info-form-group.service';
 import { DropdownModule } from 'primeng/dropdown';
@@ -9,7 +9,7 @@ import { DropdownModule } from 'primeng/dropdown';
   templateUrl: './basic-info.component.html',
   styleUrls: ['./basic-info.component.scss'],
   standalone:true,
-  imports:[TextInputComponent,DropdownModule]
+  imports:[TextInputComponent ,DropdownModule, ReactiveFormsModule]
 })
 export class BasicInfoComponent implements OnInit {
 fg:FormGroup
@@ -34,6 +34,10 @@ fg:FormGroup
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
+  }
+
+  onClickSave() {
+    console.log(this.fg.value);
   }
 
 }
