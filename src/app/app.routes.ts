@@ -287,6 +287,24 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.PostedJobs,
+                loadComponent: () => import('./pages/company/components/posted-jobs/posted-jobs/posted-jobs.component'
+                ).then(mod => mod.PostedJobsComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+              },
+              {
+                path: ApplicationRoutes.Candidates,
+                loadComponent: () => import('./pages/company/components/candidates/candidates/candidates.component'
+                ).then(mod => mod.CandidatesComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+              },
+              {
                 path: ApplicationRoutes.Settings,
                 loadComponent: () => import('./pages/settings/components/settings/settings.component'
                 ).then(mod => mod.SettingsComponent),
