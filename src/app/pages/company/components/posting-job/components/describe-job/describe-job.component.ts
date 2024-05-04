@@ -2,16 +2,20 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
+import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 
 @Component({
   selector: 'app-describe-job',
   templateUrl: './describe-job.component.html',
   styleUrls: ['./describe-job.component.scss'],
   standalone:true,
-  imports:[RadioButtonModule,ReactiveFormsModule],
+  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent],
 })
 export class DescribeJobComponent implements OnInit {
-fg:FormGroup
+fg:FormGroup;
+skills: string[] = [''];
+buttonDisabled: boolean = false;
+i: number=0;
 constructor(private describejobformservice:DescribeFormGroupService){}
 
 ngOnInit(): void {
@@ -40,5 +44,20 @@ onClickSave() {
 }
 
 
+addInput() {
+  this.skills.push('');
+  if (this.skills.length > 7) {
+    this.buttonDisabled = true;
+  }
 
 }
+removeJobTitle(index: number) {
+  this.skills.splice(index, 1);
+  this.buttonDisabled = false;
+
+}
+
+
+}
+
+

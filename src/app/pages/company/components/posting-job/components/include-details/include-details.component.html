@@ -1,0 +1,47 @@
+<div class=" w-full items-center justify-center flex bg-neutral-400 relative ">
+  <div class="w-[50%] flex flex-col p-4 gap-6">
+
+    <div id="describe-job" class="bg-white rounded-2xl flex p-10 h-[157px]  justify-between items-center">
+    <p class="text-3xl font-medium tracking-wider">Include details</p>
+    <img src="assets\images\svg-icons\Designer life Customizable Semi Flat Illustrations _ Pana Style.jpeg" width="230px" >
+    </div>
+
+    <div class="bg-white rounded-2xl flex p-10 flex-col gap-3 ">
+      <p class="text-lg font-medium  tracking-wider">Is this a full-time  or part-time job?<span class="text-accent">*</span></p>
+      <form [formGroup]="fg">
+        @for (item of radiotimeOptions; track item) {
+         <div class="border border-neutral-500 rounded-md p-4 mb-4 w-full">
+         <p-radioButton [value]="item.value" inputId="itme.inputId" formControlName="time" class="border rounded-full"></p-radioButton>
+         <label for="item.inputId" class="ml-2 text-black text-base" >{{item.label}}</label>
+        </div>}
+       </form>
+    </div>
+
+
+    <div class="bg-white rounded-2xl flex p-10 flex-col gap-3 ">
+      <p class="text-lg font-medium  tracking-wider">What are the primary responsibilities expected from an employee in this role?<span class="text-accent">*</span></p>
+      <form [formGroup]="fg">
+          <div class="flex flex-col gap-2">
+            @for (item of res; track item) {
+              <div class="flex items-center gap-2">
+                <app-text-input [title]="''"  [control]="getFormControl('responsibilities')"  class="rounded-lg w-[90%] border mb-2 " ></app-text-input>
+                @if (res.length > 1) {<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(null)">close </span>}
+                </div>
+            }
+            <button class="cancelbtn w-[35%]" (click)="addInput()" [disabled]="buttonDisabled"> + Add another</button>
+          </div>
+      </form>
+    </div>
+    <div class="flex w-full pr-5 justify-end items-center">
+      <button (click)="onClickSave()" class="saveandcontbtn">Save and continue</button>
+  </div>
+
+<div class="bg-white rounded-2xl p-7 w-[19%] absolute right-14 top-[196px]">
+  <p class="font-medium tracking-wider text-lg">About this job</p>
+  <p class="text-neutral-700 text-sm">We use information to find the best candidate for this job.</p>
+  <p class="text-neutral-700 items-center flex mt-4 gap-2 text-base" > <span class="material-icons text-black">work</span>Voice over</p>
+  <p class="text-neutral-700 items-center flex mt-2 gap-2"> <span class="material-icons text-black">location_on</span>Remote</p>
+</div>
+</div>
+
+  </div>
