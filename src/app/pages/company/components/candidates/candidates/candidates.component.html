@@ -1,0 +1,58 @@
+<div class="h-full w-full bg-neutral-400 flex flex-col justify-start items-center">
+  <div class="w-[78%] flex justify-between pt-5">
+    <form [formGroup]="fg">
+      <p-dropdown formControlName="jobTitle" [options]="jobTitles" optionLabel="name" placeholder="All Jobs" class=" border rounded-lg"></p-dropdown>
+    </form>
+  </div>
+  <p-table class="w-[80%]" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="true" (onLazyLoad)="onLazyLoad($event)" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
+    <ng-template pTemplate="header">
+        <tr>
+            @for ( column of tableColumns; track column.key;) {
+            <th class="text-base font-semibold p-4" [pSortableColumn]="column.displayName">
+                <div class="flex items-center justify-center text-base">
+                    {{column.displayName}}
+                </div>
+            </th>
+            }
+            <th>Interested?</th>
+            <!-- <th></th> -->
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-item let-expanded="expanded" let-editing="editing">
+        <tr class="px-4">
+            @for ( column of tableColumns; track column.key; let columnIndex = $index) {
+            <td class="text-neutral-800 text-sm relative w-fit">
+                {{item[column.key]}}
+            </td> }
+          <td class="cursor-pointer">
+            <form [formGroup]="fg" class="flex gap-2 justify-center items-center">
+              <p-selectButton  [options]="interestedOptions" formControlName="interested" optionLabel="icon" optionValue="value" class="border border-neutral-500 rounded-lg">
+                <ng-template let-item pTemplate>
+                  <i class="text-sm" [class]="item.icon"></i>
+              </ng-template>
+              </p-selectButton>
+              <button  mat-button [matMenuTriggerFor]="menu">
+                <i class="pi pi-ellipsis-v"></i>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button mat-menu-item class="flex">
+                  <i class="pi pi-envelope"></i>
+                  <span class="ml-3">messages</span>
+                </button>
+                <button mat-menu-item class="flex">
+                  <i class="pi pi-file"></i>
+                  <span class="ml-3">view resume</span>
+                </button>
+              </mat-menu>
+            </form>
+          </td>
+        </tr>
+    </ng-template>
+  </p-table>
+  @if (tableData?.length == 0) {
+    <div class="w-[79%] bg-white py-3 flex justify-evenly items-center">
+      <p class="text-3xl font-medium tracking-wider">You don't have any candidates!</p>
+      <img src="assets/images/svg-icons/no-posted-jobs.svg" class="w-1/4 rounded-md" alt="">
+    </div>
+  }
+</div>

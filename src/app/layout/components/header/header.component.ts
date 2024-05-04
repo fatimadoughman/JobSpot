@@ -21,6 +21,8 @@ export class HeaderComponent implements OnInit {
  userRole$: Observable<string>;
  title: string;
  icon: string;
+ firstLabel: string;
+ secondLabel: string;
 
   constructor(private router: Router,
     private userRoleService: UserRoleService,
@@ -29,13 +31,17 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     this.userRole$ = this.userRoleService.getUserRole();
-    this.userRole$ = 'Job Seeker' as any;
-    if (this.userRole$ == 'Job Seeker' as any) {
+    this.userRole$ = 'Job Seekers' as any;
+    if (this.userRole$ == 'Job Seekersb' as any) {
       this.title = 'Resume'
       this.icon = 'pi-compass'
+      this.firstLabel = 'Find Jobs'
+      this.secondLabel = 'Browse Companies'
     } else {
       this.title = 'Job Posting'
       this.icon = 'pi-briefcase'
+      this.firstLabel = 'Jobs'
+      this.secondLabel = 'Candidates'
     }
   }
 
@@ -50,9 +56,17 @@ export class HeaderComponent implements OnInit {
   onTabChange(event: any){
     const activeTabIndex = event.index;
     if (activeTabIndex) {
-      this.router.navigate([`${ApplicationRoutes.BrowseCompanies}`]);
+      if(this.secondLabel == 'Browse Companies') {
+        this.router.navigate([`${ApplicationRoutes.BrowseCompanies}`]);
+      } else {
+        this.router.navigate([`${ApplicationRoutes.Candidates}`]);
+      }
     } else {
-      this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+      if(this.firstLabel == 'Find Jobs') {
+        this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+      } else {
+        this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+      }
     }
   }
 
@@ -74,6 +88,10 @@ export class HeaderComponent implements OnInit {
 
   openHelpCenter() {
     this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
+  }
+
+  openPostJob() {
+    this.router.navigate([`${ApplicationRoutes.BasicInfo}`]);
   }
 
 }

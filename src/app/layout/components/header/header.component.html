@@ -23,8 +23,8 @@
             </div>
 
               <mat-tab-group  color="accent" class="items-end justify-start flex" (selectedTabChange)="onTabChange($event)">
-                <mat-tab label="Find Jobs"> </mat-tab>
-                <mat-tab label="Browse Companies">  </mat-tab>
+                <mat-tab label="{{firstLabel}}"> </mat-tab>
+                <mat-tab label="{{secondLabel}}">  </mat-tab>
               </mat-tab-group>
             </div>
             <div class="flex justify-end items-center h-full gap-5 pr-4">
@@ -42,7 +42,7 @@
                     <span class="ml-3">{{title}}</span>
                   </button>
                 } @else {
-                  <button mat-menu-item class="flex">
+                  <button (click)="openPostJob()" mat-menu-item class="flex">
                     <i class="pi {{icon}}"></i>
                     <span class="ml-3">{{title}}</span>
                   </button>
