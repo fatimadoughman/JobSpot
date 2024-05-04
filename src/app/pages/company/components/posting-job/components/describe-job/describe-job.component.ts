@@ -13,20 +13,32 @@ import { DescribeFormGroupService } from '../../form-group/describe-form-group.s
 export class DescribeJobComponent implements OnInit {
 fg:FormGroup
 constructor(private describejobformservice:DescribeFormGroupService){}
+
 ngOnInit(): void {
   const targetElement = document.getElementById('describe-job')
     if (targetElement) {
       targetElement.scrollIntoView({ block: "end" });
     }
   this.fg = this.describejobformservice.getFormGroup();
+
 }
+
+
+radioOptions = [
+  { value: 'onelocation', inputId: 'onelocation', label: 'One location', description: 'Job is performed at a specific address.' },
+  { value: 'multiple', inputId: 'multiple', label: 'Multiple locations', description: 'Job may be performed at multiple sites.' },
+  { value: 'remote', inputId: 'remote', label: 'Remote', description: 'Job is performed remotely.' },
+  { value: 'onroad', inputId: 'onroad', label: 'On the road', description: 'Job requires regular travel.' }
+];
 
 getFormControl(key: string): FormControl {
   return this.fg.controls[key] as FormControl;
 }
 
 onClickSave() {
-  console.log(this.fg.value);
+
 }
+
+
 
 }

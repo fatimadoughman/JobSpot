@@ -11,21 +11,14 @@ export class DescribeFormGroupService {
     getFormGroup(): FormGroup {
         return new FormGroup({
             jobdesc: new FormControl(null, [Validators.required]),
-            onelocation: new FormControl(null, [Validators.required]),
-            multiple: new FormControl(null, [Validators.required]),
-            remote: new FormControl(null, [Validators.required]),
-            onroad: new FormControl(null, [Validators.required]),
+            rolelocation: new FormControl(null, [Validators.required]),
         });
     }
 
     getValueFromFormGroup(fg: FormGroup): Decsribe {
         return {
            jobdescr: fg.controls.jobdescr.value,
-            onelocation: fg.controls.onelocation.value,
-            multiple: fg.controls.multiple.value,
-            remote: fg.controls.remote.value,
-            onroad: fg.controls.onroad.value,
-
+           rolelocation: fg.controls.rolelocation.value,
         };
     }
 
