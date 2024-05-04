@@ -12,6 +12,7 @@ export class DescribeFormGroupService {
         return new FormGroup({
             jobdesc: new FormControl(null, [Validators.required]),
             rolelocation: new FormControl(null, [Validators.required]),
+            skills: new FormControl(null, [Validators.required]),
         });
     }
 
@@ -19,6 +20,7 @@ export class DescribeFormGroupService {
         return {
            jobdescr: fg.controls.jobdescr.value,
            rolelocation: fg.controls.rolelocation.value,
+           skills:fg.controls.skills.value,
         };
     }
 

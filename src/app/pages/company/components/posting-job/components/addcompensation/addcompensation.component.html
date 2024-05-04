@@ -1,0 +1,38 @@
+<div class=" w-full items-center justify-center flex bg-neutral-400 relative ">
+  <div class="w-[50%] flex flex-col p-4 gap-6">
+    <div id="describe-job" class="bg-white rounded-2xl flex p-10 h-[157px]  justify-between items-center">
+    <p class="text-3xl font-medium tracking-wider">Include details</p>
+    <img src="assets\images\svg-icons\paycompensation.jpeg" width="230px" >
+    </div>
+    <div class="bg-white rounded-2xl flex p-10 flex-col gap-2 ">
+      <p class="text-lg font-medium  tracking-wider">What is the pay?</p>
+      <p class="text-base text-neutral-700">Select how you would like the pay to be displayed</p>
+      <form [formGroup]="fg" class="h-fit gap-2 flex flex-col mt-4">
+          <label for="typeofpay" class="text-xl font-serif">Show pay by <span class="text-accent">*</span></label>
+          <p-dropdown formControlName="typeofpay" [options]="typeofpay" optionLabel="name" placeholder="Single-Amount" class="border rounded-lg w-[38%]"></p-dropdown>
+          <div class="flex items-center ">
+            <div class="flex flex-col ">
+          <label for="minimum" class="text-xl font-serif">Minimum</label>
+          <app-text-input title="" [icon]="'&#36;'" [control]="getFormControl('min')" class="rounded-lg border w-[80%]"></app-text-input></div>
+         <div class="flex flex-col"><label for="maximum" class="text-xl font-serif">Maximum</label>
+          <app-text-input title="" [icon]="'&#36;'" [control]="getFormControl('max')" class="rounded-lg border w-[80%]"></app-text-input></div>
+            <div class="flex flex-col">
+          <label for="rate" class="text-xl font-serif">Rate</label>
+          <p-dropdown formControlName="rate" [options]="rate" optionLabel="name" placeholder="per-hour" class="border rounded-lg w-fit"></p-dropdown>
+         </div>
+        </div>
+
+
+          <!-- <app-text-input title="" [icon]="'&#36;'" [control]="getFormControl('single')" class="rounded-lg border w-[80%]"></app-text-input> -->
+
+      </form>
+  </div>
+  <div class="bg-white rounded-2xl flex p-10 flex-col gap-2 ">
+  <div class="flex pr-5  gap-1 items-end justify-end">
+    <button  type="button" class="showpreview"><span>Show preview</span>
+</button>
+<button  type="button" class="saveandcontButton"><span>Finish</span>
+</button>
+  </div>
+  </div>
+</div>

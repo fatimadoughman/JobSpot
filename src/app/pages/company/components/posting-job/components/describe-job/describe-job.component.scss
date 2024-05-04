@@ -1,18 +1,42 @@
+::ng-deep{
+
 .saveandcontbtn
 {
-
-
     @apply rounded-lg text-base font-medium px-8 py-2;
     border-width: 1px !important;
     border-color: var(--accent-color) !important;
     background-color: var(--accent-color) !important;
     border-style: solid !important;
-    color: white !important;
+    color: white !important;}
 
 
 .saveandcontbtn:hover {
     background-color: white !important;
     color: var(--accent-color) !important;
 }
+.cancelbtn{
+  @apply text-base font-medium px-3 py-2;
+  background-color:white!important;
+  border: 1.5px solid rgb(222, 221, 221) !important;
+  color:  var(--accent-color)!important;
+  border-radius: 10px !important;
 
 }
+
+.cancelbtn:hover {
+  background-color:rgb(224, 215, 255)  !important;
+  color: var(--accent-color) !important;
+}
+
+.material-symbols-outlined{
+  padding: 10px;
+}
+.material-symbols-outlined:hover
+{
+  background-color:rgb(224, 215, 255)  !important;
+  color: var(--accent-color) !important;
+  border-radius: 10px;
+  padding: 10px;
+}
+}
+

@@ -1,0 +1,29 @@
+::ng-deep{
+  .p-dropdown{
+    width: 100% !important;
+  }
+  .saveandcontButton {
+    @apply rounded-lg text-base border-neutral-500 font-medium px-8 py-2;
+    border-width: 1px !important;
+    border-style: solid !important;
+     background-color: var(--accent-color) !important;
+    color: white !important;
+  }
+
+  .saveandcontButton:hover {
+   color: var(--accent-color) !important;
+     background-color: white !important;
+  }
+  .showpreview{
+    @apply rounded-lg text-base border-neutral-500 font-medium px-8 py-2;
+    color: var(--accent-color) !important;
+    background-color: white !important;
+    border-width: 1px !important;
+    border-style: solid !important;
+  }
+  .showpreview:hover{
+
+     background-color: var(--accent-color) !important;
+    color: white !important;
+  }
+}
