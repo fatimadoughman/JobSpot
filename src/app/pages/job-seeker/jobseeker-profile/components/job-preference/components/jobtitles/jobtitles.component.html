@@ -17,7 +17,7 @@
             @for (title of jobTitles; track title) {
               <div class="flex items-center gap-2">
                 <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-[90%] border " ></app-text-input>
-                @if (jobTitles) {}<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(null)">close </span>
+                @if (jobTitles) {<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(null)">close </span>}
                 </div>
             }
             <button class="cancelbtn w-[35%]" (click)="addInput()" [disabled]="buttonDisabled"> + Add another</button>

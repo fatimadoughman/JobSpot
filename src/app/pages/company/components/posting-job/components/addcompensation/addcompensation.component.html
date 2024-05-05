@@ -1,0 +1,41 @@
+<div class=" w-full items-center justify-center flex bg-neutral-400 relative ">
+  <div class="w-[50%] flex flex-col p-4 gap-6">
+    <div id="describe-job" class="bg-white rounded-2xl flex p-10 h-[157px]  justify-between items-center">
+    <p class="text-3xl font-medium tracking-wider">Add compensation</p>
+    <img src="assets\images\svg-icons\paycompensation.jpeg" width="230px" >
+    </div>
+    <div class="bg-white rounded-2xl flex p-9 flex-col gap-2 ">
+      <p class="text-lg font-medium  tracking-wider">What is the pay?</p>
+      <p class="text-base text-neutral-700">Select how you would like the pay to be displayed</p>
+      <form [formGroup]="fg" class="h-fit gap-2 flex flex-col mt-4">
+          <label for="typeofpay" class="text-base font-medium">Show pay by <span class="text-accent">*</span></label>
+          <p-dropdown formControlName="typeofpay" [options]="typeofpay" optionLabel="name" placeholder="Single-Amount" class="border rounded-lg w-1/3"></p-dropdown>
+          <div class="flex items-end gap-2">
+            <div class="flex flex-col w-1/3">
+          <label for="minimum" class="text-base font-medium">Minimum</label>
+          <app-text-input title="" [icon]="'&#36;'" [control]="getFormControl('min')" class="rounded-lg border w-full"></app-text-input></div>
+          <div class="h-full flex items-end">
+            <p class="text-base text-neutral-700 pb-1">to</p>
+          </div>
+          <div class="flex flex-col w-1/3"><label for="maximum" class="text-base font-medium">Maximum</label>
+          <app-text-input title="" [icon]="'&#36;'" [control]="getFormControl('max')" class="rounded-lg border w-full"></app-text-input></div>
+            <div class="flex flex-col w-1/3">
+          <label for="rate" class="text-base font-medium">Rate</label>
+          <p-dropdown formControlName="rate" [options]="rate" optionLabel="name" placeholder="per-hour" class="border rounded-lg w-full"></p-dropdown>
+         </div>
+        </div>
+
+
+          <!-- <app-text-input title="" [icon]="'&#36;'" [control]="getFormControl('single')" class="rounded-lg border w-[80%]"></app-text-input> -->
+
+      </form>
+  </div>
+  <!-- <div class="bg-white rounded-2xl flex p-10 flex-col gap-2 "> -->
+  <div class="flex pr-5  gap-3 items-end justify-end">
+    <button  type="button" class="showpreview"><span>Show preview</span>
+</button>
+<button  type="button" class="saveandcontButton"><span>Finish</span>
+</button>
+  </div>
+  <!-- </div> -->
+</div>

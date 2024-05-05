@@ -8,8 +8,17 @@ export interface  BasicInfo{
 export interface Decsribe
 {
   jobdescr:string;
-  onelocation:string;
-  multiple:string;
-  remote:string;
-  onroad:string;
+  rolelocation:string;
+  skills:string;
+}
+export interface Include{
+  time:string;
+  responsibilities:string;
+}
+export interface Compensation{
+  typeofpay:string;
+  min:string;
+  max:string;
+  rate:string;
+  single:string;
 }

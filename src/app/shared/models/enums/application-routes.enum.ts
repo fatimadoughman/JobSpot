@@ -39,6 +39,8 @@ export enum ApplicationRoutes {
     ChooseTemplate = 'choose-template',
     DescribeJob='describe-job',
     BasicInfo='basic-info',
+    IncludeDetail='include-detail',
+    Compensation='compensation'
     PostedJobs = 'posted-jobs',
     Candidates = 'candidates'
 }

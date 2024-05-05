@@ -287,6 +287,9 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.IncludeDetail,
+                loadComponent: () => import('./pages/company/components/posting-job/components/include-details/include-details.component'
+                ).then(mod => mod.IncludeDetailsComponent),
                 path: ApplicationRoutes.PostedJobs,
                 loadComponent: () => import('./pages/company/components/posted-jobs/posted-jobs/posted-jobs.component'
                 ).then(mod => mod.PostedJobsComponent),
@@ -296,6 +299,9 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.Compensation,
+                loadComponent: () => import('./pages/company/components/posting-job/components/addcompensation/addcompensation.component'
+                ).then(mod => mod.AddcompensationComponent),
                 path: ApplicationRoutes.Candidates,
                 loadComponent: () => import('./pages/company/components/candidates/candidates/candidates.component'
                 ).then(mod => mod.CandidatesComponent),
