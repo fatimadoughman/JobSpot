@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 @Component({
   selector: 'app-describe-job',
@@ -16,7 +18,10 @@ fg:FormGroup;
 skills: string[] = [''];
 buttonDisabled: boolean = false;
 i: number=0;
-constructor(private describejobformservice:DescribeFormGroupService){}
+constructor(private describejobformservice:DescribeFormGroupService,
+  private router: Router,
+  private cdr: ChangeDetectorRef,
+){}
 
 ngOnInit(): void {
   const targetElement = document.getElementById('describe-job')
@@ -24,7 +29,6 @@ ngOnInit(): void {
       targetElement.scrollIntoView({ block: "end" });
     }
   this.fg = this.describejobformservice.getFormGroup();
-
 }
 
 
@@ -40,7 +44,11 @@ getFormControl(key: string): FormControl {
 }
 
 onClickSave() {
-
+  if (this.fg.valid) {
+    this.router.navigate([`${ApplicationRoutes.IncludeDetail}`]);
+  } else {
+    this.cdr.detectChanges();
+  }
 }
 
 

@@ -2,6 +2,11 @@
   .p-dropdown{
     width: 100% !important;
   }
+
+  .p-inputtext {
+    padding: 0.4rem 0.75rem !important;
+  }
+
   .saveandcontButton {
     @apply rounded-lg text-base border-neutral-500 font-medium px-8 py-2;
     border-width: 1px !important;
