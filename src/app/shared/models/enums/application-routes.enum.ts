@@ -40,7 +40,7 @@ export enum ApplicationRoutes {
     DescribeJob='describe-job',
     BasicInfo='basic-info',
     IncludeDetail='include-detail',
-    Compensation='compensation'
+    Compensation='compensation',
     PostedJobs = 'posted-jobs',
     Candidates = 'candidates'
 }
