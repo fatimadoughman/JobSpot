@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CardOpenJobsComponent } from '../card-open-jobs/card-open-jobs.component';
 import { NgClass } from '@angular/common';
 
@@ -23,15 +23,18 @@ export class OpenJobsComponent implements OnInit {
   }
 
   get isFirstButtonDisabled() {
-    return !(this.currentIndex - this.slotsToShow == 0);
+    return !(this.currentIndex !== 0);
   }
 
   get isLastButtonDisabled() {
-    return !(this.currentIndex - this.slotsToShow == this.cardopenjobs.length);
+    return !(this.currentIndex != (Math.ceil(this.cardopenjobs.length / this.slotsToShow) - 1) * this.slotsToShow);
   }
+  
+  constructor(private cdr: ChangeDetectorRef){}
   
   ngOnInit(): void {
   }
+
 
   cardopenjobs:{icon: string, title: string, location:string ,buttons:{text:string,bgcolor:string,color:string,border:string}[],}[] =[
     {
@@ -132,43 +135,30 @@ export class OpenJobsComponent implements OnInit {
 
 ]
 
-updateVisibleCardOpenJobs(direction: 'next' | 'previous' | 'first' | 'last'): void {
-  if (direction === 'next') {
-    this.handleNextButton();
-  } else if (direction === 'previous') {
-    this.handlePreviousButton();
-  } else if (direction === 'first') {
-    this.handleFirstsButton();
-  } else {
-    this.handleLastButton();
-  }
-}
 
 handleNextButton() {
   if (this.currentIndex + this.slotsToShow < this.cardopenjobs.length) {
     this.currentIndex += this.slotsToShow;
-    this.isNextButtonDisabled;
+    this.cdr.detectChanges();
   }
 }
 
 handlePreviousButton() {
   if (this.currentIndex - this.slotsToShow >= 0) {
     this.currentIndex -= this.slotsToShow;
-    this.isPreviousButtonDisabled;
+    this.cdr.detectChanges();
   }
 }
 
 handleLastButton() {
-  if (this.currentIndex + this.slotsToShow == this.cardopenjobs.length) {
-    this.currentIndex += this.slotsToShow + this.cardopenjobs.length;
-    this.isLastButtonDisabled;
-  }
+  this.currentIndex = (Math.ceil(this.cardopenjobs.length / this.slotsToShow) - 1) * this.slotsToShow;
+  this.cdr.detectChanges();
 }
 
 handleFirstsButton() {
-  if (this.currentIndex - this.slotsToShow !== 0) {
-    this.currentIndex -= this.slotsToShow;
-    this.isFirstButtonDisabled;
+  if (this.currentIndex !== 0) {
+      this.currentIndex = 0;
+    this.cdr.detectChanges();
   }
 }
 

@@ -63,16 +63,6 @@ export class AllJobsComponent implements OnInit {
     this.totalCount = this.tableData.length;
   }
 
-  onLazyLoad(event: any) {
-    if (event.sortField) {
-      this.pageIndex = event.first / event.rows;
-      // this.billingManagementService.getActivity(this.invoiceId, this.pageIndex, this.pageSize, this.transactionsOrActivitiesFc.value);
-    } else if (event.rows === this.pageSize) {
-      this.pageIndex = event.first / event.rows;
-      // this.billingManagementService.getActivity(this.invoiceId, this.pageIndex, this.pageSize, this.transactionsOrActivitiesFc.value);
-    }
-  }
-
   openJobDescription() {
     this.router.navigate([`${ApplicationRoutes.JobDescription}`]);
   }

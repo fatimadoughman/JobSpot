@@ -5,7 +5,7 @@
     </form>
     <button (click)="openPostJob()" type="button" class="postJobButton"><span>Post a Job</span></button>
   </div>
-  <p-table class="w-[80%]" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="true" (onLazyLoad)="onLazyLoad($event)" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
+  <p-table class="w-[80%]" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
     <ng-template pTemplate="header">
         <tr>
           <th></th>
@@ -22,7 +22,7 @@
     <ng-template pTemplate="body" let-item let-expanded="expanded" let-editing="editing">
         <tr class="px-4">
           <td>
-            <button type="button" pButton pRipple [pRowToggler]="item" (click)="onExpand(item.id)" class="p-button-text p-button-rounded p-button-plain">
+            <button type="button" pButton pRipple [pRowToggler]="item" (click)="expandRow(item.id)" class="p-button-text p-button-rounded p-button-plain">
                 <span class="material-icons expand-icon text-accent">
                     {{expanded?'remove_circle':'add_circle'}}
                 </span>
@@ -33,28 +33,33 @@
                 {{item[column.key]}}
             </td> }
           <td class="cursor-pointer flex justify-center">
-            <!-- @if (isEditMode && selectedIndex===item.id) { -->
-              <form [formGroup]="fg">
-                <p-dropdown (onBlur)="onStatusEditInit(item, item.id)" formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="opened" class=" border rounded-lg"></p-dropdown>
-              </form>
-            <!-- } @else {
-              <div (click)="onShowDropdown(item.id)" class="flex justify-center w-fit items-center h-[30px] gap-2 px-1 border border-neutral-800 rounded-lg">
-                  <p class="text-neutral-800 text-sm">{{ fg.get('status').value }}</p>
-                  <span class="material-icons">expand_more</span>
-                </div> } -->
+            <ng-container [formGroup]="getStatusFg(item.id)">
+              <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="opened" class="border rounded-lg"></p-dropdown>
+            </ng-container>
           </td> 
         </tr>
     </ng-template>
     <ng-template pTemplate="rowexpansion" let-item>
-      @if (isExpanded && selectedIndex===item.id) {
-        <tr>
-            <td colspan="10">
-                <div class="w-full flex flex-col items-center justify-center rounded-md bg-[#e6e6e6] py-5 px-10">
-                  bla
+      <tr>
+          <td colspan="10">
+              <div class="w-full gap-20 flex rounded-md bg-[#e6e6e6] py-5 px-10">
+                <p class="text-sm text-justify text-[#535353] w-1/2">
+                  <span class="text-base font-semibold tracking-wider text-accent">Description:</span>
+                  {{ item.description }}
+                </p>
+                <div class="w-1/2 h-full flex flex-col justify-start gap-5">
+                  <p class="text-sm text-justify text-[#535353]">
+                    <span class="text-base font-semibold tracking-wider text-accent">Salary:</span>
+                    {{ item.salary }}
+                  </p>
+                  <p class="text-sm text-justify text-[#535353]">
+                    <span class="text-base font-semibold tracking-wider text-accent">Role:</span>
+                    {{ item.role }}
+                  </p>
                 </div>
-            </td>
-        </tr>
-      }
+              </div>
+          </td>
+      </tr>
   </ng-template>
   </p-table>
   @if (tableData?.length == 0) {

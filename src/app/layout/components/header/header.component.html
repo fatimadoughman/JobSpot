@@ -32,16 +32,20 @@
               <button mat-button><span class="material-icons menu-icons">notifications</span></button>
               <button mat-button [matMenuTriggerFor]="menu"><span class="material-icons menu-icons">person</span></button>
               <mat-menu #menu="matMenu">
-                <button mat-menu-item (click)="openJobSeekerProfile()" class="flex">
-                  <i class="pi pi-user"></i>
-                  <span class="ml-3">Profile</span>
-                </button>
                 @if (title == 'Resume') {
+                  <button mat-menu-item (click)="openJobSeekerProfile()" class="flex">
+                    <i class="pi pi-user"></i>
+                    <span class="ml-3">Profile</span>
+                  </button>
                   <button mat-menu-item (click)="openResumeDialog()" class="flex">
                     <i class="pi {{icon}}"></i>
                     <span class="ml-3">{{title}}</span>
                   </button>
                 } @else {
+                  <button mat-menu-item (click)="openEmployerProfile()" class="flex">
+                    <i class="pi pi-user"></i>
+                    <span class="ml-3">Profile</span>
+                  </button>
                   <button (click)="openPostJob()" mat-menu-item class="flex">
                     <i class="pi {{icon}}"></i>
                     <span class="ml-3">{{title}}</span>

@@ -14,20 +14,20 @@
   <div class="card flex justify-center w-[70%] py-7">
     <div class="flex gap-12">
       <!-- First button -->
-      <button (click)="updateVisibleCardOpenJobs('first')"  [disabled]="isFirstButtonDisabled">
-          <i class="pi pi-angle-double-left" [ngClass]="{'text-neutral-300' : isFirstButtonDisabled}"></i>
-      </button>
-      <!-- Next button -->
-      <button (click)="updateVisibleCardOpenJobs('previous')"  [disabled]="isPreviousButtonDisabled">
-          <i class="pi pi-angle-left" [ngClass]="{'text-neutral-300' : isPreviousButtonDisabled}"></i>
+      <button (click)="handleFirstsButton()"  [disabled]="isFirstButtonDisabled">
+          <i class="pi pi-angle-double-left" [ngClass]="{'text-[#6b7280]' : isFirstButtonDisabled}"></i>
       </button>
       <!-- Previous button -->
-      <button (click)="updateVisibleCardOpenJobs('next')" [disabled]="isNextButtonDisabled">
-          <i class="pi pi-angle-right" [ngClass]="{'text-neutral-300' : isNextButtonDisabled}"></i>
+      <button (click)="handlePreviousButton()"  [disabled]="isPreviousButtonDisabled">
+          <i class="pi pi-angle-left" [ngClass]="{'text-[#6b7280]' : isPreviousButtonDisabled}"></i>
+      </button>
+      <!-- Next button -->
+      <button (click)="handleNextButton()" [disabled]="isNextButtonDisabled">
+          <i class="pi pi-angle-right" [ngClass]="{'text-[#6b7280]' : isNextButtonDisabled}"></i>
       </button>
       <!-- Last button -->
-      <button (click)="updateVisibleCardOpenJobs('last')"  [disabled]="isLastButtonDisabled">
-        <i class="pi pi-angle-double-right" [ngClass]="{'text-neutral-300' : isLastButtonDisabled}"></i>
+      <button (click)="handleLastButton()" [disabled]="isLastButtonDisabled">
+        <i class="pi pi-angle-double-right" [ngClass]="{'text-[#6b7280]' : isLastButtonDisabled}"></i>
     </button>
   </div>
   </div>

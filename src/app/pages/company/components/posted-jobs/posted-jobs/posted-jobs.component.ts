@@ -1,4 +1,3 @@
-import { PostedJobsFormGroupService } from './../form-groups/posted-jobs-form-group.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { PostedJobs } from '../models/posted-jobs.model';
@@ -7,6 +6,8 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 import { DropdownModule } from 'primeng/dropdown';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SelectButtonModule } from 'primeng/selectbutton';
+import { PostedJobsParentFormGroupService } from '../form-groups/posted-jobs-parent-form-group.service copy';
+import { FormArrayService } from '@root/shared/services/form-array.service';
 
 
 @Component({
@@ -17,7 +18,7 @@ import { SelectButtonModule } from 'primeng/selectbutton';
   imports: [TableModule, DropdownModule, ReactiveFormsModule, SelectButtonModule]
 })
 export class PostedJobsComponent implements OnInit {
-  fg: FormGroup;
+  expandedRowIndex: number = -1;
   statusOptions: {name: string}[] = [
     { name: 'opened' },
     { name: 'paused'},
@@ -27,9 +28,6 @@ export class PostedJobsComponent implements OnInit {
     { label: 'Open and Paused', value: 'Open and Paused' },
     { label: 'Closed', value: 'Closed' }
   ];
-  selectedIndex: number;
-  isEditMode: boolean = false;
-  isExpanded: boolean = false;
   totalCount: number;
   pageSize = 5;
   pageIndex = 0;
@@ -51,103 +49,112 @@ export class PostedJobsComponent implements OnInit {
         key: 'expiryDate',
       },
     ];
+    
+    // tableData: PostedJobs[] = []
+    tableData: PostedJobs[] = [
+      {
+        id: 0,
+        JobTitle: 'Designer',
+        JobType: 'part-time',
+        candidates: 5,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+      {
+        id: 1,
+        JobTitle: 'Developer',
+        JobType: 'part-time',
+        candidates: 15,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+      {
+        id: 2,
+        JobTitle: 'Cheff',
+        JobType: 'part-time',
+        candidates: 6,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+      {
+        id: 3,
+        JobTitle: 'Driver',
+        JobType: 'part-time',
+        candidates: 8,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+      {
+        id: 4,
+        JobTitle: 'Software Engineer',
+        JobType: 'part-time',
+        candidates: 3,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+      {
+        id: 5,
+        JobTitle: 'Teacher',
+        JobType: 'part-time',
+        candidates: 5,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+      {
+        id: 6,
+        JobTitle: 'Doctor',
+        JobType: 'part-time',
+        candidates: 5,
+        expiryDate: '10/5/2024',
+        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
+        salary: '$50,000 - $70,000 per year',
+        role: 'Remote (US)'
+      },
+    ]
 
   constructor(private cdr: ChangeDetectorRef,
     private router: Router,
-    private postedJobsFormGroupService: PostedJobsFormGroupService
+    private postedJobsParentFormGroupService: PostedJobsParentFormGroupService,
+    private formArrayService: FormArrayService
   ) { }
 
-  // tableData: PostedJobs[] = []
-  tableData: PostedJobs[] = [
-    {
-      JobTitle: 'Designer',
-      JobType: 'part-time',
-      candidates: 5,
-      expiryDate: '10/5/2024'
-    },
-    {
-      JobTitle: 'Developer',
-      JobType: 'part-time',
-      candidates: 15,
-      expiryDate: '10/5/2024'
-    },
-    {
-      JobTitle: 'Cheff',
-      JobType: 'part-time',
-      candidates: 6,
-      expiryDate: '10/5/2024'
-    },
-    {
-      JobTitle: 'Driver',
-      JobType: 'part-time',
-      candidates: 8,
-      expiryDate: '10/5/2024'
-    },
-    {
-      JobTitle: 'Software Engineer',
-      JobType: 'part-time',
-      candidates: 3,
-      expiryDate: '10/5/2024'
-    },
-    {
-      JobTitle: 'Teacher',
-      JobType: 'part-time',
-      candidates: 5,
-      expiryDate: '10/5/2024'
-    },
-    {
-      JobTitle: 'Doctor',
-      JobType: 'part-time',
-      candidates: 5,
-      expiryDate: '10/5/2024'
-    },
-  ]
+  get fg(): FormGroup {
+    return this.postedJobsParentFormGroupService.getFormGroup();
+  }
+
+  get items() {
+    return this.formArrayService.getFormArrayItems('items', this.fg);
+  }
+
   ngOnInit() {
-    this.fg = this.postedJobsFormGroupService.getFormGroup();
+    this.postedJobsParentFormGroupService.initialize(this.tableData);
     this.cdr.detectChanges();
     this.totalCount = this.tableData.length;
   }
 
-  onLazyLoad(event: any) {
-    if (event.sortField) {
-      this.pageIndex = event.first / event.rows;
-      this.cdr.detectChanges();
-      // this.billingManagementService.getActivity(this.invoiceId, this.pageIndex, this.pageSize, this.transactionsOrActivitiesFc.value);
-    } else if (event.rows === this.pageSize) {
-      this.pageIndex = event.first / event.rows;
-      this.cdr.detectChanges();
-      // this.billingManagementService.getActivity(this.invoiceId, this.pageIndex, this.pageSize, this.transactionsOrActivitiesFc.value);
-    }
-  }
-
-  onShowDropdown(index: number) {
-    this.selectedIndex = index;
-    this.isEditMode = true;
-
-  }
-
-  onStatusEditInit(item: PostedJobs, index: number) {
-    this.selectedIndex = index;
-    this.isEditMode = true;
-    // this.fg = this.postedJobsFormGroupService.getFormGroup();
-    this.fg.patchValue({
-      status: item.status
-    })
-    console.log(item.status)
-  }
-
-  onStatusEditCancel() {
-    this.selectedIndex = undefined;
-    this.isEditMode = false;
+  getStatusFg(index: number) {
+    return this.items.controls[index] as FormGroup;
   }
 
   openPostJob() {
     this.router.navigate([`${ApplicationRoutes.BasicInfo}`]);
+    console.log(this.fg.value);
   }
 
-  onExpand(index: number) {
-    this.selectedIndex = index;
-    this.isExpanded = !this.isExpanded;
+  expandRow(index: number) {
+    this.expandedRowIndex = this.expandedRowIndex === index ? -1 : index;
   }
   
 }

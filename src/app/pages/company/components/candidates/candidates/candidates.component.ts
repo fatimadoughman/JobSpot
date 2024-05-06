@@ -1,4 +1,4 @@
-import { CandidatesFormGroupService } from './../form-groups/candidates-form-group.service';
+import { CandidatesParentFormGroupService } from './../form-groups/candidates-parent-form-group.service copy';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
@@ -6,6 +6,7 @@ import { SelectButtonModule } from 'primeng/selectbutton';
 import { TableModule } from 'primeng/table';
 import { Candidates } from '../models/candidates.model';
 import { MatMenuModule } from '@angular/material/menu';
+import { FormArrayService } from '@root/shared/services/form-array.service';
 
 @Component({
   selector: 'app-candidates',
@@ -15,8 +16,6 @@ import { MatMenuModule } from '@angular/material/menu';
   imports: [TableModule, DropdownModule, ReactiveFormsModule, SelectButtonModule, MatMenuModule]
 })
 export class CandidatesComponent implements OnInit {
-
-  fg: FormGroup;
   jobTitles: {name: string}[] = [
     { name: 'All Jobs' },
     { name: 'Designer' },
@@ -30,8 +29,6 @@ export class CandidatesComponent implements OnInit {
     { icon: 'pi pi-question', value: 'pending' },
     { icon: 'pi pi-times', value: 'refused' }
   ];
-  selectedIndex: number;
-  isEditMode: boolean = false;
   totalCount: number;
   pageSize = 5;
   pageIndex = 0;
@@ -54,65 +51,73 @@ export class CandidatesComponent implements OnInit {
       },
     ];
 
+    // tableData: Candidates[] = []
+    tableData: Candidates[] = [
+      {
+        id: 0,
+        name: 'Fatima Tarhini',
+        email: 'fatimatarhini177@gmail.com',
+        skills: 'angular',
+        experience: 'Assentify'
+      },
+      {
+        id: 1,
+        name: 'Doughi',
+        email: 'fatimadoughman710@gmail.com',
+        skills: 'firebase',
+        experience: 'Libanux'
+      },
+      {
+        id: 2,
+        name: 'Tarek',
+        email: 'tarek@gmail.com',
+        skills: 'react',
+        experience: 'Monty Mobile'
+      },
+      {
+        id: 3,
+        name: 'Fatima Tarhini',
+        email: 'fatimatarhini177@gmail.com',
+        skills: 'angular',
+        experience: 'Assentify'
+      },
+      {
+        id: 4,
+        name: 'Doughi',
+        email: 'fatimadoughman710@gmail.com',
+        skills: 'firebase',
+        experience: 'Libanux'
+      },
+      {
+        id: 5,
+        name: 'Tarek',
+        email: 'tarek@gmail.com',
+        skills: 'react',
+        experience: 'Monty Mobile'
+      },
+    ]
+
   constructor(private cdr: ChangeDetectorRef,
-    private candidatesFormGroupService: CandidatesFormGroupService
+    private candidatesParentFormGroupService: CandidatesParentFormGroupService,
+    private formArrayService: FormArrayService
   ) { }
 
-  // tableData: Candidates[] = []
-  tableData: Candidates[] = [
-    {
-      name: 'Fatima Tarhini',
-      email: 'fatimatarhini177@gmail.com',
-      skills: 'angular',
-      experience: 'Assentify'
-    },
-    {
-      name: 'Doughi',
-      email: 'fatimadoughman710@gmail.com',
-      skills: 'firebase',
-      experience: 'Libanux'
-    },
-    {
-      name: 'Tarek',
-      email: 'tarek@gmail.com',
-      skills: 'react',
-      experience: 'Monty Mobile'
-    },
-    {
-      name: 'Fatima Tarhini',
-      email: 'fatimatarhini177@gmail.com',
-      skills: 'angular',
-      experience: 'Assentify'
-    },
-    {
-      name: 'Doughi',
-      email: 'fatimadoughman710@gmail.com',
-      skills: 'firebase',
-      experience: 'Libanux'
-    },
-    {
-      name: 'Tarek',
-      email: 'tarek@gmail.com',
-      skills: 'react',
-      experience: 'Monty Mobile'
-    },
-  ]
+  get fg(): FormGroup {
+    return this.candidatesParentFormGroupService.getFormGroup();
+  }
+
+  get items() {
+    return this.formArrayService.getFormArrayItems('items', this.fg);
+  }
+
   ngOnInit() {
-    this.fg = this.candidatesFormGroupService.getFormGroup();
+    this.candidatesParentFormGroupService.initialize(this.tableData);
     this.cdr.detectChanges();
     this.totalCount = this.tableData.length;
   }
 
-  onLazyLoad(event: any) {
-    if (event.sortField) {
-      this.pageIndex = event.first / event.rows;
-      this.cdr.detectChanges();
-      // this.billingManagementService.getActivity(this.invoiceId, this.pageIndex, this.pageSize, this.transactionsOrActivitiesFc.value);
-    } else if (event.rows === this.pageSize) {
-      this.pageIndex = event.first / event.rows;
-      this.cdr.detectChanges();
-      // this.billingManagementService.getActivity(this.invoiceId, this.pageIndex, this.pageSize, this.transactionsOrActivitiesFc.value);
-    }
+  getInterestedFg(index: number) {
+    return this.items.controls[index] as FormGroup;
   }
 
 }

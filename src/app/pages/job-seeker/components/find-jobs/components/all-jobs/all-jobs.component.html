@@ -3,7 +3,7 @@
         <p class="text-3xl font-bold text-neutral-800 tracking-wide">All Jobs</p>
         <p class="text-neutral-700 text-sm tracking-wider">Showing {{ totalCount }} results</p>
     </div>
-    <p-table #table class="mt-4 w-full" [paginator]="true" [rows]="pageSize" [lazy]="true" (onLazyLoad)="onLazyLoad($event)" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
+    <p-table #table class="mt-4 w-full" [paginator]="true" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
         <ng-template pTemplate="body" let-item>
                 <tr (click)="openJobDescription()" class="cursor-pointer px-4">
                     <td class="text-neutral-800 text-xs xxl:text-sm cursor-pointer relative w-fit">
@@ -28,11 +28,5 @@
                     </td>
                 </tr>
         </ng-template>
-        <!-- <ng-template pTemplate="paginatorfirstpagelinkicon">
-            <p-button type="button" icon="pi pi-angle-double-left" styleClass="p-button-text"></p-button>
-          </ng-template>
-          <ng-template pTemplate="paginatorlastpagelinkicon">
-            <p-button type="button" icon="pi pi-angle-double-right" styleClass="p-button-text"></p-button>
-          </ng-template> -->
     </p-table>
 </div>
