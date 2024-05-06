@@ -323,6 +323,15 @@ export const routes: Routes = [
                 // },
               },
               {
+                path: ApplicationRoutes.EmployerProfile,
+                loadComponent: () => import('./pages/company/components/employer-profile/components/employer-profile/employer-profile.component'
+                ).then(mod => mod.EmployerProfileComponent),
+                // canActivate: [AuthenticationGuard],
+                // data: {
+                //     permission: Permission.CanAccessServicesManagement
+                // },
+              },
+              {
                 path: ApplicationRoutes.Settings,
                 loadComponent: () => import('./pages/settings/components/settings/settings.component'
                 ).then(mod => mod.SettingsComponent),

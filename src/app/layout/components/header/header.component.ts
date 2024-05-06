@@ -93,5 +93,9 @@ export class HeaderComponent implements OnInit {
   openPostJob() {
     this.router.navigate([`${ApplicationRoutes.BasicInfo}`]);
   }
+  
+  openEmployerProfile() {
+    this.router.navigate([`${ApplicationRoutes.EmployerProfile}`]);
+  }
 
 }

@@ -42,5 +42,6 @@ export enum ApplicationRoutes {
     IncludeDetail='include-detail',
     Compensation='compensation',
     PostedJobs = 'posted-jobs',
-    Candidates = 'candidates'
+    Candidates = 'candidates',
+    EmployerProfile = 'employer-profile'
 }
