@@ -43,5 +43,6 @@ export enum ApplicationRoutes {
     Compensation='compensation',
     PostedJobs = 'posted-jobs',
     Candidates = 'candidates',
-    EmployerProfile = 'employer-profile'
+    EmployerProfile = 'employer-profile',
+    EmployerEditProfile = 'employer-edit-profile',
 }

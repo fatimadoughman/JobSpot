@@ -1,0 +1,26 @@
+.profilebtn{
+  @apply text-lg font-medium px-2 py-2 xxl:px-6  xxl:py-5 flex items-center justify-center w-[20%];
+  background-color:white!important;
+  border-style: solid !important;
+  color:  var(--accent-color) !important;
+  border-radius: 10px;
+
+}
+
+.profilebtn:hover {
+  background-color:rgb(224, 215, 255)  !important;
+  color: var(--accent-color) !important;
+}
+.savebtn {
+  @apply rounded-lg text-[16px] font-medium border-neutral-500 px-4 py-2 w-[20%];
+  border-width: 1.5px !important;
+  background-color: var(--accent-color) !important;
+  border-style: solid !important;
+  color: white !important;
+}
+
+.savebtn:hover {
+  background-color: white !important;
+  border-color: var(--accent-color) !important;
+  color: var(--accent-color) !important;
+}

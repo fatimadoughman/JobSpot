@@ -150,7 +150,6 @@ export class PostedJobsComponent implements OnInit {
 
   openPostJob() {
     this.router.navigate([`${ApplicationRoutes.BasicInfo}`]);
-    console.log(this.fg.value);
   }
 
   expandRow(index: number) {

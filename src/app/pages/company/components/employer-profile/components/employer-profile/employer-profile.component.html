@@ -1,0 +1,90 @@
+<div class="h-full w-full flex items-center justify-center p-4">
+  <div class=" w-[48%] h-full ">
+  
+    <div class="flex justify-between items-center pl-10">
+      <p id="profile" class="text-3xl text-neutral-800 font-medium tracking-wider w-[40%]">Assentify</p>
+      @if(uploadedProfile){
+        <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
+          <img src="{{imageLink}}" alt="profile" class="w-full rounded-full"/>
+        </button>
+        } @else {
+          <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
+        <img src="assets/images/profile-avatar.jpeg" class="w-full rounded-full"/>
+      </button>}
+    <form [formGroup]="fg">
+        <div class="hidden-file-uploader">
+            <input (change)="onProfileUploaded($event)" formControlName="profilePhoto" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+        </div>
+    </form>      
+    </div>
+  
+  
+  <div class="my-4 flex justify-between items-center cursor-pointer w-[90%] ml-5 pl-5 p-2 hover:bg-neutral-100 hover:rounded-xl" (click)="editinfo()">
+    <div class=" flex flex-col justify-start gap-2 p-2">
+     <p class="items-center flex gap-2 text-neutral-700 text-base"><mat-icon>mail</mat-icon >info&#64;assentify.com</p>
+     <p class="items-center flex gap-2 text-neutral-700 text-base" ><mat-icon>public</mat-icon>www.assentify.com</p>
+     <p class="items-center flex gap-2 text-neutral-700 text-base ml-1" ><i class="fab fa-linkedin text-xl"></i>linkedin.com/company/assentify</p>
+     <p class="items-center flex gap-1.5 text-neutral-700 text-base ml-0.5"><mat-icon>location_on</mat-icon>Lebanon - Beirut</p>
+    </div>
+    <span class="material-symbols-outlined font-bold w-[7%]">chevron_right</span>
+   </div>
+  
+  
+   <div class="flex flex-col gap-5 mb-3 px-5">
+    <div class="flex flex-col gap-1 px-5">
+      <p class="text-2xl font-medium tracking-wider">Job posting</p>
+      <div class="flex items-center justify-between gap-10">
+        <div class="flex flex-col gap-4">
+          <p class="text-[15px] text-neutral-700 text-justify">Discover the power of recruitment with JobSpot: post jobs and find your next team member effortlessly.</p>
+          <button (click)="openPostJob()" class="postJob">Post a Job</button>
+        </div>
+        <img src="assets\images\svg-icons\Designer life Customizable Semi Flat Illustrations _ Pana Style.jpeg" width="200px" />
+      </div>
+    </div>
+    <mat-divider ></mat-divider>
+    <div class="flex flex-col gap-1 px-5">
+      <div class="flex justify-between items-center">
+        <p class="text-2xl font-medium tracking-wider">Overview</p>
+        @if (!isEditModeOverview) {
+          <button (click)="onClickEditOverview()">
+            <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
+          </button>
+        } @else {
+          <div class="flex gap-1">
+            <button>
+              <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
+            </button>
+            <button (click)="onClickCancelOverview()">
+              <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
+            </button>
+          </div>}
+      </div>
+      <p class="text-[15px] text-neutral-700 text-justify">Assentify, a pioneering SaaS platform, revolutionizes service businesses' customer journeys with seamless digital engagement, offering cost-effective solutions that de-risk digital transformation for SMEs.</p>
+    </div>
+    <mat-divider ></mat-divider>
+  <div class=" flex flex-col w-full px-5 gap-4">
+    <div class="flex justify-between items-center">
+      <p class="text-2xl font-medium tracking-wider">About company</p>
+      @if (!isEditModeAbout) {
+        <button (click)="onClickEditAbout()">
+          <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
+        </button>
+      } @else {
+        <div class="flex gap-1">
+          <button>
+            <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
+          </button>
+          <button (click)="onClickCancelAbout()">
+            <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
+          </button>
+        </div>}
+    </div>
+    <p class="text-lg font-medium flex items-end gap-2">Founded:<span class="text-neutral-700 font-normal text-base">2000</span></p>
+    <p class="text-lg font-medium flex items-end gap-2">Industry:<span class="text-neutral-700 font-normal text-base">Software Development</span></p>
+    <p class="text-lg font-medium flex items-end gap-2">Company size:<span class="text-neutral-700 font-normal text-base">11-50 employees</span></p>
+    <mat-divider></mat-divider>
+    <div class="flex justify-center"><p class="text-neutral-700 text-xs pb-4">©2024 JobSpot - Cookies, Privacy and Terms - Your Privacy Choices</p></div>
+  </div>
+  </div>
+  </div>
+  

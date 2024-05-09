@@ -1,0 +1,17 @@
+.postJob {
+    @apply text-base font-medium w-[55%] py-2 h-[42px];
+    border-width: 1.5px;
+    border-color: var(--accent-color);
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 10px;
+  }
+  
+  .postJob:hover {
+    background-color: white;
+    color: var(--accent-color);
+  }
+
+  .material-icons {
+    font-size: 18px !important;
+}
