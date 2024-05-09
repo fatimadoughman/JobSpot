@@ -70,7 +70,7 @@ savebutton(){
  }
 
  close(){
-   this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your account has been closed.' });
+   this.messageService.add({ key: 'bc', severity: 'error', summary: 'Attention!', detail: 'Your account has been closed.' });
    setTimeout(() => {
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }, 3000);
