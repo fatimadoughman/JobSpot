@@ -3,7 +3,6 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import {MatTooltipModule} from '@angular/material/tooltip';
 import { NgStyle } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
@@ -15,7 +14,7 @@ import { JobSeekerProfilePhotoFormGroupService } from '../form-groups/job-seeker
   templateUrl: './jobseeker-profile.component.html',
   styleUrls: ['./jobseeker-profile.component.scss'],
   standalone:true,
- imports:[MatDividerModule, MatIcon, MatTooltipModule, NgStyle, ReactiveFormsModule, ResumeComponent]
+ imports:[MatDividerModule, MatIcon, NgStyle, ReactiveFormsModule, ResumeComponent]
 })
 export class jobseekerProfileComponent implements OnInit {
   fg: FormGroup;
@@ -24,9 +23,6 @@ export class jobseekerProfileComponent implements OnInit {
   uploadedFile: any;
   imageLink: string;
   profileLink: string;
-  fileName: string;
-  fileUrl: any;
-
 
    cardimprove: {title: string, desc: string, path: string}[] = [
     {
@@ -51,8 +47,6 @@ export class jobseekerProfileComponent implements OnInit {
     }
   ];
 
-
-
   constructor(private router:Router,
     private cdr: ChangeDetectorRef,
     private jobSeekerProfilePhotoFormGroupService: JobSeekerProfilePhotoFormGroupService,
@@ -60,10 +54,6 @@ export class jobseekerProfileComponent implements OnInit {
 
   get imageExtensions() {
     return ['.jpeg', '.png', '.svg', '.jpg', '.webp'].join(', ');
-  }
-
-  get fileExtensions() {
-    return ['.pdf', '.word', '.excl'].join(', ');
   }
 
   ngOnInit(): void {
