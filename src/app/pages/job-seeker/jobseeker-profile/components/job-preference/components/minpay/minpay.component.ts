@@ -53,7 +53,7 @@ export class MinpayComponent extends  BaseComponent implements OnInit {
      this.visible=false; }
  delete(){
   this.visible=false;
-  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your payment information has been deleted.' });
+  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Attention!', detail: 'Your payment information has been deleted.' });
 
  }
 }

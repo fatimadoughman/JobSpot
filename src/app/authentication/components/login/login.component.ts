@@ -65,9 +65,9 @@ export class LoginComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       // this.authenticationService.login(this.fg.value);
       if (this.role === 'Job Seeker') {
-        this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+        this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
       } else {
-        this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+        this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
       }
     } else {
       this.showErrorMessage = true;

@@ -42,7 +42,7 @@ export class RecentexpComponent extends  BaseComponent implements OnInit {
   }
  delete(){
   this.visible=false;
-  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your recent work experience has been deleted.' });
+  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Attention!', detail: 'Your recent work experience has been deleted.' });
  }
   save(){
      this.visible=false;

@@ -50,7 +50,7 @@ export class jobtypesComponent extends  BaseComponent implements OnInit {
   save(){  this.visible=false; }
  delete(){
   this.visible=false;
-  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Error', detail: 'Attention! Your job type has been deleted.' });
+  this.messageService.add({ key: 'bc', severity: 'error', summary: 'Attention!', detail: 'Your job type has been deleted.' });
 
  }
 
