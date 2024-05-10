@@ -2,7 +2,7 @@
   <div class="w-[50%] flex flex-col p-4 gap-6">
     <div id="describe-job" class="bg-white rounded-2xl flex p-10 h-[157px]  justify-between items-center">
     <p class="text-3xl font-medium tracking-wider">Add compensation</p>
-    <img src="assets\images\svg-icons\paycompensation.jpeg" width="230px" >
+    <img src="assets\images\svg-icons\addcomp.jpeg" width="230px" >
     </div>
     <div class="bg-white rounded-2xl flex p-9 flex-col gap-2 ">
       <p class="text-lg font-medium  tracking-wider">What is the pay?</p>
@@ -32,9 +32,9 @@
   </div>
   <!-- <div class="bg-white rounded-2xl flex p-10 flex-col gap-2 "> -->
   <div class="flex pr-5  gap-3 items-end justify-end">
-    <button  type="button" class="showpreview"><span>Show preview</span>
+    <button  type="button" class="showpreview" (click)="showreview()"><span>Show preview</span>
 </button>
-<button  type="button" class="saveandcontButton"><span>Finish</span>
+<button  type="button" class="saveandcontButton" (click)="onClickFinish()"><span>Finish</span>
 </button>
   </div>
   <!-- </div> -->

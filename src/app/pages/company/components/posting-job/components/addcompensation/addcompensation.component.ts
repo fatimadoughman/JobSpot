@@ -3,6 +3,8 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { CompensationFormGroupService } from '../../form-group/compensation-form-group.service';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-addcompensation',
@@ -14,7 +16,7 @@ import { TextInputComponent } from '@root/shared/components/text-input/text-inpu
 export class AddcompensationComponent implements OnInit {
 fg:FormGroup;
 showMinMaxInputs: boolean = false;
-  constructor( private copmenstaionformgroup:CompensationFormGroupService) { }
+  constructor( private copmenstaionformgroup:CompensationFormGroupService,private router:Router) { }
   ngOnInit() {
     this.fg = this.copmenstaionformgroup.getFormGroup();
   }
@@ -35,6 +37,12 @@ showMinMaxInputs: boolean = false;
       ];
 
 
+showreview(){
+  this.router.navigate([`${ApplicationRoutes.ReviewJob}`]);
+}
 
+onClickFinish() {
+  this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+}
 
 }
