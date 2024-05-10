@@ -312,7 +312,15 @@ export const routes: Routes = [
                 // data: {
                 //     permission: Permission.CanAccessServicesManagement
                 // },
-              },
+              },{
+              path: ApplicationRoutes.ReviewJob,
+              loadComponent: () => import('./pages/company/components/posting-job/components/review-job/review-job/review-job.component'
+              ).then(mod => mod.ReviewJobComponent),
+              // canActivate: [AuthenticationGuard],
+              // data: {
+              //     permission: Permission.CanAccessServicesManagement
+              // },
+            },
               {
                 path: ApplicationRoutes.Candidates,
                 loadComponent: () => import('./pages/company/components/candidates/candidates/candidates.component'

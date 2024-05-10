@@ -1,0 +1,29 @@
+::ng-deep{
+.ttt{
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 50%;
+
+}
+.mat-vertical-stepper-header .mat-step-icon {
+  margin-right: 12px;
+   display: none;
+}
+
+
+  .saveandcontbtn
+  {
+      @apply rounded-lg text-base font-medium px-8 py-2;
+      border-width: 1px !important;
+      border-color: var(--accent-color) !important;
+      background-color: var(--accent-color) !important;
+      border-style: solid !important;
+      color: white !important;}
+
+
+  .saveandcontbtn:hover {
+      background-color: white !important;
+      color: var(--accent-color) !important;
+  }
+}
+
