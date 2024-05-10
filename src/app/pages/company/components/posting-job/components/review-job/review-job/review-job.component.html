@@ -6,8 +6,8 @@
     </div>
     <div class="bg-white rounded-2xl flex p-9 flex-col gap-2 ">
       <div class="flex justify-end  ">
-      @if (!isEditModeAbout) {
-        <button (click)="onClickEditAbout()">
+      @if (!isEditMode) {
+        <button (click)="onClickEdit()">
           <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
         </button>
       } @else {
@@ -15,7 +15,7 @@
           <button>
             <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
           </button>
-          <button (click)="onClickCancelAbout()">
+          <button (click)="onClickCancel()">
             <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
           </button>
         </div>}

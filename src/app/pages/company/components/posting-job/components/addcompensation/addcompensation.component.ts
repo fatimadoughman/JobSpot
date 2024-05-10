@@ -41,4 +41,8 @@ showreview(){
   this.router.navigate([`${ApplicationRoutes.ReviewJob}`]);
 }
 
+onClickFinish() {
+  this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+}
+
 }

@@ -14,25 +14,21 @@ import { TimelineModule } from 'primeng/timeline';
   imports:[MatButtonModule,MatStepperModule,MatIcon,ButtonModule,TimelineModule]
 })
 export class ReviewJobComponent implements OnInit {
-  isEditModeOverview: boolean = false
-  isEditModeAbout: boolean=false
+  isEditMode: boolean = false
 
   constructor(private router:Router) { }
 
   ngOnInit() {
   }
 
-  onClickEditOverview() {
-    this.isEditModeOverview = true;
+  onClickEdit() {
+    this.isEditMode = true;
   }
 
-  onClickCancelAbout() {
-    this.isEditModeOverview = false;
+  onClickCancel() {
+    this.isEditMode = false;
   }
 
-  onClickEditAbout() {
-    this.isEditModeAbout = true;
-  }
   skills: { skill: string }[] = [
     {
       skill: "Design software proficiency"
