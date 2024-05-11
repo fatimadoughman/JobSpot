@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { CompensationFormGroupService } from '../../form-group/compensation-form-group.service';
@@ -16,7 +16,12 @@ import { Router } from '@angular/router';
 export class AddcompensationComponent implements OnInit {
 fg:FormGroup;
 showMinMaxInputs: boolean = false;
-  constructor( private copmenstaionformgroup:CompensationFormGroupService,private router:Router) { }
+isPayTypeSingle: boolean = true;
+
+  constructor( private copmenstaionformgroup:CompensationFormGroupService,
+    private router:Router,
+    private cdr: ChangeDetectorRef) { }
+
   ngOnInit() {
     this.fg = this.copmenstaionformgroup.getFormGroup();
   }
@@ -43,6 +48,11 @@ showreview(){
 
 onClickFinish() {
   this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+}
+
+onPayTypeChange(event: any) {
+  this.isPayTypeSingle = event.value.value === 'single';
+  this.cdr.detectChanges();
 }
 
 }
