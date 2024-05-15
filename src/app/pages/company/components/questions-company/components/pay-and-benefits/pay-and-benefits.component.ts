@@ -61,7 +61,7 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
 
   onClickNext() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
