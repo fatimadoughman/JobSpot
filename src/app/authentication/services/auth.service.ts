@@ -1,10 +1,21 @@
+// auth.service.ts
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
+  private isAuthenticated = new BehaviorSubject<boolean>(false);
+  authStatusChanged$ = this.isAuthenticated.asObservable();
 
-constructor() { }
+  constructor() { }
 
+  setAuthStatus(status: boolean) {
+    this.isAuthenticated.next(status);
+  }
+
+  getAuthStatus(): boolean {
+    return this.isAuthenticated.value;
+  }
 }

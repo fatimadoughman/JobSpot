@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
 import {MatMenuModule} from '@angular/material/menu';
+import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -26,9 +27,10 @@ export class HeaderComponent implements OnInit {
 
   constructor(private router: Router,
     private userRoleService: UserRoleService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private authService: AuthService
   ) { }
-
+userRole:string=''
   ngOnInit(): void {
     this.userRole$ = this.userRoleService.getUserRole();
     this.userRole$ = 'Job Seekers' as any;
@@ -43,7 +45,13 @@ export class HeaderComponent implements OnInit {
       this.firstLabel = 'Jobs'
       this.secondLabel = 'Candidates'
     }
-  }
+    this.authService.authStatusChanged$.subscribe((authenticated: boolean) => {
+      this.auth = authenticated;
+    });
+
+  
+  };
+
 
   Login(){
     this.router.navigate([`${ApplicationRoutes.Login}`]);

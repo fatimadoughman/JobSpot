@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output, } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatTabsModule} from '@angular/material/tabs';
 import { Router, RouterModule } from '@angular/router';
@@ -15,6 +15,8 @@ import { UserRoleService } from '@root/authentication/services/user-role.service
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
+import { addDoc, collection, getFirestore } from 'firebase/firestore';
+import { AuthService } from '@root/authentication/services/auth.service';
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
@@ -33,11 +35,13 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   showErrorMessage = false;
   labelName: string = 'Full Name';
   auth = getAuth();
+  @Output() authStatusChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   constructor(private router: Router,
     private signUpFormGroupService: SignUpFormGroupService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private authService: AuthService
     ) {
       super();
     }
@@ -74,11 +78,22 @@ export class SignUpComponent extends BaseComponent implements OnInit {
         if (signInMethods.length == 0) {
           const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
           const user = userCredential.user;
-          if (this.role === 'Job Seeker') {
-            this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
-          } else {
-            this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
-          }
+          const userData = {
+            email: user.email,
+            uid: user.uid,
+            type: this.role,
+            name:this.fg.get('fullName').value,
+            password:this.fg.get('password').value,
+            }
+          const db = getFirestore();
+          addDoc(collection(db, "jobspot"), userData)
+          .then(() => {this.authService.setAuthStatus(true);
+            if (this.role === 'Job Seeker') {
+              this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+            } else {
+              this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+            }
+          })
         }
       } catch (error) {
         this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.'  })
