@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Actions } from '@ngneat/effects-ng';
 import { devTools } from '@ngneat/elf-devtools';
 
+
 export function initElfDevTools(actions: Actions) {
   return () => {
     devTools({
@@ -16,7 +17,7 @@ export function initElfDevTools(actions: Actions) {
 @NgModule({
   declarations: [],
   imports: [
-    CommonModule
+    CommonModule,
   ],
   providers: [
     {

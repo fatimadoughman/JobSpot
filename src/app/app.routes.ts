@@ -1,6 +1,24 @@
 import { Routes } from '@angular/router';
 import { ApplicationRoutes } from './shared/models/enums/application-routes.enum';
 import { LayoutComponent } from './layout/components/layout/layout.component';
+import { initializeApp } from 'firebase/app';
+
+
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8YUvgXJzT-ZZyqqojHQX8leXs1KBHRLM",
+  authDomain: "jobspot-ca3ef.firebaseapp.com",
+  projectId: "jobspot-ca3ef",
+  storageBucket: "jobspot-ca3ef.appspot.com",
+  messagingSenderId: "957798683367",
+  appId: "1:957798683367:web:bb11ae288393de09be0842",
+  measurementId: "G-EWR481ZR5L"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
 
 export const routes: Routes = [
     {

@@ -17,7 +17,7 @@ import {MatMenuModule} from '@angular/material/menu';
   imports: [MatToolbarModule,MatTabsModule,RouterModule, MatMenuModule]
 })
 export class HeaderComponent implements OnInit {
- auth:boolean=true;
+ auth:boolean=false;
  userRole$: Observable<string>;
  title: string;
  icon: string;
@@ -93,7 +93,7 @@ export class HeaderComponent implements OnInit {
   openPostJob() {
     this.router.navigate([`${ApplicationRoutes.BasicInfo}`]);
   }
-  
+
   openEmployerProfile() {
     this.router.navigate([`${ApplicationRoutes.EmployerProfile}`]);
   }
