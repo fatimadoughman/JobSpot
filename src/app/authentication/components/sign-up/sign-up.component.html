@@ -25,7 +25,7 @@
     <app-text-input class="w-[90%]" [control]="getFormControl('fullName')" title="{{ labelName }}"></app-text-input>
     <app-text-input class="w-[90%]" [control]="getFormControl('email')" title="Email"></app-text-input>
     <div class="w-full flex justify-center items-center  relative z-10">
-        <app-text-input class="w-[90%]" [control]="getFormControl('password')" title="Password" [type]="hide ? 'password' : 'text'"></app-text-input>
+        <app-text-input class="w-[90%]" [control]="getFormControl('password')" title="Password" [placeholder]="'Enter at least 6 characters.'" [type]="hide ? 'password' : 'text'"></app-text-input>
         <mat-icon matSuffix (click)="hide = !hide" class="absolute z-0 right-6 bottom-1 text-xl">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
     </div>
     <button appFormValidationTrigger id="signUpFormbtn" type="submit" class="continueButton w-[90%] rounded-3xl"><span>Continue</span></button>
