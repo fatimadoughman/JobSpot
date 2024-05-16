@@ -5,7 +5,6 @@ import { initializeApp } from 'firebase/app';
 
 
 
-
 const firebaseConfig = {
   apiKey: "AIzaSyC8YUvgXJzT-ZZyqqojHQX8leXs1KBHRLM",
   authDomain: "jobspot-ca3ef.firebaseapp.com",

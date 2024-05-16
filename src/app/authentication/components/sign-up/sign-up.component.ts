@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output, } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatTabsModule} from '@angular/material/tabs';
 import { Router, RouterModule } from '@angular/router';
@@ -15,6 +15,8 @@ import { UserRoleService } from '@root/authentication/services/user-role.service
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
+import { addDoc, collection, getFirestore } from 'firebase/firestore';
+import { AuthService } from '@root/authentication/services/auth.service';
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
@@ -33,11 +35,13 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   showErrorMessage = false;
   labelName: string = 'Full Name';
   auth = getAuth();
+  @Output() authStatusChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
   constructor(private router: Router,
     private signUpFormGroupService: SignUpFormGroupService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private authService: AuthService
     ) {
       super();
     }
@@ -59,12 +63,13 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     if (activeTabIndex) {
       this.labelName = 'Company Name';
       this.role = 'Company';
-      this.userRoleService.setUserRole(this.role);
+      // this.userRoleService.setUserRole(this.role);
     } else {
       this.labelName = 'Full Name';
       this.role = 'Job Seeker';
-      this.userRoleService.setUserRole(this.role);
+      // this.userRoleService.setUserRole(this.role);
     }
+    this.cdr.detectChanges()
   }
 
   async onSubmitted() {
@@ -74,23 +79,37 @@ export class SignUpComponent extends BaseComponent implements OnInit {
         if (signInMethods.length == 0) {
           const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
           const user = userCredential.user;
+          const userData = {
+            email: user.email,
+            uid: user.uid,
+            type: this.role,
+            name: this.fg.get('fullName').value,
+            password: this.fg.get('password').value,
+          };
+          const db = getFirestore();
+          const docRef = await addDoc(collection(db, "jobspot"), userData);
+          this.authService.setAuthStatus(true);
+          this.authService.setUserId(user.uid);
+          this.userRoleService.setUserRole(this.role);
           if (this.role === 'Job Seeker') {
             this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
           } else {
             this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
           }
+          this.authService.setUserId(docRef.id);
         }
       } catch (error) {
-        this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.'  })
+        this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.' });
         setTimeout(() => {
-        this.router.navigate([`${ApplicationRoutes.Login}`]);
-       },2000);
+          this.router.navigate([`${ApplicationRoutes.Login}`]);
+        }, 2000);
       }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
   }
+
 
 
 }

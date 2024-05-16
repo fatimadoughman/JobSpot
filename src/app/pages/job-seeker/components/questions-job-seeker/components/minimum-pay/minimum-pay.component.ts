@@ -27,6 +27,7 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
     { name: 'per day' },
     { name: 'per hour' }
   ];
+  userId : string;
 
   constructor(private router: Router,
     private minimumPayFormGroupService: MinimumPayFormGroupService,
@@ -42,9 +43,20 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
     return this.fg.controls[key] as FormControl;
   }
 
-  onClickContinue() {
+
+
+
+  async onClickContinue() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.DesiredJob}`]);
+      try {
+        const userData = this.fg.value;
+        await this.minimumPayFormGroupService.addFormDataToFirestore(userData);
+        this.router.navigate([ApplicationRoutes.DesiredJob]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
