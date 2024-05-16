@@ -81,10 +81,7 @@ onSubmitted() {
         }
       })
       .catch(error => {
-        this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: `Please sign up, you don't have an account!`  })
-        setTimeout(() => {
-        this.router.navigate([`${ApplicationRoutes.SignUp}`]);
-       },2000);
+        this.messageService.add({ key:'bc', severity: 'warn', summary: 'Attention!', detail: `Invalid email or password!`  })
       });
   } else {
     this.showErrorMessage = true;
