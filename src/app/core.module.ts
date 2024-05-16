@@ -2,7 +2,7 @@ import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Actions } from '@ngneat/effects-ng';
 import { devTools } from '@ngneat/elf-devtools';
-import { provideFirebaseApp, getApp, initializeApp } from '@angular/fire/app';
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { getFirestore } from '@angular/fire/firestore';
 import { provideFirestore } from '@angular/fire/firestore';
 import { LocationJobSeekerFormGroupService } from './pages/job-seeker/components/questions-job-seeker/form-groups/location-job-seeker-form-group.service';

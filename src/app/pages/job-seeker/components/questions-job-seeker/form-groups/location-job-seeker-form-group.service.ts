@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { LocationJobSeeker } from '../models/questions-job-seeker';
-import { addDoc, collection, doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore';
+import { doc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 
 @Injectable({
@@ -38,7 +38,6 @@ export class LocationJobSeekerFormGroupService {
               }
           };
           await setDoc(userDocRef, questionsData, { merge: true });
-          console.log('User data added to Firestore successfully');
       }  catch (error) {
           console.error('Error adding user data to Firestore:', error);
           throw error;

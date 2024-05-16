@@ -51,11 +51,9 @@ export class EmployerProfileComponent implements OnInit {
     reader.onload = (e) => {
       this.profileLink = e.target.result as string;
       this.cdr.detectChanges();
-      console.log(this.fg.value)
     };
     reader.readAsDataURL(this.uploadedProfile);
     this.onDeleteSelectedFile();
-    console.log(this.fg.value)
   }
 
   onDeleteSelectedFile() {
@@ -68,7 +66,6 @@ export class EmployerProfileComponent implements OnInit {
 
   openPostJob() {
     this.router.navigate([`${ApplicationRoutes.BasicInfo}`]);
-    console.log(this.fg.value);
   }
 
   onClickEditOverview() {

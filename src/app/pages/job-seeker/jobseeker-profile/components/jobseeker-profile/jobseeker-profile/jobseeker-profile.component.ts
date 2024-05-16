@@ -78,11 +78,9 @@ export class jobseekerProfileComponent implements OnInit {
     reader.onload = (e) => {
       this.profileLink = e.target.result as string;
       this.cdr.detectChanges();
-      console.log(this.fg.value)
     };
     reader.readAsDataURL(this.uploadedProfile);
     this.onDeleteSelectedFile();
-    console.log(this.fg.value)
   }
 
   onDeleteSelectedFile() {

@@ -45,12 +45,11 @@ export class SearchBoxComponent extends BaseComponent implements OnInit {
     return this.fg.controls[key] as FormControl;
   }
 onClickSearch() {
-  if (this.fg.valid) {console.log(this.fg.value)
-    //api call
+  if (this.fg.valid) {
+    
   } else {
     this.showErrorMessage = true;
     this.cdr.detectChanges();
-    console.log(this.fg.value)
   }
 }
 }

@@ -37,7 +37,6 @@ export class MinimumPayFormGroupService {
               }
           };
           await setDoc(userDocRef, questionsData, { merge: true });
-          console.log('User data added to Firestore successfully');
       }  catch (error) {
           console.error('Error adding user data to Firestore:', error);
           throw error;

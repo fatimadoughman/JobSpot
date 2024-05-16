@@ -16,8 +16,7 @@ const firebaseConfig = {
 };
 
 
-const app = initializeApp(firebaseConfig);
-
+initializeApp(firebaseConfig);
 
 export const routes: Routes = [
     {

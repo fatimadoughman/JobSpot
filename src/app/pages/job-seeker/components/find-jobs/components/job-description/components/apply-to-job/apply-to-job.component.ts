@@ -69,6 +69,6 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   }
 
   onClickSubmit() {
-    // console.log(this.fg.value)
+
   }
 }

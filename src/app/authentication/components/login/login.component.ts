@@ -73,14 +73,14 @@ onSubmitted() {
     const password = this.fg.value.password;
     const auth = getAuth();
     signInWithEmailAndPassword(auth, email, password)
-      .then(userCredential => {
+      .then(() => {
         if (this.role === 'Job Seeker') {
           this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
         } else {
           this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
         }
       })
-      .catch(error => {
+      .catch(() => {
         this.messageService.add({ key:'bc', severity: 'warn', summary: 'Attention!', detail: `Invalid email or password!`  })
       });
   } else {
