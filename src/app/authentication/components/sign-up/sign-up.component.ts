@@ -63,12 +63,13 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     if (activeTabIndex) {
       this.labelName = 'Company Name';
       this.role = 'Company';
-      this.userRoleService.setUserRole(this.role);
+      // this.userRoleService.setUserRole(this.role);
     } else {
       this.labelName = 'Full Name';
       this.role = 'Job Seeker';
-      this.userRoleService.setUserRole(this.role);
+      // this.userRoleService.setUserRole(this.role);
     }
+    this.cdr.detectChanges()
   }
 
   async onSubmitted() {
@@ -82,30 +83,33 @@ export class SignUpComponent extends BaseComponent implements OnInit {
             email: user.email,
             uid: user.uid,
             type: this.role,
-            name:this.fg.get('fullName').value,
-            password:this.fg.get('password').value,
-            }
+            name: this.fg.get('fullName').value,
+            password: this.fg.get('password').value,
+          };
           const db = getFirestore();
-          addDoc(collection(db, "jobspot"), userData)
-          .then(() => {this.authService.setAuthStatus(true);
-            if (this.role === 'Job Seeker') {
-              this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
-            } else {
-              this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
-            }
-          })
+          const docRef = await addDoc(collection(db, "jobspot"), userData);
+          this.authService.setAuthStatus(true);
+          this.authService.setUserId(user.uid);
+          this.userRoleService.setUserRole(this.role);
+          if (this.role === 'Job Seeker') {
+            this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+          } else {
+            this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+          }
+          this.authService.setUserId(docRef.id);
         }
       } catch (error) {
-        this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.'  })
+        this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.' });
         setTimeout(() => {
-        this.router.navigate([`${ApplicationRoutes.Login}`]);
-       },2000);
+          this.router.navigate([`${ApplicationRoutes.Login}`]);
+        }, 2000);
       }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
   }
+
 
 
 }

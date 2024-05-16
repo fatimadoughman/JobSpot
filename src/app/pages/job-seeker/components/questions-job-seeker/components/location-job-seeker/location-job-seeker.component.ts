@@ -7,13 +7,14 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 import { MatDividerModule } from '@angular/material/divider';
 import { SelectButtonModule } from 'primeng/selectbutton';
+import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
   selector: 'app-location-job-seeker',
   standalone: true,
-  imports: [TextInputComponent, ReactiveFormsModule, SelectButtonModule, MatDividerModule],
+  imports: [TextInputComponent, ReactiveFormsModule, SelectButtonModule, MatDividerModule,],
   templateUrl: './location-job-seeker.component.html',
-  styleUrl: './location-job-seeker.component.scss'
+  styleUrl: './location-job-seeker.component.scss',
 })
 export class LocationJobSeekerComponent extends BaseComponent implements OnInit {
 
@@ -24,29 +25,49 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
     { label: 'Yes', value: 'Yes' },
     { label: 'No', value: 'No' }
   ];
+   userId : string;
 
   constructor(private router: Router,
     private locationJobSeekerFormGroupService: LocationJobSeekerFormGroupService,
-    private cdr: ChangeDetectorRef,) {
+    private cdr: ChangeDetectorRef,
+    private authservice:AuthService,
+
+     ) {
       super();
     }
 
   ngOnInit(): void {
     this.fg = this.locationJobSeekerFormGroupService.getFormGroup();
+    this.userId = this.authservice.getUserId();
+
   }
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
 
-  onClickContinue() {
+
+  async onClickContinue() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.MinimumPay}`]);
+      try {
+        const userData = this.fg.value;
+        await this.locationJobSeekerFormGroupService.addFormDataToFirestore(userData);
+        this.router.navigate([ApplicationRoutes.MinimumPay]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
   }
+
+
+
+
+
 
   onClickSkip(){
     this.router.navigate([`${ApplicationRoutes.MinimumPay}`]);

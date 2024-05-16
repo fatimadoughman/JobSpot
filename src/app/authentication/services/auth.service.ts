@@ -8,7 +8,8 @@ import { BehaviorSubject } from 'rxjs';
 export class AuthService {
   private isAuthenticated = new BehaviorSubject<boolean>(false);
   authStatusChanged$ = this.isAuthenticated.asObservable();
-
+  userId: string;
+  docId:string;
   constructor() { }
 
   setAuthStatus(status: boolean) {
@@ -17,5 +18,23 @@ export class AuthService {
 
   getAuthStatus(): boolean {
     return this.isAuthenticated.value;
+  }
+
+
+  setUserId(userId: string) {
+    this.userId = userId;
+  }
+
+  getUserId(): string {
+    return this.userId;
+  }
+
+
+  setDocId(id: string) {
+    this.docId = id;
+  }
+
+  getDocId(): string {
+    return this.docId;
   }
 }

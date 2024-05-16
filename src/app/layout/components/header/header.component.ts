@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
@@ -9,6 +9,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
 import {MatMenuModule} from '@angular/material/menu';
 import { AuthService } from '@root/authentication/services/auth.service';
+import { BaseComponent } from '@root/shared/components/base-component/base-component';
 
 @Component({
   selector: 'app-header',
@@ -17,7 +18,7 @@ import { AuthService } from '@root/authentication/services/auth.service';
   standalone: true,
   imports: [MatToolbarModule,MatTabsModule,RouterModule, MatMenuModule]
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent extends BaseComponent implements OnInit {
  auth:boolean=false;
  userRole$: Observable<string>;
  title: string;
@@ -28,28 +29,23 @@ export class HeaderComponent implements OnInit {
   constructor(private router: Router,
     private userRoleService: UserRoleService,
     private dialog: MatDialog,
-    private authService: AuthService
-  ) { }
-userRole:string=''
+    private authService: AuthService,
+    private cdr :ChangeDetectorRef,
+  ) { super() }
+
   ngOnInit(): void {
     this.userRole$ = this.userRoleService.getUserRole();
-    this.userRole$ = 'Job Seekers' as any;
-    if (this.userRole$ == 'Job Seekersb' as any) {
-      this.title = 'Resume'
-      this.icon = 'pi-compass'
-      this.firstLabel = 'Find Jobs'
-      this.secondLabel = 'Browse Companies'
-    } else {
-      this.title = 'Job Posting'
-      this.icon = 'pi-briefcase'
-      this.firstLabel = 'Jobs'
-      this.secondLabel = 'Candidates'
-    }
+    this.subscriptions.add(
+      this.userRole$.subscribe(role => {
+        this.title = role === 'Job Seeker' ? 'Resume' : 'Job Posting';
+        this.icon = role === 'Job Seeker' ? 'pi-compass' : 'pi-briefcase';
+        this.firstLabel = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
+        this.secondLabel = role === 'Job Seeker' ? 'Browse Companies' : 'Candidates';
+    }));
+    this.cdr.detectChanges();
     this.authService.authStatusChanged$.subscribe((authenticated: boolean) => {
       this.auth = authenticated;
     });
-
-  
   };
 
 
