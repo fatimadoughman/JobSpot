@@ -48,6 +48,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
 
   ngOnInit(): void {
     this.fg = this.signUpFormGroupService.getFormGroup();
+    this.authService.checkAuthOnInit();
   }
 
   getFormControl(key: string): FormControl {
@@ -71,44 +72,55 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     }
     this.cdr.detectChanges()
   }
+  notauth(){
+    this.authService.setAuthStatus(false)
+    this.router.navigate([`${ApplicationRoutes.Empty}`]);
+  }
 
   async onSubmitted() {
-    if (this.fg.valid) {
-      try {
-        const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
-        if (signInMethods.length == 0) {
-          const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
-          const user = userCredential.user;
-          const userData = {
-            email: user.email,
-            uid: user.uid,
-            type: this.role,
-            name: this.fg.get('fullName').value,
-            password: this.fg.get('password').value,
-          };
-          const db = getFirestore();
-          const docRef = await addDoc(collection(db, "jobspot"), userData);
-          this.authService.setAuthStatus(true);
-          this.authService.setUserId(user.uid);
-          this.userRoleService.setUserRole(this.role);
-          if (this.role === 'Job Seeker') {
-            this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
-          } else {
-            this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
-          }
-          this.authService.setUserId(docRef.id);
-        }
-      } catch (error) {
-        this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.' });
-        setTimeout(() => {
-          this.router.navigate([`${ApplicationRoutes.Login}`]);
-        }, 2000);
-      }
-    } else {
-      this.showErrorMessage = true;
-      this.cdr.detectChanges();
-    }
-  }
+     if (this.fg.valid) {
+       try {
+         const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
+         if (signInMethods.length == 0) {
+           const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
+           const user = userCredential.user;
+           const token = await user.getIdToken();
+           localStorage.setItem('authToken', token);
+           const userId = user.uid;
+           localStorage.setItem('userId', userId);
+           const userData = {
+             email: user.email,
+             uid: user.uid,
+             type: this.role,
+             name: this.fg.get('fullName').value,
+             password: this.fg.get('password').value,
+           };
+           const db = getFirestore();
+           const docRef = await addDoc(collection(db, "Users"), userData);
+           this.authService.setAuthStatus(true);
+           this.authService.setUserId(user.uid);
+           this.authService.setDocId(docRef.id);
+           localStorage.setItem('docId', docRef.id);
+           this.userRoleService.setUserRole(this.role);
+           if (this.role === 'Job Seeker') {
+             this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+           } else {
+             const userinfo = { uid: user.uid };
+             const docRef2 = await addDoc(collection(db, "postingjob"), userinfo);
+             localStorage.setItem('docIdpostingjob', docRef2.id);
+             this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+           }
+         }
+       } catch (error) {
+         console.error('Error:', error);
+
+       }
+     } else {
+       this.showErrorMessage = true;
+       this.cdr.detectChanges();
+     }
+   }
+
 
 
 

@@ -25,6 +25,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
  icon: string;
  firstLabel: string;
  secondLabel: string;
+ goto:string
 
   constructor(private router: Router,
     private userRoleService: UserRoleService,
@@ -41,14 +42,23 @@ export class HeaderComponent extends BaseComponent implements OnInit {
         this.icon = role === 'Job Seeker' ? 'pi-compass' : 'pi-briefcase';
         this.firstLabel = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
         this.secondLabel = role === 'Job Seeker' ? 'Browse Companies' : 'Candidates';
+        this.goto = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
     }));
     this.cdr.detectChanges();
     this.authService.authStatusChanged$.subscribe((authenticated: boolean) => {
       this.auth = authenticated;
     });
+
+
   };
 
-
+   NavigateTo(){
+    if(this.goto=='Jobs')
+      { this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);}
+    else{
+      this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+    }
+   }
   Login(){
     this.router.navigate([`${ApplicationRoutes.Login}`]);
   }
@@ -72,6 +82,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
         this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
       }
     }
+
   }
 
   openJobSeekerProfile() {
@@ -100,6 +111,10 @@ export class HeaderComponent extends BaseComponent implements OnInit {
 
   openEmployerProfile() {
     this.router.navigate([`${ApplicationRoutes.EmployerProfile}`]);
+  }
+
+  Onsignout(){
+    this.authService.signOut();
   }
 
 }

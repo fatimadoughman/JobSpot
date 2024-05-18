@@ -30,7 +30,7 @@ export class MinimumPayFormGroupService {
       try {
           const db = getFirestore();
           const userId= this.authservice.getUserId();
-          const userDocRef = doc(db, "jobspot", userId);
+          const userDocRef = doc(db, "Users", userId);
           const questionsData = {
               questions: {
                   "minimum-pay": { ...userData }
