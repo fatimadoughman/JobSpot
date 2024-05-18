@@ -46,7 +46,6 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
     return this.fg.controls[key] as FormControl;
   }
 
-
   async onClickContinue() {
     if (this.fg.valid) {
       try {
@@ -63,11 +62,6 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
       this.cdr.detectChanges();
     }
   }
-
-
-
-
-
 
   onClickSkip(){
     this.router.navigate([`${ApplicationRoutes.MinimumPay}`]);

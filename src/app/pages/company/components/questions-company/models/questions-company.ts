@@ -12,8 +12,6 @@ export interface PayAndBenefits {
 }
 
 export interface OnlinePresence {
-    logo: File;
-    images :File;
     linkedIn: string;
     facebook: string;
     others: string;

@@ -21,7 +21,7 @@
                 <p class="text-base text-neutral-800 font-light">Employers can't see this.</p>
             </div>
             <div class="flex gap-3 w-full">
-                <app-text-input [title]="'Minimum base pay'" [icon]="'&#36;'" [control]="getFormControl('pay')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
+                <app-text-input [title]="'Minimum base pay'" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('pay')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
                 <form [formGroup]="fg" class=" h-9">
                     <p-dropdown formControlName="payUnit" [options]="paymentUnit" optionLabel="name" placeholder="per year"></p-dropdown>
                 </form>

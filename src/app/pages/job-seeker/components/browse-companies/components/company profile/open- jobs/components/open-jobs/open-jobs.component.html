@@ -7,8 +7,10 @@
     </div>
     <div class="w-[70%] openjobparent grid-cols-2 grid-rows-3">
       @for(card of cardopenjobs.slice(currentIndex, currentIndex + slotsToShow); track card){
-      <app-card-open-jobs class="h-full w-full"  [icon]="card.icon" [title]="card.title" [location]="card.location"  [buttons]="card.buttons">
-      </app-card-open-jobs>
+        <button (click)="openJobDescription()">
+          <app-card-open-jobs class="h-full w-full"  [icon]="card.icon" [title]="card.title" [location]="card.location"  [buttons]="card.buttons">
+          </app-card-open-jobs>
+        </button>
     }
   </div>
   <div class="card flex justify-center w-[70%] py-7">

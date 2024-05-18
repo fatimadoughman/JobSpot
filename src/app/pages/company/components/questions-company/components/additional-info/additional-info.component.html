@@ -13,27 +13,12 @@
             </p>
         </div>
         <mat-divider class="w-full"></mat-divider>
-        <div class="w-full h-full flex flex-col items-center justify-center gap-4 pl-10">
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-base text-neutral-800 font-medium">
-                    What is the total number of employees at {{ companyName$ | async }}?
-                </p>
-                <app-text-input [title]="" [control]="getFormControl('companySize')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
-            </div>
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-base text-neutral-800 font-medium">
-                    What is your {{ companyName$ | async }}'s website link?
-                </p>
-                <app-text-input [title]="" [control]="getFormControl('website')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
-            </div>
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-base text-neutral-800 font-medium">
-                    Provide a brief company description.
-                </p>
-                <form [formGroup]="fg">
-                    <textarea rows="3" cols="56" pInputTextarea formControlName="description" placeholder="Write at least 30 words."></textarea>
-                </form>
-            </div>
+        <div class="w-full h-full flex flex-col items-start justify-center gap-5 pl-10">
+            <app-text-input [title]="'Total employees at ' + (companyName$ | async) + '?'" [type]="'number'" [control]="getFormControl('companySize')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            <app-text-input [title]="'Company website link for ' + (companyName$ | async) + '?'" [control]="getFormControl('website')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            <form [formGroup]="fg">
+                <textarea rows="3" cols="56" pInputTextarea formControlName="description" placeholder="Please provide company description (at least 30 words).*"></textarea>
+            </form>
         </div>
         <mat-divider class="w-full"></mat-divider>
         <div class="w-[90%] h-[20%] flex justify-between items-start pl-10">

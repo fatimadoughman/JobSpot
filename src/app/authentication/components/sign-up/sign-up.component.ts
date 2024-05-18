@@ -63,11 +63,9 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     if (activeTabIndex) {
       this.labelName = 'Company Name';
       this.role = 'Company';
-      // this.userRoleService.setUserRole(this.role);
     } else {
       this.labelName = 'Full Name';
       this.role = 'Job Seeker';
-      // this.userRoleService.setUserRole(this.role);
     }
     this.cdr.detectChanges()
   }
@@ -87,7 +85,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
             password: this.fg.get('password').value,
           };
           const db = getFirestore();
-          const docRef = await addDoc(collection(db, "jobspot"), userData);
+          const docRef = await addDoc(collection(db, "Users"), userData);
           this.authService.setAuthStatus(true);
           this.authService.setUserId(user.uid);
           this.userRoleService.setUserRole(this.role);
@@ -99,6 +97,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
           this.authService.setUserId(docRef.id);
         }
       } catch (error) {
+        console.error(error)
         this.messageService.add({ key:'bc', severity: 'error', summary: 'Error!', detail: 'This email is already in use.' });
         setTimeout(() => {
           this.router.navigate([`${ApplicationRoutes.Login}`]);
