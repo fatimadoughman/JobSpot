@@ -159,6 +159,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
+
   }
 
   async getUserDocIdFromEmail(email: string): Promise<string | null> {
