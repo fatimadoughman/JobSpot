@@ -39,7 +39,7 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
   ngOnInit(): void {
     this.fg = this.locationJobSeekerFormGroupService.getFormGroup();
     this.userId = this.authservice.getUserId();
-
+    this.authservice.checkAuthOnInit();
   }
 
   getFormControl(key: string): FormControl {

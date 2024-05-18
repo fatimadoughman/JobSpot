@@ -75,12 +75,13 @@ export class LoginComponent extends BaseComponent implements OnInit {
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }
 
-  async getUserDataFromFirestore(docId: string): Promise<any | null> {
+  async getUserDataFromFirestore(userId: string): Promise<any | null> {
     try {
       const db = getFirestore();
-      const docRef = doc(db, "Users", docId);
+      const docRef = doc(db, "Users", userId);
       const docSnap = await getDoc(docRef);
       if (docSnap.exists()) {
+        console.log(docSnap)
         return docSnap.data();
       } else {
         console.log("No such document!");
@@ -106,23 +107,26 @@ export class LoginComponent extends BaseComponent implements OnInit {
           // localStorage.setItem('userId', userId);
 
           // Retrieve the docId from local storage
-          const docId = localStorage.getItem('docId');
+          // const docId = localStorage.getItem('docId');
 
-          const userData = await this.getUserDataFromFirestore(docId);
-          console.log("User data:", userData);
-
-          if (userData && userData.type === this.role) {
-            this.authservice.setAuthStatus(true);
-            if (this.role === 'Job Seeker') {
-              this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
-            } else {
-              this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+          const userData = await this.getUserDataFromFirestore(userCredential.user.uid);
+          const type = userData.type;
+          console.log("User type:", type);
+          this.subscriptions.add(this.userRoleService.getUserRole().subscribe( role =>{
+            if (type === role) {
+              this.authservice.setAuthStatus(true);
+              if (role === 'Job Seeker') {
+                this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+              } else {
+                this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+              }
+            }else{
+              this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Wrong account type. Try again.` });
             }
-          }else{
-            this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Wrong account type. Try again.` });
-          }
+          }));
         })
-        .catch(error => {
+
+        .catch(() => {
           this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Invalid email or password!` });
         });
     } else {

@@ -3,7 +3,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import {MatTabsModule} from '@angular/material/tabs';
-import { UserRoleService } from '@root/authentication/services/user-role.service';
+// import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
@@ -28,27 +28,28 @@ export class HeaderComponent extends BaseComponent implements OnInit {
  goto:string
 
   constructor(private router: Router,
-    private userRoleService: UserRoleService,
+    // private userRoleService: UserRoleService,
     private dialog: MatDialog,
     private authService: AuthService,
     private cdr :ChangeDetectorRef,
   ) { super() }
 
   ngOnInit(): void {
-    this.userRole$ = this.userRoleService.getUserRole();
-    this.subscriptions.add(
-      this.userRole$.subscribe(role => {
-        this.title = role === 'Job Seeker' ? 'Resume' : 'Job Posting';
-        this.icon = role === 'Job Seeker' ? 'pi-compass' : 'pi-briefcase';
-        this.firstLabel = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
-        this.secondLabel = role === 'Job Seeker' ? 'Browse Companies' : 'Candidates';
-        this.goto = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
-    }));
+    // this.userRole$ = this.userRoleService.getUserRole();
+    // this.subscriptions.add(
+    //   this.userRole$.subscribe(role => {
+    //   }));
+      const role = localStorage.getItem('userType');
+      this.title = role === 'Job Seeker' ? 'Resume' : 'Job Posting';
+      this.icon = role === 'Job Seeker' ? 'pi-compass' : 'pi-briefcase';
+      this.firstLabel = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
+      this.secondLabel = role === 'Job Seeker' ? 'Browse Companies' : 'Candidates';
+      this.goto = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
     this.cdr.detectChanges();
     this.authService.authStatusChanged$.subscribe((authenticated: boolean) => {
       this.auth = authenticated;
     });
-
+    this.authService.checkAuthOnInit();
 
   };
 

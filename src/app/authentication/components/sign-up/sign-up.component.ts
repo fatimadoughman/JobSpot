@@ -13,8 +13,6 @@ import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/c
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
 import { addDoc, collection, getFirestore } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 @Component({
@@ -24,8 +22,7 @@ import { AuthService } from '@root/authentication/services/auth.service';
   standalone: true,
   imports:[MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
     ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
-    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet,ToastModule],
-  providers: [MessageService],
+    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet],
 })
 
 export class SignUpComponent extends BaseComponent implements OnInit {
@@ -40,7 +37,6 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     private signUpFormGroupService: SignUpFormGroupService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
-    private messageService: MessageService,
     private authService: AuthService
     ) {
       super();
@@ -100,6 +96,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
            this.authService.setDocId(docRef.id);
            localStorage.setItem('docId', docRef.id);
            this.userRoleService.setUserRole(this.role);
+           localStorage.setItem('userType', userData.type);
            if (this.role === 'Job Seeker') {
              this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
            } else {

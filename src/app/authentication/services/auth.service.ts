@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 import { BehaviorSubject } from 'rxjs';
 
@@ -48,18 +47,17 @@ export class AuthService {
     const userId = localStorage.getItem('userId');
     if (token) {
       this.setAuthStatus(true);
-      this.setUserId(userId!); // Ensure userId is not null
-      this.setDocId(localStorage.getItem('docId') || ''); // Default value if null
+      this.setUserId(userId);
+      this.setDocId(localStorage.getItem('docId') || '');
     } else {
       this.setAuthStatus(false);
     }
   }
 
-
-
   signOut() {
     this.auth.signOut().then(() => {
       this.setAuthStatus(false);
+      localStorage.clear();
       this.router.navigate([`${ApplicationRoutes.Login}`]);
     }).catch(error => {
       console.error('Error signing out:', error);

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasicInfo } from '../models/posting-job-model';
-import { getFirestore, doc, setDoc, getDoc, addDoc, collection } from 'firebase/firestore';
+import { getFirestore, addDoc, collection } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 
 @Injectable({
@@ -40,10 +40,10 @@ export class BasicInfoFormGroupService {
         const jobspotCollection = collection(db, "postingjob");
         const docRef = await addDoc(jobspotCollection, { [userId]: userData });
         console.log('User data added to Firestore successfully');
-        return docRef.id; // Return the document ID if needed
+        return docRef.id;
       } catch (error) {
         console.error('Error adding user data to Firestore:', error);
-        throw error; // Re-throw the error to handle it in the caller function
+        throw error;
       }
     }
 

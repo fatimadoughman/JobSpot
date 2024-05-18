@@ -6,8 +6,6 @@ import { DropdownModule } from 'primeng/dropdown';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
-import { getFirestore, addDoc, collection, getDocs } from 'firebase/firestore';
 
 @Component({
   selector: 'app-basic-info',
@@ -38,7 +36,6 @@ fg:FormGroup
   private router: Router,
   private cdr: ChangeDetectorRef,
   private authservice:AuthService,
-  private describe:DescribeFormGroupService
  ){}
 
   ngOnInit(): void {
@@ -52,9 +49,6 @@ fg:FormGroup
     this.authservice.checkAuthOnInit();
 
     }
-
-
-
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
@@ -77,6 +71,5 @@ fg:FormGroup
       this.cdr.detectChanges();
     }
   }
-
 
 }
