@@ -6,6 +6,9 @@ import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { getFirestore } from '@angular/fire/firestore';
 import { provideFirestore } from '@angular/fire/firestore';
 import { LocationJobSeekerFormGroupService } from './pages/job-seeker/components/questions-job-seeker/form-groups/location-job-seeker-form-group.service';
+import { AuthService } from './authentication/services/auth.service';
+import { UserRoleService } from './authentication/services/user-role.service';
+
 
 export function initElfDevTools(actions: Actions) {
   return () => {
@@ -13,6 +16,11 @@ export function initElfDevTools(actions: Actions) {
       name: 'JobSpot',
       actionsDispatcher: actions,
     });
+  };
+}
+export function initializeAuth(authService: AuthService) {
+  return async () => {
+    await authService.checkAuthOnInit();
   };
 }
 
@@ -39,7 +47,16 @@ export const environment = {
       useFactory: initElfDevTools,
       deps: [Actions],
     },
-    LocationJobSeekerFormGroupService
+    AuthService,
+    UserRoleService,
+    LocationJobSeekerFormGroupService,
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeAuth,
+      deps: [AuthService],
+      multi: true
+    }
+
   ]
 })
 export class CoreModule { }

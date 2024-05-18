@@ -17,7 +17,7 @@ import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -75,65 +75,43 @@ export class LoginComponent extends BaseComponent implements OnInit {
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }
 
-  async getUserDataFromFirestore(userId: string): Promise<any | null> {
-    try {
-      const db = getFirestore();
-      const docRef = doc(db, "Users", userId);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        console.log(docSnap)
-        return docSnap.data();
-      } else {
-        console.log("No such document!");
-        return null;
-      }
-    } catch (error) {
-      console.error("Error getting user data:", error);
-      return null;
-    }
-  }
+
 
   async onSubmitted() {
     if (this.fg.valid) {
-      const email = this.fg.value.email;
-      const password = this.fg.value.password;
-      const auth = getAuth();
-      signInWithEmailAndPassword(auth, email, password)
-        .then(async userCredential => {
-          // const token = await userCredential.user.getIdToken();
-          // const token = localStorage.getItem('authToken');
-          // const userId = localStorage.getItem('userId');
-          // const userId = userCredential.user.uid;
-          // localStorage.setItem('userId', userId);
+      try {
+        const email = this.fg.value.email;
+        const password = this.fg.value.password;
+        const auth = getAuth();
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        const token = await user.getIdToken();
+        const userId = user.uid;
+        const userData = await this.authservice.getUserDataFromFirestore(userId);
 
-          // Retrieve the docId from local storage
-          // const docId = localStorage.getItem('docId');
+        if (userData) {
+          const role = userData.type;
+          await this.authservice.signIn(token, userId);
 
-          const userData = await this.getUserDataFromFirestore(userCredential.user.uid);
-          const type = userData.type;
-          console.log("User type:", type);
-          this.subscriptions.add(this.userRoleService.getUserRole().subscribe( role =>{
-            if (type === role) {
-              this.authservice.setAuthStatus(true);
-              if (role === 'Job Seeker') {
-                this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
-              } else {
-                this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
-              }
-            }else{
-              this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Wrong account type. Try again.` });
-            }
-          }));
-        })
-
-        .catch(() => {
-          this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Invalid email or password!` });
-        });
+          if (role === 'Job Seeker') {
+            this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+          } else {
+            this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+          }
+        } else {
+          this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `User data not found!` });
+        }
+      } catch (error) {
+        this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Invalid email or password!` });
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
+
   }
+
+
 
 
 

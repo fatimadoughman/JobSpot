@@ -5,7 +5,6 @@ import { BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class UserRoleService {
-
   private userRoleSubject = new BehaviorSubject<string>('');
 
   setUserRole(role: string): void {
@@ -16,4 +15,7 @@ export class UserRoleService {
     return this.userRoleSubject.asObservable();
   }
 
+  clearUserRole(): void {
+    this.userRoleSubject.next('');
+  }
 }

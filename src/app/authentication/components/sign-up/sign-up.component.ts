@@ -13,7 +13,7 @@ import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/c
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
-import { addDoc, collection, getFirestore } from 'firebase/firestore';
+import { doc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 @Component({
   selector: 'app-sign-up',
@@ -70,51 +70,49 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     this.authService.setAuthStatus(false)
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }
-
   async onSubmitted() {
-     if (this.fg.valid) {
-       try {
-         const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
-         if (signInMethods.length == 0) {
-           const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
-           const user = userCredential.user;
-           const token = await user.getIdToken();
-           localStorage.setItem('authToken', token);
-           const userId = user.uid;
-           localStorage.setItem('userId', userId);
-           const userData = {
-             email: user.email,
-             uid: user.uid,
-             type: this.role,
-             name: this.fg.get('fullName').value,
-             password: this.fg.get('password').value,
-           };
-           const db = getFirestore();
-           const docRef = await addDoc(collection(db, "Users"), userData);
-           this.authService.setAuthStatus(true);
-           this.authService.setUserId(user.uid);
-           this.authService.setDocId(docRef.id);
-           localStorage.setItem('docId', docRef.id);
-           this.userRoleService.setUserRole(this.role);
-           localStorage.setItem('userType', userData.type);
-           if (this.role === 'Job Seeker') {
-             this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
-           } else {
-             const userinfo = { uid: user.uid };
-             const docRef2 = await addDoc(collection(db, "postingjob"), userinfo);
-             localStorage.setItem('docIdpostingjob', docRef2.id);
-             this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
-           }
-         }
-       } catch (error) {
-         console.error('Error:', error);
+    if (this.fg.valid) {
+      try {
+        const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
+        if (signInMethods.length == 0) {
+          const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
+          const user = userCredential.user;
+          const token = await user.getIdToken();
+          localStorage.setItem('authToken', token);
+          const userId = user.uid;
+          localStorage.setItem('userId', userId);
+          const userData = {
+            email: user.email,
+            uid: user.uid,
+            type: this.role,
+            name: this.fg.get('fullName').value,
+            password: this.fg.get('password').value,
+          };
+          const db = getFirestore();
+          await setDoc(doc(db, "Users", userId), userData)
+          this.authService.setAuthStatus(true);
+          this.authService.setUserId(user.uid);
+          localStorage.setItem('docId', userId);
+          this.userRoleService.setUserRole(this.role);
+          localStorage.setItem('userType', userData.type);
 
-       }
-     } else {
-       this.showErrorMessage = true;
-       this.cdr.detectChanges();
-     }
-   }
+          if (this.role === 'Job Seeker') {
+            this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+          } else {
+            const userinfo = { uid: user.uid };
+            await setDoc(doc(db, "Postingjob", userId), userinfo)
+            localStorage.setItem('docIdpostingjob', userinfo.uid);
+            this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+          }
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    } else {
+      this.showErrorMessage = true;
+      this.cdr.detectChanges();
+    }
+  }
 
 
 
