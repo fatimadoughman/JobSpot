@@ -1,6 +1,7 @@
 <mat-toolbar color="white" class="border-[1px] bg-white border-[#00000029] border-solid">
     <mat-toolbar-row>
-           @if(!auth){ <div routerLink="/" class="pl-[4%] flex w-1/2 h-full items-center justify-start gap-2 cursor-pointer">
+           @if(!auth){
+            <div routerLink="/" class="pl-[4%] flex w-1/2 h-full items-center justify-start gap-2 cursor-pointer">
                 <img src="assets/images/svg-icons/JobSpot-icon.svg" alt="" class="h-[55%]">
                 <img src="assets/images/svg-icons/JobSpot.svg" alt="" class="mt-1">
             </div>
@@ -17,7 +18,7 @@
             </div>}
             @else {
               <div class="flex w-full h-full justify-start items-center px-[3%] gap-3">
-              <div routerLink="/" class="flex w-[15%] h-full items-center justify-start gap-2 cursor-pointer">
+              <div (click)="NavigateTo()" class="flex w-[15%] h-full items-center justify-start gap-2 cursor-pointer">
                 <img src="assets/images/svg-icons/JobSpot-icon.svg" alt="" class="h-[45%]">
                 <img src="assets/images/svg-icons/JobSpot.svg" alt="" class="mt-1">
             </div>
@@ -59,7 +60,7 @@
                   <i class="pi pi-question-circle"></i>
                   <span class="ml-3">Help Center</span>
                 </button>
-                <button mat-menu-item (click)="signUp()" class="flex">
+                <button mat-menu-item (click)="Onsignout()" class="flex">
                   <i class="pi pi-sign-out"></i>
                   <span class="ml-3">Sign out</span>
                 </button>

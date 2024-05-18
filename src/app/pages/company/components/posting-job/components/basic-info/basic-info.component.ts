@@ -5,6 +5,9 @@ import { BasicInfoFormGroupService } from '../../form-group/basic-info-form-grou
 import { DropdownModule } from 'primeng/dropdown';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { AuthService } from '@root/authentication/services/auth.service';
+import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
+import { getFirestore, addDoc, collection, getDocs } from 'firebase/firestore';
 
 @Component({
   selector: 'app-basic-info',
@@ -14,6 +17,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
   imports:[TextInputComponent ,DropdownModule, ReactiveFormsModule]
 })
 export class BasicInfoComponent implements OnInit {
+showErrorMessage:boolean=false;
 fg:FormGroup
   schedule: {name: string}[] = [
     { name: 'Monday to Friday' },
@@ -28,25 +32,51 @@ fg:FormGroup
     { name: 'Three weeks' },
     { name: 'More than three weeks' },
   ];
+  userId: string;
 
  constructor( private basicinfoformgroupservice:BasicInfoFormGroupService,
   private router: Router,
   private cdr: ChangeDetectorRef,
+  private authservice:AuthService,
+  private describe:DescribeFormGroupService
  ){}
+
   ngOnInit(): void {
+        this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
+    if (!isAuthenticated) {
+      this.router.navigate([ApplicationRoutes.Login]);
+    }
+      });
     this.fg = this.basicinfoformgroupservice.getFormGroup();
-  }
+    this.userId = this.authservice.getUserId();
+    this.authservice.checkAuthOnInit();
+
+    }
+
+
+
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
-
-  onClickSave() {
+  async onClickSave() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.DescribeJob}`]);
+      try {
+        this.authservice.setAuthStatus(true);
+        const userData = this.fg.value;
+        await this.basicinfoformgroupservice.postingJob(userData);
+        console.log('User data added to Firestore successfully');
+        this.router.navigate([ApplicationRoutes.MinimumPay]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
+      this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
   }
+
 
 }
