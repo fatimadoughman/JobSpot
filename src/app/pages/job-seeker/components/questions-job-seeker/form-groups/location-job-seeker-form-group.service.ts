@@ -30,8 +30,9 @@ export class LocationJobSeekerFormGroupService {
     async addFormDataToFirestore(userData: any) {
       try {
           const db = getFirestore();
-          const userId= this.authservice.getUserId();
-          const userDocRef = doc(db, "jobspot", userId);
+          const userId= this.authservice.getDocId();
+          const userDocRef = doc(db, "Users", userId);
+          console.log(userDocRef)
           const questionsData = {
               questions: {
                   "location-jobseeker": { ...userData }

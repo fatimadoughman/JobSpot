@@ -1,7 +1,7 @@
 export interface  BasicInfo{
   jobtitle:string,
   schedule:string,
-  nbofposition:string,
+  nbofposition:number,
   periodofexp:string,
 }
 
