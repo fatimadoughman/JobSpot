@@ -43,9 +43,6 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
     return this.fg.controls[key] as FormControl;
   }
 
-
-
-
   async onClickContinue() {
     if (this.fg.valid) {
       try {

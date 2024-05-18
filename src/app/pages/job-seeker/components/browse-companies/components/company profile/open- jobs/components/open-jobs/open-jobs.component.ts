@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CardOpenJobsComponent } from '../card-open-jobs/card-open-jobs.component';
 import { NgClass } from '@angular/common';
+import { Router } from '@angular/router';
+import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 @Component({
   selector: 'app-open-jobs',
@@ -30,7 +32,9 @@ export class OpenJobsComponent implements OnInit {
     return !(this.currentIndex != (Math.ceil(this.cardopenjobs.length / this.slotsToShow) - 1) * this.slotsToShow);
   }
   
-  constructor(private cdr: ChangeDetectorRef){}
+  constructor(private cdr: ChangeDetectorRef,
+    private router: Router
+  ){}
   
   ngOnInit(): void {
   }
@@ -160,6 +164,10 @@ handleFirstsButton() {
       this.currentIndex = 0;
     this.cdr.detectChanges();
   }
+}
+
+openJobDescription() {
+  this.router.navigate([`${ApplicationRoutes.JobDescription}`]);
 }
 
 }

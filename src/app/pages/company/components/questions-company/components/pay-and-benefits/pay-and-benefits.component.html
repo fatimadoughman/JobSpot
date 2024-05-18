@@ -14,20 +14,15 @@
         </div>
         <mat-divider class="w-full"></mat-divider>
         <div class="w-full h-[58%] flex flex-col items-start justify-start gap-5 pl-10">
-            <div class="w-full flex flex-col items-start justify-start gap-2">
-                <p class="text-sm text-neutral-800 font-medium">
-                    What is you typical hiring budget at {{ companyName$ | async }}?
-                </p>
-                <div class="flex gap-3 w-full">
-                    <app-text-input [title]="" [icon]="'&#36;'" [control]="getFormControl('minPay')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
-                    <form [formGroup]="fg" class=" h-9">
-                        <p-dropdown formControlName="paymentUnit" [options]="paymentUnit" optionLabel="name" placeholder="Select a duration"></p-dropdown>
-                    </form>'
-                </div>
+            <div class="flex gap-3 w-full">
+                <app-text-input [title]="'Typical hiring budget at ' + (companyName$ | async) + '?'" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('minPay')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
+                <form [formGroup]="fg" class=" h-9">
+                    <p-dropdown formControlName="paymentUnit" [options]="paymentUnit" optionLabel="name" placeholder="Select a duration"></p-dropdown>
+                </form>'
             </div>
             <div class="h-[30%] w-full flex flex-col items-start justify-start gap-2">
                 <p class="text-sm text-neutral-800 font-medium">
-                    What benefits does {{ companyName$ | async }} afford to its employees?
+                    What benefits does {{ companyName$ | async }} afford to its employees? <span class="text-sm text-neutral-700">*</span>
                 </p>
                 <form [formGroup]="fg" class="flex flex-col justify-start items-start gap-2 h-full w-[70%]">
                     @for (benefit of benefitOptions; track benefit) {

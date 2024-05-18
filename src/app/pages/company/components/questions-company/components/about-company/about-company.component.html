@@ -14,33 +14,13 @@
         </div>
         <mat-divider class="w-full"></mat-divider>
         <div class="w-full flex flex-col items-start justify-start gap-5 pl-10">
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-sm text-neutral-800 font-medium">
-                    What's your company name?
-                </p>
-                <app-text-input [title]="" [control]="getFormControl('companyName')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
-            </div>
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-sm text-neutral-800 font-medium">
-                    When was your company established?
-                </p>
-                <app-text-input [title]="" [control]="getFormControl('yearFounded')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
-            </div>
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-sm text-neutral-800 font-medium">
-                    What's your job domain?
-                </p>
-                <app-text-input [title]="" [control]="getFormControl('jobDomain')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
-            </div>
-            <div class="w-full flex flex-col items-start justify-start gap-1">
-                <p class="text-sm text-neutral-800 font-medium">
-                    Where's your job location?
-                </p>
-                <app-text-input [title]="" [control]="getFormControl('jobLocation')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
-            </div>
+            <app-text-input [title]="'What is your company name?'" [control]="getFormControl('companyName')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            <app-text-input [title]="'When was your company established?'" [type]="'number'" [control]="getFormControl('yearFounded')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            <app-text-input [title]="'What is your job domain?'" [control]="getFormControl('jobDomain')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
+            <app-text-input [title]="'Where is your job location?'" [control]="getFormControl('jobLocation')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
         </div>
         <mat-divider class="w-full"></mat-divider>
-        <div class="w-[90%] flex justify-end items-center">
+        <div class="w-[90%] h-full flex justify-end items-center pb-4">
             <button type="button" (click)="onClickNext()" mat-button
                     class="nextButton flex justify-around items-center gap-0 sm:gap-4 md:gap-0">
                     <span>Next</span>

@@ -34,9 +34,17 @@ export class DesiredJobComponent extends BaseComponent implements OnInit {
     return this.fg.controls[key] as FormControl;
   }
 
-  onClickViewJobs() {
+  async onClickViewJobs() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+      try {
+        const userData = this.fg.value;
+        await this.desiredJobFormGroupService.addFormDataToFirestore(userData);
+        this.router.navigate([ApplicationRoutes.FindJobs]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();

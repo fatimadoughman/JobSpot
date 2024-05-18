@@ -14,7 +14,7 @@ export class LocationJobSeekerFormGroupService {
     getFormGroup(): FormGroup {
         return new FormGroup({
             city: new FormControl(null, [Validators.required]),
-            postalCode: new FormControl(null),
+            postalCode: new FormControl(null, [Validators.min(0)]),
             likeRemote: new FormControl('Yes'),
         });
     }
@@ -30,9 +30,8 @@ export class LocationJobSeekerFormGroupService {
     async addFormDataToFirestore(userData: any) {
       try {
           const db = getFirestore();
-          const userId= this.authservice.getDocId();
+          const userId= this.authservice.getUserId();
           const userDocRef = doc(db, "Users", userId);
-          console.log(userDocRef)
           const questionsData = {
               questions: {
                   "location-jobseeker": { ...userData }
@@ -44,7 +43,6 @@ export class LocationJobSeekerFormGroupService {
           throw error;
       }
     }
-
 
 }
 

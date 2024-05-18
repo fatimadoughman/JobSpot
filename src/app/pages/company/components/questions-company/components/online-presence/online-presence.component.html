@@ -17,7 +17,7 @@
             <div class="w-[90%] flex justify-between items-center">
                 <div class="w-full flex flex-col items-start justify-start gap-1">
                     <p class="text-base text-neutral-800 font-medium">
-                        Attach your company logo
+                        Attach your company logo <span class="text-sm text-neutral-700">*</span>
                     </p>
                     @if(uploadedLogo){
                         <div class="relative flex gap-1 max-w-[200px] justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-max">
@@ -44,13 +44,13 @@
                     </button>}
                     <form [formGroup]="fg">
                         <div class="hidden-file-uploader">
-                            <input (change)="onLogoUploaded($event)" formControlName="logo" [accept]="imageExtensions" #logoInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+                            <input (change)="onLogoUploaded($event)" [accept]="imageExtensions" #logoInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
                         </div>
                     </form>
                 </div>
                 <div class="w-full flex flex-col items-start justify-start gap-1">
                     <p class="text-base text-neutral-800 font-medium">
-                        Share a company-related image
+                        Share a company-related image <span class="text-sm text-neutral-700">*</span>
                     </p>
                     @if(uploadedImage){
                         <div class="relative flex gap-1 max-w-[200px] justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-max">
@@ -77,7 +77,7 @@
                     </button>}
                     <form [formGroup]="fg">
                         <div class="hidden-file-uploader">
-                            <input (change)="onImageUploaded($event)" formControlName="images" [accept]="imageExtensions" #imageInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+                            <input (change)="onImageUploaded($event)" [accept]="imageExtensions" #imageInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
                         </div>
                     </form>
                 </div>
@@ -86,7 +86,7 @@
                 <p class="text-base text-neutral-800 font-medium">
                     Provide social media handles
                 </p>
-                <app-text-input [title]="'LinkedIn'" [control]="getFormControl('linkedIn')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg"></app-text-input>
+                <app-text-input [title]="'LinkedIn*'" [control]="getFormControl('linkedIn')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg"></app-text-input>
                 <app-text-input [title]="'Facebook'" [control]="getFormControl('facebook')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg"></app-text-input>
                 <div class="flex items-center gap-1 mt-1">
                     <p-checkbox (onChange)="handleCheckboxChange($event)" value="Others" inputId="others"></p-checkbox>
