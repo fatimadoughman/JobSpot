@@ -55,6 +55,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
       this.auth = authenticated;
       this.cdr.detectChanges();
     });
+    localStorage.clear();
   }
 
   NavigateTo() {
