@@ -20,7 +20,7 @@
                 </p>
                 <div class="flex gap-3 w-[90%]">
                     <app-text-input [title]="'City,State'"  [control]="getFormControl('city')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
-                    <app-text-input [title]="'Postal code'"  [control]="getFormControl('postalCode')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
+                    <app-text-input [title]="'Postal code'" [type]="'number'"  [control]="getFormControl('postalCode')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
                 </div>
             </div>
             <div class="w-full flex flex-col items-start justify-start gap-2">

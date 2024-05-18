@@ -64,11 +64,9 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     if (activeTabIndex) {
       this.labelName = 'Company Name';
       this.role = 'Company';
-      // this.userRoleService.setUserRole(this.role);
     } else {
       this.labelName = 'Full Name';
       this.role = 'Job Seeker';
-      // this.userRoleService.setUserRole(this.role);
     }
     this.cdr.detectChanges()
   }

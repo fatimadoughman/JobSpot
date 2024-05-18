@@ -4,8 +4,8 @@
         box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
     }
 
-    .mat-mdc-text-field-wrapper{
-        height: 37px !important;
+    .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+        padding-top: 5px !important;
     }
 
     .material-icons.attach {

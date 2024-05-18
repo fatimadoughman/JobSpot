@@ -13,7 +13,7 @@ export class MinimumPayFormGroupService {
 
     getFormGroup(): FormGroup {
         return new FormGroup({
-            pay: new FormControl(null, [Validators.required]),
+            pay: new FormControl(null, [Validators.required, Validators.min(0)]),
             payUnit: new FormControl(null, [Validators.required]),
         });
     }
@@ -24,7 +24,6 @@ export class MinimumPayFormGroupService {
             payUnit: fg.controls.payUnit.value,
         };
     }
-
 
     async addFormDataToFirestore(userData: any) {
       try {

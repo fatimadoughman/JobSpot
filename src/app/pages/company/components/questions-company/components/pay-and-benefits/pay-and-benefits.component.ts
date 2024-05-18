@@ -59,9 +59,17 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
     this.isOthers = event.checked.length;
   }
 
-  onClickNext() {
+  async onClickNext() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+      try {
+        const userData = this.fg.value;
+        await this.payAndBenefitsFormGroupService.addFormDataToFirestore(userData);
+        this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();

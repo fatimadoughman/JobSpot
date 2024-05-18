@@ -37,9 +37,17 @@ export class AboutCompanyComponent extends BaseComponent implements OnInit {
     return this.fg.controls[key] as FormControl;
   }
 
-  onClickNext() {
+  async onClickNext() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.AdditionalInfo}`]);
+      try {
+        const userData = this.fg.value;
+        await this.aboutCompanyFormGroupService.addFormDataToFirestore(userData);
+        this.router.navigate([`${ApplicationRoutes.AdditionalInfo}`]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();

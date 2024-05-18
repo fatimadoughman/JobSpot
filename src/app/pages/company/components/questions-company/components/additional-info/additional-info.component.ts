@@ -39,9 +39,17 @@ export class AdditionalInfoComponent extends BaseComponent implements OnInit {
     return this.fg.controls[key] as FormControl;
   }
 
-  onClickNext() {
+  async onClickNext() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
+      try {
+        const userData = this.fg.value;
+        await this.additionalInfoFormGroupService.addFormDataToFirestore(userData);
+        this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();

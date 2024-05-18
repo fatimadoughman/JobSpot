@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { SearchBox } from '../models/search-box.model';
 
 @Injectable({
@@ -11,7 +11,7 @@ constructor(public fb: FormBuilder) { }
 
 getFormGroup(): FormGroup {
     return new FormGroup({
-        jobTitle: new FormControl(null, [Validators.required]),
+        jobTitle: new FormControl(null),
         companyname:new FormControl(null),
         location: new FormControl(null),
     });
