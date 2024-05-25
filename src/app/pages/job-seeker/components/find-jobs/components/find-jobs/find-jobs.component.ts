@@ -5,6 +5,7 @@ import { AllJobsComponent } from '../all-jobs/all-jobs.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { SearchBoxFormGroupService } from '../../../search-box/form-groups/search-box-form-group.service';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
   selector: 'app-find-jobs',
@@ -22,12 +23,12 @@ export class FindJobsComponent {
   widthfind:number=280
   fg: FormGroup;
 
-  ngOnInit() {
+  ngOnInit() { this.authservice.checkAuthOnInit()
     const targetElement = document.getElementById('find-jobs')
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
       this.fg = this.searchBoxFormGroupService.getFormGroup();
   }
-  constructor(private searchBoxFormGroupService:SearchBoxFormGroupService,){}
+  constructor(private searchBoxFormGroupService:SearchBoxFormGroupService,private authservice:AuthService){}
 }

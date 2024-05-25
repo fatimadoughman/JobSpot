@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasicInfo } from '../models/posting-job-model';
-import { getFirestore, addDoc, collection } from 'firebase/firestore';
+import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 
 @Injectable({
@@ -28,24 +28,31 @@ export class BasicInfoFormGroupService {
             periodofexp: fg.controls.periodofexp.value,
         };
     }
-
-    async postingJob(userData: any) {
+    async addFormDataToFirestore(locationData: any) {
       try {
         const db = getFirestore();
-        const userId = this.authservice.getUserId();
-        console.log(userId)
-        if (!userId) {
-          throw new Error("User ID not available");
+        const userId = this.authservice.getDocIdposting();
+        const userDocRef = doc(db, 'postingjob', userId);
+        const userDocSnapshot = await getDoc(userDocRef);
+
+        if (userDocSnapshot.exists()) {
+          const existingUserData = userDocSnapshot.data();
+          const updatedUserData = {
+            ...existingUserData,
+            payandbenefits: locationData
+          };
+          await setDoc(userDocRef, updatedUserData);
+          console.log("Data updated successfully in postingjob document.");
+        } else {
+          console.log("Document does not exist in the postingjob collection.");
         }
-        const jobspotCollection = collection(db, "postingjob");
-        const docRef = await addDoc(jobspotCollection, { [userId]: userData });
-        console.log('User data added to Firestore successfully');
-        return docRef.id;
       } catch (error) {
-        console.error('Error adding user data to Firestore:', error);
-        throw error;
+        console.error("Error adding data to postingjob document:", error);
       }
     }
+
+
+
 
 }
 

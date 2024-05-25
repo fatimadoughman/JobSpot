@@ -11,6 +11,7 @@ import {MatMenuModule} from '@angular/material/menu';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
 
+
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -32,14 +33,13 @@ export class HeaderComponent extends BaseComponent implements OnInit {
     private dialog: MatDialog,
     private authService: AuthService,
     private cdr :ChangeDetectorRef,
+    public authservice:AuthService
   ) { super() }
 
   ngOnInit(): void {
-    // this.userRole$ = this.userRoleService.getUserRole();
-    // this.subscriptions.add(
-    //   this.userRole$.subscribe(role => {
-    //   }));
-      const role = localStorage.getItem('userType');
+     this.authService.checkAuthOnInit()
+     localStorage.getItem('authtoken')
+     const role= localStorage.getItem('userRole')
       this.title = role === 'Job Seeker' ? 'Resume' : 'Job Posting';
       this.icon = role === 'Job Seeker' ? 'pi-compass' : 'pi-briefcase';
       this.firstLabel = role === 'Job Seeker' ? 'Find Jobs' : 'Jobs';
@@ -49,9 +49,14 @@ export class HeaderComponent extends BaseComponent implements OnInit {
     this.authService.authStatusChanged$.subscribe((authenticated: boolean) => {
       this.auth = authenticated;
     });
-    this.authService.checkAuthOnInit();
-
   };
+
+
+
+  isOnLoginComponent():boolean{
+    return this.router.url === '/find-jobs';
+
+  }
 
    NavigateTo(){
     if(this.goto=='Jobs')
@@ -119,3 +124,5 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   }
 
 }
+
+

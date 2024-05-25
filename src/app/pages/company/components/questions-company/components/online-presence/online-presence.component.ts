@@ -103,6 +103,7 @@ export class OnlinePresenceComponent extends BaseComponent implements OnInit {
       try {
         const userData = this.fg.value;
         await this.onlinePresenceFormGroupService.addFormDataToFirestore(userData, this.uploadedLogo, this.uploadedImage);
+        this.router.navigate([`${ApplicationRoutes.PayAndBenefits}`]);
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

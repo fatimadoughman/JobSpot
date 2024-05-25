@@ -58,7 +58,7 @@ fg:FormGroup
       try {
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
-        await this.basicinfoformgroupservice.postingJob(userData);
+        await this.basicinfoformgroupservice.addFormDataToFirestore(userData);
         console.log('User data added to Firestore successfully');
         this.router.navigate([ApplicationRoutes.MinimumPay]);
       } catch (error) {

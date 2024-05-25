@@ -13,6 +13,7 @@ export class AuthService {
   userId: string;
   docId: string;
   public auth = getAuth();
+  private isauthenticated: boolean = false;
 
   constructor(private router: Router) {
     this.checkAuthOnInit();
@@ -34,21 +35,32 @@ export class AuthService {
     return this.userId;
   }
 
-  setDocId(id: string) {
-    this.docId = id;
+  setDocId(docId: string) {
+    this.docId = docId;
+    localStorage.setItem('docId', docId);
   }
 
-  getDocId(): string {
+  getDocId(): string | null {
     return this.docId;
   }
+  setDocIdposting(docId: string) {
+    this.docId = docId;
+    localStorage.setItem('docId', docId);
+  }
+
+  getDocIdposting(): string | null {
+    return this.docId;
+  }
+
 
   checkAuthOnInit() {
     const token = localStorage.getItem('authToken');
     const userId = localStorage.getItem('userId');
-    if (token) {
+    const docId = localStorage.getItem('docId');
+    if (token && docId) {
       this.setAuthStatus(true);
       this.setUserId(userId);
-      this.setDocId(localStorage.getItem('docId') || '');
+      this.setDocId(docId);
     } else {
       this.setAuthStatus(false);
     }
@@ -62,5 +74,18 @@ export class AuthService {
     }).catch(error => {
       console.error('Error signing out:', error);
     });
+  }
+
+
+  login() {
+    this.isauthenticated = true;
+  }
+
+  logout() {
+    this.isauthenticated = false;
+  }
+
+  isLoggedIn(): boolean {
+    return this.isauthenticated;
   }
 }

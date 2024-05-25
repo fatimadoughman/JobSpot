@@ -2,7 +2,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { Injectable } from '@angular/core';
 import { AdditionalInfo } from '../models/questions-company';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { doc, getFirestore, setDoc } from 'firebase/firestore';
+import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
 
 @Injectable({
     providedIn: 'root',
@@ -27,20 +27,22 @@ export class AdditionalInfoFormGroupService {
         };
     }
 
-    async addFormDataToFirestore(userData: any) {
-        try {
-            const db = getFirestore();
-            const userId= this.authservice.getUserId();
-            const userDocRef = doc(db, "Users", userId);
-            const questionsData = {
-                questions: {
-                    "additional-info": { ...userData }
-                }
-            };
-            await setDoc(userDocRef, questionsData, { merge: true });
-        }  catch (error) {
-            console.error('Error adding user data to Firestore:', error);
-            throw error;
-        }
+
+    async addFormDataToFirestore(locationData: any) {
+      const db = getFirestore();
+      const userId = this.authservice.getDocId();
+      const userDocRef = doc(db, 'Users', userId);
+      const userDocSnapshot = await getDoc(userDocRef);
+      if (userDocSnapshot.exists()) {
+        const existingUserData = userDocSnapshot.data();
+        const updatedUserData = {
+          ...existingUserData,
+          question: {
+            ...(existingUserData.question || {}),
+            additionalinfo: locationData
+          }
+        };
+        await setDoc(userDocRef, updatedUserData);
       }
+    }
 }
