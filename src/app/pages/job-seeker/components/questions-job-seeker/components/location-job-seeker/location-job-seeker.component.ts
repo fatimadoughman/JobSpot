@@ -36,7 +36,7 @@ export class LocationJobSeekerComponent extends BaseComponent implements OnInit 
       super();
     }
 
-  ngOnInit(): void {
+  ngOnInit(): void { this.authservice.checkAuthOnInit();
     this.fg = this.locationJobSeekerFormGroupService.getFormGroup();
     this.userId = this.authservice.getUserId();
 

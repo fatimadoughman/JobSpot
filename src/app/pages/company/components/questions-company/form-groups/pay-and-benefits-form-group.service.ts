@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { PayAndBenefits } from '../models/questions-company';
 import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { getFirestore, doc, setDoc } from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc } from 'firebase/firestore';
 
 @Injectable({
   providedIn: 'root'
@@ -27,20 +27,22 @@ export class PayAndBenefitsFormGroupService {
         };
     }
 
-    async addFormDataToFirestore(userData: any) {
-        try {
-            const db = getFirestore();
-            const userId= this.authservice.getUserId();
-            const userDocRef = doc(db, "Users", userId);
-            const questionsData = {
-                questions: {
-                    "pay-and-benefits": { ...userData }
-                }
-            };
-            await setDoc(userDocRef, questionsData, { merge: true });
-        }  catch (error) {
-            console.error('Error adding user data to Firestore:', error);
-            throw error;
-        }
+    async addFormDataToFirestore(locationData: any) {
+      const db = getFirestore();
+      const userId = this.authservice.getDocId();
+      const userDocRef = doc(db, 'Users', userId);
+      const userDocSnapshot = await getDoc(userDocRef);
+
+      if (userDocSnapshot.exists()) {
+        const existingUserData = userDocSnapshot.data();
+        const updatedUserData = {
+          ...existingUserData,
+          question: {
+            ...(existingUserData.question || {}),
+            payandbenefits: locationData
+          }
+        };
+        await setDoc(userDocRef, updatedUserData);
       }
+    }
 }

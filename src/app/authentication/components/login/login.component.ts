@@ -1,5 +1,3 @@
-import { UserRoleService } from './../../services/user-role.service';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -17,16 +15,21 @@ import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
+import { doc, getDoc, getFirestore, collection, query, where, getDocs } from 'firebase/firestore';
+import { UserRoleService } from './../../services/user-role.service';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
   standalone: true,
-  imports: [MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
+  imports: [
+    MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
     ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
-    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet,ToastModule],
-    providers: [MessageService],
+    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet, ToastModule
+  ],
+  providers: [MessageService],
 })
 export class LoginComponent extends BaseComponent implements OnInit {
   fg: FormGroup;
@@ -35,19 +38,20 @@ export class LoginComponent extends BaseComponent implements OnInit {
   showErrorMessage = false;
   labelName: string = 'Full Name';
 
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
     private loginFormGroupService: LoginFormGroupService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
     private messageService: MessageService,
-    private authservice:AuthService
-    ) {
+    private authservice: AuthService
+  ) {
     super();
   }
 
   ngOnInit(): void {
-    this.fg = this.loginFormGroupService.getFormGroup();
     this.authservice.checkAuthOnInit();
+    this.fg = this.loginFormGroupService.getFormGroup();
   }
 
   getFormControl(key: string): FormControl {
@@ -70,24 +74,26 @@ export class LoginComponent extends BaseComponent implements OnInit {
       this.userRoleService.setUserRole(this.role);
     }
   }
-  notauth(){
-    this.authservice.setAuthStatus(false)
+
+  notauth() {
+    this.authservice.checkAuthOnInit();
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }
 
-  async getUserDataFromFirestore(docId: string): Promise<any | null> {
+  async getUserDataFromFirestore(docId: string) {
     try {
       const db = getFirestore();
-      const docRef = doc(db, "Users", docId);
+      const docRef = doc(db, 'Users', docId);
       const docSnap = await getDoc(docRef);
       if (docSnap.exists()) {
-        return docSnap.data();
+        const userData = docSnap.data();
+        console.log("User Data:", userData);  // Logging user data
+        return userData;
       } else {
-        console.log("No such document!");
         return null;
       }
     } catch (error) {
-      console.error("Error getting user data:", error);
+      console.error('Error retrieving user data from Firestore:', error);
       return null;
     }
   }
@@ -96,41 +102,80 @@ export class LoginComponent extends BaseComponent implements OnInit {
     if (this.fg.valid) {
       const email = this.fg.value.email;
       const password = this.fg.value.password;
-      const auth = getAuth();
-      signInWithEmailAndPassword(auth, email, password)
-        .then(async userCredential => {
-          // const token = await userCredential.user.getIdToken();
-          // const token = localStorage.getItem('authToken');
-          // const userId = localStorage.getItem('userId');
-          // const userId = userCredential.user.uid;
-          // localStorage.setItem('userId', userId);
-
-          // Retrieve the docId from local storage
-          const docId = localStorage.getItem('docId');
-
+      try {
+        const auth = getAuth();
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+         const user =userCredential.user;
+         this.userRoleService.setUserRole(this.role);
+         localStorage.setItem('userRole', this.role);
+         const token = await user.getIdToken();
+         localStorage.setItem('authToken', token);
+        const docId = await this.getUserDocIdFromEmail(email);
+        if (docId) {
+          this.authservice.setDocId(docId);
           const userData = await this.getUserDataFromFirestore(docId);
-          console.log("User data:", userData);
+          console.log("UserData after fetching from Firestore:", userData);
+          if (userData) {
+            const type = userData.type;
+            console.log("User type:", type);
+            console.log("Selected role:", this.role);
 
-          if (userData && userData.type === this.role) {
-            this.authservice.setAuthStatus(true);
-            if (this.role === 'Job Seeker') {
-              this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
-            } else {
-              this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
-            }
-          }else{
-            this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Wrong account type. Try again.` });
+            this.subscriptions.add(
+              this.userRoleService.getUserRole().subscribe(() => {
+                console.log("Role from userRoleService:", this.role);
+                if (type === this.role) {
+                  this.authservice.setAuthStatus(true);
+                  if (this.role === 'Job Seeker') {
+                    this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+                  } else {
+                    this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+                  }
+                } else {
+                  this.messageService.add({
+                    key: 'bc',
+                    severity: 'warn',
+                    summary: 'Attention!',
+                    detail: `Wrong account type. Try again.`
+                  });
+                }
+              })
+            );
+          } else {
+            throw new Error('User data not found in Firestore');
           }
-        })
-        .catch(error => {
-          this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: `Invalid email or password!` });
+        } else {
+          throw new Error('User document ID not found');
+        }
+      } catch (error) {
+        console.error('Error during login:', error);
+        this.messageService.add({
+          key: 'bc',
+          severity: 'error',
+          summary: 'Error!',
+          detail: `An error occurred during login. Please try again.`
         });
+      }
     } else {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
+
   }
 
-
-
+  async getUserDocIdFromEmail(email: string): Promise<string | null> {
+    try {
+      const db = getFirestore();
+      const usersRef = collection(db, 'Users');
+      const q = query(usersRef, where('email', '==', email));
+      const querySnapshot = await getDocs(q);
+      if (!querySnapshot.empty) {
+        const userDoc = querySnapshot.docs[0];
+        return userDoc.id;
+      }
+      return null;
+    } catch (error) {
+      console.error('Error retrieving user doc ID from Firestore:', error);
+      return null;
+    }
+  }
 }

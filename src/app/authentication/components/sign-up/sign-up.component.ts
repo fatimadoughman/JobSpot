@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output, } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {MatTabsModule} from '@angular/material/tabs';
+import { MatTabsModule } from '@angular/material/tabs';
 import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { SignUpFormGroupService } from '@root/authentication/form-groups/sign-up-form-group.service';
@@ -13,10 +13,9 @@ import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/c
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
-import { ToastModule } from 'primeng/toast';
-import { MessageService } from 'primeng/api';
-import { addDoc, collection, getFirestore } from 'firebase/firestore';
+import {  doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
+
 @Component({
   selector: 'app-sign-up',
   templateUrl: './sign-up.component.html',
@@ -24,8 +23,7 @@ import { AuthService } from '@root/authentication/services/auth.service';
   standalone: true,
   imports:[MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
     ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
-    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet,ToastModule],
-  providers: [MessageService],
+    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet],
 })
 
 export class SignUpComponent extends BaseComponent implements OnInit {
@@ -36,15 +34,15 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   labelName: string = 'Full Name';
   auth = getAuth();
   @Output() authStatusChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
+
   constructor(private router: Router,
     private signUpFormGroupService: SignUpFormGroupService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
-    private messageService: MessageService,
     private authService: AuthService
-    ) {
-      super();
-    }
+  ) {
+    super();
+  }
 
   ngOnInit(): void {
     this.fg = this.signUpFormGroupService.getFormGroup();
@@ -56,7 +54,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   }
 
   onClickLogin(){
-  this.router.navigate([`${ApplicationRoutes.Login}`]);
+    this.router.navigate([`${ApplicationRoutes.Login}`]);
   }
 
   onTabChange(event: any){
@@ -70,56 +68,83 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     }
     this.cdr.detectChanges()
   }
+
   notauth(){
     this.authService.setAuthStatus(false)
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }
 
+  generateCustomDocId() {
+    const timestamp = new Date().getTime();
+    const randomString = Math.random().toString(36).substring(7);
+    return `${timestamp}_${randomString}`;
+  }
+
   async onSubmitted() {
-     if (this.fg.valid) {
-       try {
-         const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
-         if (signInMethods.length == 0) {
-           const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
-           const user = userCredential.user;
-           const token = await user.getIdToken();
-           localStorage.setItem('authToken', token);
-           const userId = user.uid;
-           localStorage.setItem('userId', userId);
-           const userData = {
-             email: user.email,
-             uid: user.uid,
-             type: this.role,
-             name: this.fg.get('fullName').value,
-             password: this.fg.get('password').value,
-           };
-           const db = getFirestore();
-           const docRef = await addDoc(collection(db, "Users"), userData);
-           this.authService.setAuthStatus(true);
-           this.authService.setUserId(user.uid);
-           this.authService.setDocId(docRef.id);
-           localStorage.setItem('docId', docRef.id);
-           this.userRoleService.setUserRole(this.role);
-           if (this.role === 'Job Seeker') {
-             this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
-           } else {
-             const userinfo = { uid: user.uid };
-             const docRef2 = await addDoc(collection(db, "postingjob"), userinfo);
-             localStorage.setItem('docIdpostingjob', docRef2.id);
-             this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
-           }
-         }
-       } catch (error) {
-         console.error('Error:', error);
+    if (this.fg.valid) {
+      try {
+        const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
+        console.log("Sign-in methods:", signInMethods);
 
-       }
-     } else {
-       this.showErrorMessage = true;
-       this.cdr.detectChanges();
-     }
-   }
+        if (signInMethods.length === 0) {
+          const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
+          const user = userCredential.user;
+          console.log("User created:", user);
 
+          const token = await user.getIdToken();
+          localStorage.setItem('authToken', token);
+          const userId = user.uid;
+          localStorage.setItem('userId', userId);
+          const db = getFirestore();
+          const userData = {
+            email: user.email,
+            uid: user.uid,
+            type: this.role,
+            name: this.fg.get('fullName').value,
+            password: this.fg.get('password').value,
+          };
+          const userCustomDocId = this.generateCustomDocId();
+          console.log("Custom User Doc ID:", userCustomDocId);
+          const userDocRef = doc(db, "Users", userCustomDocId);
 
+          const userDocSnap = await getDoc(userDocRef);
+          if (userDocSnap.exists()) {
+            console.log("Document with custom ID already exists:", userCustomDocId);
+          } else {
+            await setDoc(userDocRef, userData);
+            console.log("New document created with custom ID:", userCustomDocId);
+
+            this.authService.setAuthStatus(true);
+            this.authService.setUserId(user.uid);
+            localStorage.setItem('docId', userCustomDocId);
+            this.userRoleService.setUserRole(this.role);
+            localStorage.setItem('userType', userData.type);
+
+            if (this.role === 'Job Seeker') {
+              this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+            } else {
+              const postingJobCustomDocId = this.generateCustomDocId();
+              console.log("Custom Posting Job Doc ID:", postingJobCustomDocId);
+              this.authService.setDocIdposting(postingJobCustomDocId);
+              const postingJobData = { uid: user.uid };
+              const postingJobDocRef = doc(db, "postingjob", postingJobCustomDocId);
+              await setDoc(postingJobDocRef, postingJobData);
+              console.log("Posting job document created:", postingJobCustomDocId);
+              localStorage.setItem('docIdpostingjob', postingJobCustomDocId);
+              this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+            }
+          }
+        } else {
+          console.log("Email is already registered.");
+        }
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    } else {
+      this.showErrorMessage = true;
+      this.cdr.detectChanges();
+    }
+  }
 
 
 }

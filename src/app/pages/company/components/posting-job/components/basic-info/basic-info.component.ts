@@ -6,8 +6,6 @@ import { DropdownModule } from 'primeng/dropdown';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
-import { getFirestore, addDoc, collection, getDocs } from 'firebase/firestore';
 
 @Component({
   selector: 'app-basic-info',
@@ -38,7 +36,6 @@ fg:FormGroup
   private router: Router,
   private cdr: ChangeDetectorRef,
   private authservice:AuthService,
-  private describe:DescribeFormGroupService
  ){}
 
   ngOnInit(): void {
@@ -53,9 +50,6 @@ fg:FormGroup
 
     }
 
-
-
-
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
@@ -64,7 +58,7 @@ fg:FormGroup
       try {
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
-        await this.basicinfoformgroupservice.postingJob(userData);
+        await this.basicinfoformgroupservice.addFormDataToFirestore(userData);
         console.log('User data added to Firestore successfully');
         this.router.navigate([ApplicationRoutes.MinimumPay]);
       } catch (error) {
@@ -77,6 +71,5 @@ fg:FormGroup
       this.cdr.detectChanges();
     }
   }
-
 
 }
