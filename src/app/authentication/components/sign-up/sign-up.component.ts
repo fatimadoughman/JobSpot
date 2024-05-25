@@ -113,7 +113,11 @@ export class SignUpComponent extends BaseComponent implements OnInit {
           } else {
             await setDoc(userDocRef, userData);
             console.log("New document created with custom ID:", userCustomDocId);
-
+            const user =userCredential.user;
+            this.userRoleService.setUserRole(this.role);
+            localStorage.setItem('userRole', this.role);
+            const token = await user.getIdToken();
+            localStorage.setItem('authToken', token);
             this.authService.setAuthStatus(true);
             this.authService.setUserId(user.uid);
             localStorage.setItem('docId', userCustomDocId);
