@@ -17,7 +17,10 @@ import { ToastModule } from 'primeng/toast';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { doc, getDoc, getFirestore, collection, query, where, getDocs, updateDoc, addDoc } from 'firebase/firestore';
 import { UserRoleService } from './../../services/user-role.service';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-login',
@@ -27,8 +30,8 @@ import { NgClass, NgTemplateOutlet } from '@angular/common';
   imports: [
     MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
     ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
-    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet, ToastModule
-  ],
+    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet, ToastModule,
+    MatProgressSpinnerModule, AsyncPipe],
   providers: [MessageService],
 })
 export class LoginComponent extends BaseComponent implements OnInit {
@@ -37,6 +40,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   role: string = 'Job Seeker';
   showErrorMessage = false;
   labelName: string = 'Full Name';
+  isSpinning$: Observable<boolean>;
 
   constructor(
     private router: Router,
@@ -44,7 +48,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
     private messageService: MessageService,
-    private authservice: AuthService
+    private authservice: AuthService,
+    private spinnerService: SpinnerService
   ) {
     super();
   }
@@ -104,6 +109,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
       const email = this.fg.value.email;
       const password = this.fg.value.password;
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         const auth = getAuth();
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
@@ -134,7 +141,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
                     querySnapshot.forEach((docSnapshot) => {
                       docExists = true;
                       const docRef = doc(db, "applyjob", docSnapshot.id);
-                      localStorage.setItem('appplyid', docRef.id);
+                      localStorage.setItem('applyid', docRef.id);
+                      console.log("Existing Document ID:", docSnapshot.id);
                       console.log("Existing Document ID:", docSnapshot.id);
                     });
                     if (!docExists) {
@@ -179,7 +187,11 @@ export class LoginComponent extends BaseComponent implements OnInit {
                       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
                     }
                   }
+                  this.spinnerService.stopSpinner();
+                  this.isSpinning$ = this.spinnerService.getSpinner();
                 } else  {
+                  this.spinnerService.stopSpinner();
+                  this.isSpinning$ = this.spinnerService.getSpinner();
                   this.messageService.add({
                     key: 'bc',
                     severity: 'warn',

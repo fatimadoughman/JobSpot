@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { CompensationFormGroupService } from '../../form-group/compensation-form-group.service';
@@ -6,13 +6,19 @@ import { TextInputComponent } from '@root/shared/components/text-input/text-inpu
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { Router } from '@angular/router';
 import { AuthService } from '@root/authentication/services/auth.service';
+import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/components/validator-parent-form.directive';
+import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-form-validation/components/submission-validation-trigger.directive';
+import { FormControlContainerValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-container-validator.directive';
+import { FormControlValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-validator.directive';
 
 @Component({
   selector: 'app-addcompensation',
   templateUrl: './addcompensation.component.html',
   styleUrls: ['./addcompensation.component.scss'],
   standalone:true,
-  imports:[ReactiveFormsModule,DropdownModule,TextInputComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports:[ReactiveFormsModule,DropdownModule,TextInputComponent, ValidatorFormDirective, SubmissionValidationTriggerDirective,
+     FormControlContainerValidatorDirective, FormControlValidatorDirective],
 })
 export class AddcompensationComponent implements OnInit {
 fg:FormGroup;

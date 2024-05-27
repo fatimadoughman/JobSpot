@@ -39,6 +39,10 @@ radioOptions = [
 ];
 
 ngOnInit(): void {
+  const targetElement = document.getElementById('describe-job')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
   this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
 if (!isAuthenticated) {
 this.router.navigate([ApplicationRoutes.Login]);

@@ -22,4 +22,12 @@
         color: var(--accent-color) !important;
     }
 
+    .spinner {
+        background-color: unset;
+    }
+
+    .mat-mdc-progress-bar .mdc-linear-progress__buffer-bar {
+        background-color: rgb(185, 181, 181) !important;
+    }
+
 }

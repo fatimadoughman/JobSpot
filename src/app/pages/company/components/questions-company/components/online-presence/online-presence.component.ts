@@ -1,4 +1,4 @@
-import { NgStyle } from '@angular/common';
+import { AsyncPipe, NgStyle } from '@angular/common';
 import { OnlinePresenceFormGroupService } from './../../form-groups/online-presence-form-group.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -11,11 +11,15 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { MatDialog } from '@angular/material/dialog';
 import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
 import { MatIconModule } from '@angular/material/icon';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-online-presence',
   standalone: true,
-  imports: [MatDividerModule, TextInputComponent, CheckboxModule, NgStyle, MatIconModule, ReactiveFormsModule],
+  imports: [MatDividerModule, TextInputComponent, CheckboxModule, NgStyle, MatIconModule,
+    ReactiveFormsModule, MatProgressBarModule, AsyncPipe],
   templateUrl: './online-presence.component.html',
   styleUrl: './online-presence.component.scss'
 })
@@ -28,11 +32,13 @@ export class OnlinePresenceComponent extends BaseComponent implements OnInit {
   uploadedFile: any;
   imageLink: string;
   logoLink: string;
+  isSpinning$: Observable<boolean>;
 
   constructor(private router: Router,
     private onlinePresenceFormGroupService: OnlinePresenceFormGroupService,
     private cdr: ChangeDetectorRef,
-    private dialog: MatDialog) {
+    private dialog: MatDialog,
+    private spinnerService: SpinnerService) {
       super();
     }
 
@@ -101,9 +107,13 @@ export class OnlinePresenceComponent extends BaseComponent implements OnInit {
   async onClickNext() {
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         const userData = this.fg.value;
         await this.onlinePresenceFormGroupService.addFormDataToFirestore(userData, this.uploadedLogo, this.uploadedImage);
         this.router.navigate([`${ApplicationRoutes.PayAndBenefits}`]);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

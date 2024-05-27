@@ -9,18 +9,21 @@ import { BaseComponent } from '@root/shared/components/base-component/base-compo
 import { CheckboxModule } from 'primeng/checkbox';
 import { DropdownModule } from 'primeng/dropdown';
 import { CompanyNameService } from '../../services/company-name.service';
-import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-pay-and-benefits',
   standalone: true,
-  imports: [MatDividerModule, TextInputComponent, ReactiveFormsModule, CheckboxModule, DropdownModule, AsyncPipe],
+  imports: [MatDividerModule, TextInputComponent, ReactiveFormsModule, CheckboxModule, DropdownModule,
+    AsyncPipe, MatProgressBarModule, AsyncPipe],
   templateUrl: './pay-and-benefits.component.html',
   styleUrl: './pay-and-benefits.component.scss'
 })
 export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
-
+  isSpinning$: Observable<boolean>;
   fg: FormGroup;
   companyName$: Observable<string>;
   isOthers: boolean;
@@ -42,7 +45,8 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   constructor(private router: Router,
     private payAndBenefitsFormGroupService: PayAndBenefitsFormGroupService,
     private companyNameService: CompanyNameService,
-    private cdr: ChangeDetectorRef,) {
+    private cdr: ChangeDetectorRef,
+    private spinnerService: SpinnerService) {
       super();
     }
 
@@ -62,9 +66,13 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   async onClickNext() {
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         const userData = this.fg.value;
         await this.payAndBenefitsFormGroupService.addFormDataToFirestore(userData);
         this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
@@ -21,6 +21,7 @@ import { AuthService } from '@root/authentication/services/auth.service';
 
 })
 export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
+  @Output() closeApply = new EventEmitter<boolean>();
   fg:FormGroup;
   uploadedFile: any;
   fileName: string;
@@ -78,7 +79,8 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
         const userData = this.fg.value;
         await this.applytojobgroupservice.addFormDataToFirestore(userData,this.uploadedFile);
         console.log('User data added to Firestore successfully');
-
+        const value = false;
+        this.closeApply.emit(value);
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

@@ -1,3 +1,4 @@
+import { SpinnerService } from './../../../shared/services/spinner.service';
 import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -5,7 +6,7 @@ import { Router, RouterModule } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { SignUpFormGroupService } from '@root/authentication/form-groups/sign-up-form-group.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FormControlContainerValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-container-validator.directive';
 import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-form-validation/components/submission-validation-trigger.directive';
@@ -15,6 +16,8 @@ import { UserRoleService } from '@root/authentication/services/user-role.service
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
 import {    doc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
+import { Observable } from 'rxjs';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-sign-up',
@@ -23,7 +26,8 @@ import { AuthService } from '@root/authentication/services/auth.service';
   standalone: true,
   imports:[MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
     ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
-    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet],
+    TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet,
+    AsyncPipe, MatProgressSpinnerModule],
 })
 
 export class SignUpComponent extends BaseComponent implements OnInit {
@@ -34,12 +38,14 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   labelName: string = 'Full Name';
   auth = getAuth();
   @Output() authStatusChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
+  isSpinning$: Observable<boolean>;
 
   constructor(private router: Router,
     private signUpFormGroupService: SignUpFormGroupService,
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
-    private authService: AuthService
+    private authService: AuthService,
+    private spinnerService: SpinnerService
   ) {
     super();
   }
@@ -87,6 +93,8 @@ async onSubmitted() {
     try {
       const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
       if (signInMethods.length === 0) {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
         const user = userCredential.user;
         const token = await user.getIdToken();
@@ -124,18 +132,20 @@ async onSubmitted() {
           localStorage.setItem('applyid', applyCustomDocId);
           this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
         } else if (this.role === 'Company') {
-          const applyCustomDocId = this.generateCustomDocId();
-            const applyDocRef = doc(db, 'applyjob', applyCustomDocId);
-            const applyJobData = {
+          const postingCustomDocId = this.generateCustomDocId();
+            const postingDocRef = doc(db, 'postingjob', postingCustomDocId);
+            const postingJobData = {
               uid: user.uid,
               userName: this.fg.get('fullName').value,
               createdAt: new Date().toISOString(),
-              applyid: applyCustomDocId,
+              postingid: postingCustomDocId,
             };
-            await setDoc(applyDocRef, applyJobData);
-            localStorage.setItem('applyid', applyCustomDocId);
+            await setDoc(postingDocRef, postingJobData);
+            localStorage.setItem('postingid', postingCustomDocId);
           this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
         }
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } else {
         console.log("Email is already registered.");
       }

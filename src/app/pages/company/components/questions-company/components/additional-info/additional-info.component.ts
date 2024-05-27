@@ -10,11 +10,14 @@ import { AdditionalInfoFormGroupService } from '../../form-groups/additional-inf
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { InputTextareaModule } from 'primeng/inputtextarea';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-additional-info',
   standalone: true,
-  imports: [MatDividerModule, TextInputComponent, AsyncPipe, ReactiveFormsModule, InputTextareaModule],
+  imports: [MatDividerModule, TextInputComponent, AsyncPipe, ReactiveFormsModule, InputTextareaModule,
+    MatProgressBarModule, AsyncPipe],
   templateUrl: './additional-info.component.html',
   styleUrl: './additional-info.component.scss'
 })
@@ -22,11 +25,13 @@ export class AdditionalInfoComponent extends BaseComponent implements OnInit {
   fg: FormGroup;
   companyName$: Observable<string>;
   showErrorMessage = false;
+  isSpinning$: Observable<boolean>;
 
   constructor(private router: Router,
     private additionalInfoFormGroupService: AdditionalInfoFormGroupService,
     private companyNameService: CompanyNameService,
-    private cdr: ChangeDetectorRef,) {
+    private cdr: ChangeDetectorRef,
+    private spinnerService: SpinnerService) {
       super();
     }
 
@@ -42,9 +47,13 @@ export class AdditionalInfoComponent extends BaseComponent implements OnInit {
   async onClickNext() {
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         const userData = this.fg.value;
         await this.additionalInfoFormGroupService.addFormDataToFirestore(userData);
         this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

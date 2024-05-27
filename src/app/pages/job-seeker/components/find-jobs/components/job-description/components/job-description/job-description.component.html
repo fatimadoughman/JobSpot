@@ -12,7 +12,7 @@
     <mat-divider [vertical]="true" class="h-[60%]"></mat-divider>
    <p-button (click)="applybtn()" class="applybtn">Apply</p-button>
    <p-dialog header="Submit Your Application" [(visible)]="visible" [modal]="true"  [style]="{ width: '35%', height:'100%' }" >
-      <app-apply-to-job class="h-full flex"></app-apply-to-job>
+      <app-apply-to-job (closeApply)="onValueChange($event)" class="h-full flex"></app-apply-to-job>
   </p-dialog>
     </div>
   </div>
