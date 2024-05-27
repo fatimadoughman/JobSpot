@@ -8,6 +8,7 @@ import { provideFirestore } from '@angular/fire/firestore';
 import { LocationJobSeekerFormGroupService } from './pages/job-seeker/components/questions-job-seeker/form-groups/location-job-seeker-form-group.service';
 import { AuthService } from './authentication/services/auth.service';
 import { UserRoleService } from './authentication/services/user-role.service';
+import { MatDialogModule} from '@angular/material/dialog';
 
 
 export function initElfDevTools(actions: Actions) {
@@ -49,7 +50,7 @@ export const environment = {
     },
     AuthService,
     UserRoleService,
-    LocationJobSeekerFormGroupService,
+    LocationJobSeekerFormGroupService,MatDialogModule,
     {
       provide: APP_INITIALIZER,
       useFactory: initializeAuth,

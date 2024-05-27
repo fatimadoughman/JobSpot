@@ -13,7 +13,7 @@ import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/c
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { UserRoleService } from '@root/authentication/services/user-role.service';
 import { getAuth, createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "firebase/auth";
-import {  doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
+import {    doc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
@@ -79,76 +79,74 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     const randomString = Math.random().toString(36).substring(7);
     return `${timestamp}_${randomString}`;
   }
-
-  async onSubmitted() {
-    if (this.fg.valid) {
-      try {
-        const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
-        console.log("Sign-in methods:", signInMethods);
-
-        if (signInMethods.length === 0) {
-          const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
-          const user = userCredential.user;
-          console.log("User created:", user);
-
-          const token = await user.getIdToken();
-          localStorage.setItem('authToken', token);
-          const userId = user.uid;
-          localStorage.setItem('userId', userId);
-          const db = getFirestore();
-          const userData = {
-            email: user.email,
+  generateCustomDocId2() {
+    return 'job_' + Date.now();
+}
+async onSubmitted() {
+  if (this.fg.valid) {
+    try {
+      const signInMethods = await fetchSignInMethodsForEmail(this.auth, this.fg.get('email').value);
+      if (signInMethods.length === 0) {
+        const userCredential = await createUserWithEmailAndPassword(this.auth, this.fg.get('email').value, this.fg.get('password').value);
+        const user = userCredential.user;
+        const token = await user.getIdToken();
+        localStorage.setItem('authToken', token);
+        const userId = user.uid;
+        localStorage.setItem('userId', userId);
+        const db = getFirestore();
+        const userData = {
+          email: user.email,
+          uid: user.uid,
+          type: this.role,
+          name: this.fg.get('fullName').value,
+          password: this.fg.get('password').value,
+        };
+        const userCustomDocId = this.generateCustomDocId();
+        localStorage.setItem('docid', userCustomDocId);
+        const userDocRef = doc(db, "Users", userCustomDocId);
+        await setDoc(userDocRef, userData);
+        console.log("New user document created with custom ID:", userCustomDocId);
+        this.userRoleService.setUserRole(this.role);
+        localStorage.setItem('userRole', this.role);
+        this.authService.setAuthStatus(true);
+        this.authService.setUserId(user.uid);
+        localStorage.setItem('userType', userData.type);
+        if (this.role === 'Job Seeker') {
+          const applyCustomDocId = this.generateCustomDocId();
+          const applyDocRef = doc(db, 'applyjob', applyCustomDocId);
+          const applyJobData = {
             uid: user.uid,
-            type: this.role,
-            name: this.fg.get('fullName').value,
-            password: this.fg.get('password').value,
+            userName: this.fg.get('fullName').value,
+            createdAt: new Date().toISOString(),
+            applyid: applyCustomDocId,
           };
-          const userCustomDocId = this.generateCustomDocId();
-          console.log("Custom User Doc ID:", userCustomDocId);
-          const userDocRef = doc(db, "Users", userCustomDocId);
-
-          const userDocSnap = await getDoc(userDocRef);
-          if (userDocSnap.exists()) {
-            console.log("Document with custom ID already exists:", userCustomDocId);
-          } else {
-            await setDoc(userDocRef, userData);
-            console.log("New document created with custom ID:", userCustomDocId);
-            const user =userCredential.user;
-            this.userRoleService.setUserRole(this.role);
-            localStorage.setItem('userRole', this.role);
-            const token = await user.getIdToken();
-            localStorage.setItem('authToken', token);
-            this.authService.setAuthStatus(true);
-            this.authService.setUserId(user.uid);
-            localStorage.setItem('docId', userCustomDocId);
-            this.userRoleService.setUserRole(this.role);
-            localStorage.setItem('userType', userData.type);
-
-            if (this.role === 'Job Seeker') {
-              this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
-            } else {
-              const postingJobCustomDocId = this.generateCustomDocId();
-              console.log("Custom Posting Job Doc ID:", postingJobCustomDocId);
-              this.authService.setDocIdposting(postingJobCustomDocId);
-              const postingJobData = { uid: user.uid };
-              const postingJobDocRef = doc(db, "postingjob", postingJobCustomDocId);
-              await setDoc(postingJobDocRef, postingJobData);
-              console.log("Posting job document created:", postingJobCustomDocId);
-              localStorage.setItem('docIdpostingjob', postingJobCustomDocId);
-              this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
-            }
-          }
-        } else {
-          console.log("Email is already registered.");
+          await setDoc(applyDocRef, applyJobData);
+          localStorage.setItem('applyid', applyCustomDocId);
+          this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+        } else if (this.role === 'Company') {
+          const applyCustomDocId = this.generateCustomDocId();
+            const applyDocRef = doc(db, 'applyjob', applyCustomDocId);
+            const applyJobData = {
+              uid: user.uid,
+              userName: this.fg.get('fullName').value,
+              createdAt: new Date().toISOString(),
+              applyid: applyCustomDocId,
+            };
+            await setDoc(applyDocRef, applyJobData);
+            localStorage.setItem('applyid', applyCustomDocId);
+          this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
         }
-      } catch (error) {
-        console.error('Error:', error);
+      } else {
+        console.log("Email is already registered.");
       }
-    } else {
-      this.showErrorMessage = true;
-      this.cdr.detectChanges();
+    } catch (error) {
+      console.error('Error:', error);
     }
+  } else {
+    this.showErrorMessage = true;
+    this.cdr.detectChanges();
   }
+}
 
 
 }

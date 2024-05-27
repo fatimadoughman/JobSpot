@@ -5,6 +5,7 @@ import { CompensationFormGroupService } from '../../form-group/compensation-form
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { Router } from '@angular/router';
+import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
   selector: 'app-addcompensation',
@@ -17,15 +18,25 @@ export class AddcompensationComponent implements OnInit {
 fg:FormGroup;
 showMinMaxInputs: boolean = false;
 isPayTypeSingle: boolean = true;
+  showErrorMessage: boolean;
+  userId: string;
 
   constructor( private copmenstaionformgroup:CompensationFormGroupService,
     private router:Router,
-    private cdr: ChangeDetectorRef) { }
+    private cdr: ChangeDetectorRef,
+    private authservice:AuthService ) { }
 
-  ngOnInit() {
-    this.fg = this.copmenstaionformgroup.getFormGroup();
+    ngOnInit(): void {
+      this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
+  if (!isAuthenticated) {
+    this.router.navigate([ApplicationRoutes.Login]);
   }
+    });
+  this.fg = this.copmenstaionformgroup.getFormGroup();
+  this.userId = this.authservice.getUserId();
+  this.authservice.checkAuthOnInit();
 
+  }
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
@@ -46,8 +57,23 @@ showreview(){
   this.router.navigate([`${ApplicationRoutes.ReviewJob}`]);
 }
 
-onClickFinish() {
-  this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+async onClickFinish() {
+  if (this.fg.valid) {
+    try {
+      this.authservice.setAuthStatus(true);
+      const userData = this.fg.value;
+      await this.copmenstaionformgroup.addFormDataToFirestore(userData);
+      console.log('User data added to Firestore successfully');
+      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+    } catch (error) {
+      console.error('Error adding document to Firestore:', error);
+      this.showErrorMessage = true;
+      this.cdr.detectChanges();
+    }
+  } else {
+    this.showErrorMessage = true;
+    this.cdr.detectChanges();
+  }
 }
 
 onPayTypeChange(event: any) {

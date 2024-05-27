@@ -62,5 +62,6 @@ export class ReviewJobComponent implements OnInit {
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
 
   }
+  
   }
 
