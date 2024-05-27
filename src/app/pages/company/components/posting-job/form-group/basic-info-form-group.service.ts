@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasicInfo } from '../models/posting-job-model';
-import { getFirestore, doc, getDoc, setDoc } from 'firebase/firestore';
-import { AuthService } from '@root/authentication/services/auth.service';
+import { getFirestore, addDoc,collection,} from 'firebase/firestore';
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class BasicInfoFormGroupService {
 
-  constructor(public fb: FormBuilder,private authservice:AuthService) { }
+  constructor(public fb: FormBuilder) { }
 
     getFormGroup(): FormGroup {
         return new FormGroup({
@@ -28,32 +28,34 @@ export class BasicInfoFormGroupService {
             periodofexp: fg.controls.periodofexp.value,
         };
     }
+
     async addFormDataToFirestore(locationData: any) {
       try {
         const db = getFirestore();
-        const userId = this.authservice.getDocIdposting();
-        const userDocRef = doc(db, 'postingjob', userId);
-        const userDocSnapshot = await getDoc(userDocRef);
-
-        if (userDocSnapshot.exists()) {
-          const existingUserData = userDocSnapshot.data();
-          const updatedUserData = {
-            ...existingUserData,
-            payandbenefits: locationData
-          };
-          await setDoc(userDocRef, updatedUserData);
-          console.log("Data updated successfully in postingjob document.");
-        } else {
-          console.log("Document does not exist in the postingjob collection.");
+        const postingId = localStorage.getItem('postingid');
+        const userId = localStorage.getItem('userId');
+        if (!postingId || !userId) {
+          console.error('Posting ID or User ID not found in local storage.');
+          return;
         }
+        const docRef = await addDoc(collection(db, 'postingjob'), {
+          userId: userId,
+          postingid: postingId,
+          ...locationData
+        });
+        const newDocId = docRef.id;
+        localStorage.setItem('docidnew', newDocId);
+        const storedDocId = localStorage.getItem('docidnew');
+        if (storedDocId === newDocId) {
+          console.log('New document ID successfully saved in local storage:', storedDocId);
+        } else {
+          console.error('Failed to save new document ID in local storage.');
+        }
+
       } catch (error) {
-        console.error("Error adding data to postingjob document:", error);
+        console.error("Error adding posting:", error);
       }
-    }
-
-
-
 
 }
 
-
+}

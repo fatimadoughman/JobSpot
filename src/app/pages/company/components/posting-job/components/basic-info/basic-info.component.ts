@@ -54,13 +54,14 @@ fg:FormGroup
     return this.fg.controls[key] as FormControl;
   }
   async onClickSave() {
+
     if (this.fg.valid) {
       try {
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
         await this.basicinfoformgroupservice.addFormDataToFirestore(userData);
         console.log('User data added to Firestore successfully');
-        this.router.navigate([ApplicationRoutes.MinimumPay]);
+        this.router.navigate([ApplicationRoutes.DescribeJob]);
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;
@@ -73,3 +74,6 @@ fg:FormGroup
   }
 
 }
+
+
+

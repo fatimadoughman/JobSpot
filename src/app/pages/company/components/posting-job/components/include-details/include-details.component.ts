@@ -5,6 +5,7 @@ import { IncludeFormGroupService } from '../../form-group/include-form-group.ser
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
   selector: 'app-include-details',
@@ -17,10 +18,12 @@ export class IncludeDetailsComponent implements OnInit {
 fg:FormGroup;
 res: string[] = [''];
 buttonDisabled: boolean = false;
+  showErrorMessage: boolean;
 
   constructor(private includeformgroupservice:IncludeFormGroupService,
     private router: Router,
   private cdr: ChangeDetectorRef,
+  private authservice:AuthService
   ) { }
 
   ngOnInit() {
@@ -53,10 +56,21 @@ buttonDisabled: boolean = false;
 
   }
 
-  onClickSave() {
+  async onClickSave() {
     if (this.fg.valid) {
-      this.router.navigate([`${ApplicationRoutes.Compensation}`]);
+      try {
+        this.authservice.setAuthStatus(true);
+        const userData = this.fg.value;
+        await this.includeformgroupservice.addFormDataToFirestore(userData);
+        console.log('User data added to Firestore successfully');
+        this.router.navigate([`${ApplicationRoutes.Compensation}`]);
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+        this.cdr.detectChanges();
+      }
     } else {
+      this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
   }

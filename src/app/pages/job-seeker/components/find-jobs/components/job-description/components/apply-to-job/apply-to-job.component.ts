@@ -10,13 +10,15 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 import { NgStyle } from '@angular/common';
+import { AuthService } from '@root/authentication/services/auth.service';
 
 @Component({
   selector: 'app-apply-to-job',
   templateUrl: './apply-to-job.component.html',
   standalone:true,
   styleUrls: ['./apply-to-job.component.scss'],
-  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule, MatIconModule, NgStyle]
+  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule, MatIconModule, NgStyle],
+
 })
 export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   fg:FormGroup;
@@ -25,9 +27,10 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   uploadedImage: any;
   imageLink: string;
   fileUrl: any;
+  showErrorMessage: boolean;
 
   constructor (private applytojobgroupservice:ApllyToJobFormGroupService,
-    private dialog: MatDialog
+    private dialog: MatDialog,private authservice:AuthService,
    ) { super() }
 
   get fileExtensions() {
@@ -67,8 +70,23 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   onDeleteSelectedFile() {
     this.uploadedFile = null;
   }
+  async onClickSubmit() {
 
-  onClickSubmit() {
+    if (this.fg.valid) {
+      try {
+        this.authservice.setAuthStatus(true);
+        const userData = this.fg.value;
+        await this.applytojobgroupservice.addFormDataToFirestore(userData,this.uploadedFile);
+        console.log('User data added to Firestore successfully');
 
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.showErrorMessage = true;
+
+      }
+    } else {
+      this.showErrorMessage = true;
+
+    }
   }
 }

@@ -15,7 +15,7 @@ import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { doc, getDoc, getFirestore, collection, query, where, getDocs } from 'firebase/firestore';
+import { doc, getDoc, getFirestore, collection, query, where, getDocs, updateDoc, addDoc } from 'firebase/firestore';
 import { UserRoleService } from './../../services/user-role.service';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 
@@ -87,7 +87,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
       const docSnap = await getDoc(docRef);
       if (docSnap.exists()) {
         const userData = docSnap.data();
-        console.log("User Data:", userData);  // Logging user data
+        console.log("User Data:", userData);
         return userData;
       } else {
         return null;
@@ -100,37 +100,86 @@ export class LoginComponent extends BaseComponent implements OnInit {
 
   async onSubmitted() {
     if (this.fg.valid) {
+      const db = getFirestore();
       const email = this.fg.value.email;
       const password = this.fg.value.password;
       try {
         const auth = getAuth();
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-         const user =userCredential.user;
-         this.userRoleService.setUserRole(this.role);
-         localStorage.setItem('userRole', this.role);
-         const token = await user.getIdToken();
-         localStorage.setItem('authToken', token);
+        const user = userCredential.user;
+        this.userRoleService.setUserRole(this.role);
+        localStorage.setItem('userRole', this.role);
+        const token = await user.getIdToken();
+        localStorage.setItem('authToken', token);
+        localStorage.setItem('userId', user.uid);
+
         const docId = await this.getUserDocIdFromEmail(email);
         if (docId) {
           this.authservice.setDocId(docId);
           const userData = await this.getUserDataFromFirestore(docId);
-          console.log("UserData after fetching from Firestore:", userData);
+
+
           if (userData) {
             const type = userData.type;
             console.log("User type:", type);
             console.log("Selected role:", this.role);
-
             this.subscriptions.add(
-              this.userRoleService.getUserRole().subscribe(() => {
-                console.log("Role from userRoleService:", this.role);
+              this.userRoleService.getUserRole().subscribe(async () => {
                 if (type === this.role) {
                   this.authservice.setAuthStatus(true);
                   if (this.role === 'Job Seeker') {
-                    this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
-                  } else {
-                    this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+                    const q = query(collection(db, "applyjob"), where("uid", "==", user.uid));
+                    const querySnapshot = await getDocs(q);
+                    let docExists = false;
+                    querySnapshot.forEach((docSnapshot) => {
+                      docExists = true;
+                      const docRef = doc(db, "applyjob", docSnapshot.id);
+                      localStorage.setItem('appplyid', docRef.id);
+                      console.log("Existing Document ID:", docSnapshot.id);
+                    });
+                    if (!docExists) {
+                      const docRef = await addDoc(collection(db, 'applyjob'), {
+                        userId: user.uid,
+                        applyid: null,
+                      });
+                      await updateDoc(docRef, { applyid: docRef.id });
+                      localStorage.setItem('applyid', docRef.id);
+                      console.log("New Document ID:", docRef.id);
+                    }
+
+                    const userId = user.uid;
+                    const userDocId = await this.getUserDocIdFromuserid(userId);
+                    if (userDocId) {
+                      this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
+                    }
+                  
+                  }else{
+                    const q = query(collection(db, "postingjob"), where("uid", "==", user.uid));
+                    const querySnapshot = await getDocs(q);
+                    let docExists = false;
+                    querySnapshot.forEach((docSnapshot) => {
+                      docExists = true;
+                      const docRef = doc(db, "postingjob", docSnapshot.id);
+                      localStorage.setItem('postingid', docRef.id);
+                      console.log("Existing Document ID:", docSnapshot.id);
+                    });
+                    if (!docExists) {
+                      const docRef = await addDoc(collection(db, 'postingjob'), {
+                        userId: user.uid,
+                        postingid: null,
+                      });
+                      await updateDoc(docRef, { postingid: docRef.id });
+                      localStorage.setItem('postingid', docRef.id);
+                      console.log("New Document ID:", docRef.id);
+                    }
+
+                    const userId = user.uid;
+                    const userDocId = await this.getUserDocIdFromuserid(userId);
+                    if (userDocId) {
+                      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+                    }
                   }
-                } else {
+                } else  {
                   this.messageService.add({
                     key: 'bc',
                     severity: 'warn',
@@ -159,8 +208,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
       this.showErrorMessage = true;
       this.cdr.detectChanges();
     }
-
   }
+
 
   async getUserDocIdFromEmail(email: string): Promise<string | null> {
     try {
@@ -178,4 +227,24 @@ export class LoginComponent extends BaseComponent implements OnInit {
       return null;
     }
   }
+
+  async getUserDocIdFromuserid(userid: string): Promise<string | null> {
+    try {
+      const db = getFirestore();
+      const usersRef = collection(db, 'Users');
+      const q = query(usersRef, where('uid', '==', userid));
+      const querySnapshot = await getDocs(q);
+      if (!querySnapshot.empty) {
+        const userDoc = querySnapshot.docs[0];
+        return userDoc.id;
+      }
+      return null;
+    } catch (error) {
+      console.error('Error retrieving user doc ID from Firestore:', error);
+      return null;
+    }
+  }
 }
+
+
+

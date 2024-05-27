@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 
 
+
 @Component({
   selector: 'app-job-description',
   templateUrl: './job-description.component.html',
@@ -19,7 +20,9 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 })
 export class JobDescriptionComponent implements OnInit {
   company:boolean=true
-  constructor(private router: Router,) { }
+  constructor(private router: Router) { }
+
+
   visible: boolean = false;
   applybtn(){
 

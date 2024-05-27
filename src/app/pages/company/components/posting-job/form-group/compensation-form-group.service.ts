@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Compensation } from '../models/posting-job-model';
+import { doc, getFirestore, setDoc} from 'firebase/firestore';
 
 
 
@@ -8,7 +9,7 @@ import { Compensation } from '../models/posting-job-model';
   providedIn: 'root'
 })
 export class CompensationFormGroupService {
-  constructor(public fb: FormBuilder) { }
+  constructor(public fb: FormBuilder,) { }
 
     getFormGroup(): FormGroup {
         return new FormGroup({
@@ -30,4 +31,22 @@ export class CompensationFormGroupService {
             single:fg.controls.single.value,
 
 }
-    }}
+    }
+    async addFormDataToFirestore(locationData: any) {
+      try {
+        const db = getFirestore();
+        // Retrieve the posting ID from local storage
+        const postingCustomDocId = localStorage.getItem('docidnew');
+        console.log(postingCustomDocId)
+        // Reference the document in the "postingjob" collection using the posting ID
+        const postingDocRef = doc(db, 'postingjob', postingCustomDocId);
+
+        // Add the location data to the existing document
+        await setDoc(postingDocRef, { compansation: locationData }, { merge: true });
+
+        console.log("Data added to postingjob document with ID: ", postingCustomDocId);
+      } catch (error) {
+        console.error("Error adding data to postingjob document:", error);
+      }
+    }
+  }

@@ -12,6 +12,7 @@ export class AuthService {
   authStatusChanged$ = this.isAuthenticated.asObservable();
   userId: string;
   docId: string;
+  docidposting:string;
   public auth = getAuth();
 
   constructor(private router: Router) {
@@ -36,26 +37,26 @@ export class AuthService {
 
   setDocId(docId: string) {
     this.docId = docId;
-    localStorage.setItem('docId', docId);
+    localStorage.setItem('docid', docId);
   }
-
   getDocId(): string | null {
     return this.docId;
   }
-  setDocIdposting(docId: string) {
-    this.docId = docId;
-    localStorage.setItem('docId', docId);
+
+  private docIdposting: string | null = null;
+    setDocIdposting(postingId: string): void {
+    this.docIdposting = postingId;
   }
 
+  // Function to get the posting ID
   getDocIdposting(): string | null {
-    return this.docId;
+    return this.docIdposting;
   }
-
 
   checkAuthOnInit() {
     const token = localStorage.getItem('authToken');
     const userId = localStorage.getItem('userId');
-    const docId = localStorage.getItem('docId');
+    const docId = localStorage.getItem('docid');
     if (token && docId) {
       this.setAuthStatus(true);
       this.setUserId(userId);
