@@ -12,7 +12,14 @@
                 We use this to match you with jobs that pay around and above this amount.
             </p>
         </div>
-        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full relative">
+            @if(isSpinning$|async){
+                <mat-progress-bar class="w-full absolute" color="accent"
+                    mode="indeterminate"></mat-progress-bar>
+                <div class="spinner"></div>
+                }
+            <mat-divider class="w-full"></mat-divider>
+        </div>
         <div class="w-full h-[40%] flex flex-col items-start justify-center gap-6 pl-10">
             <div class="w-[90%] pl-5 py-4 flex items-center justify-start gap-2 border border-neutral-500 rounded-lg bg-[#c9c8ee]">
                 <span class="material-icons">

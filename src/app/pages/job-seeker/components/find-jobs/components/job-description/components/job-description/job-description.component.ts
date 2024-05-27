@@ -22,7 +22,6 @@ export class JobDescriptionComponent implements OnInit {
   company:boolean=true
   constructor(private router: Router) { }
 
-
   visible: boolean = false;
   applybtn(){
 
@@ -34,6 +33,10 @@ export class JobDescriptionComponent implements OnInit {
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
+  }
+
+  onValueChange(value: boolean) {
+    this.visible = value;
   }
 
   toCompanyProfile() {

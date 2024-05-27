@@ -3,7 +3,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
     selector: 'app-validation-message',
-    template: '<mat-error class="text-xs leading-none z-50 mb-2 absolute left-0 -bottom-[22px]" [class.hidden]="hide">{{textMessage}}</mat-error>',
+    template: '<mat-error class="text-xs leading-none z-50 mb-2 absolute" [class.hidden]="hide">{{textMessage}}</mat-error>',
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [MatFormFieldModule],

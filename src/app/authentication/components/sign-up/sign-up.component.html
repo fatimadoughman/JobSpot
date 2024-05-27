@@ -5,14 +5,19 @@
       <img src="assets/images/svg-icons/JobSpot-icon.svg" alt="" class="h-[40%]"/>
       <img src="assets/images/svg-icons/JobSpot.svg" alt="" class="mt-1 h-1/3"/>
     </div>
-    <mat-tab-group class="w-[55%]" color="accent" (selectedTabChange)="onTabChange($event)">
-      <mat-tab label="Job Seeker">
-        <ng-container *ngTemplateOutlet="signUpForm"></ng-container>
-      </mat-tab>
-      <mat-tab label="Company">
-        <ng-container *ngTemplateOutlet="signUpForm"></ng-container>
-      </mat-tab>
-    </mat-tab-group>
+    @if((isSpinning$|async)){
+      <div class="spinner h-52">
+          <mat-spinner color="accent"></mat-spinner>
+      </div>
+      }
+      <mat-tab-group class="w-[55%]" color="accent" (selectedTabChange)="onTabChange($event)">
+        <mat-tab label="Job Seeker">
+          <ng-container *ngTemplateOutlet="signUpForm"></ng-container>
+        </mat-tab>
+        <mat-tab label="Company">
+          <ng-container *ngTemplateOutlet="signUpForm"></ng-container>
+        </mat-tab>
+      </mat-tab-group>
   </div>
 
 </div>

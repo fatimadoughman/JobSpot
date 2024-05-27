@@ -20,6 +20,14 @@ export const validateTime = (start: string, end: string): boolean => {
   }
 };
 
+export function passwordLengthValidator(minLength: number): ValidatorFn {
+  return (control: AbstractControl): { [key: string]: any } | null => {
+    if (control.value && control.value.length < minLength) {
+      return { 'InvalidPassword': true };
+    }
+    return null;
+  };
+}
 
 export const validateDate = (
   firstDate: string,
@@ -95,7 +103,23 @@ export const integerValidator = (control: FormControl) => {
   return null;
 }
 
+export function minLessThanMaxValidator(minControlName: string, maxControlName: string): ValidatorFn {
+  return (formGroup: AbstractControl): { [key: string]: boolean } | null => {
+    const minControl = formGroup.get(minControlName);
+    const maxControl = formGroup.get(maxControlName);
 
+    if (minControl && maxControl && minControl.value != null && maxControl.value != null) {
+      if (minControl.value >= maxControl.value) {
+        maxControl.setErrors({ minLessThanMax: true });
+        return { minLessThanMax: true };
+      } else {
+        maxControl.setErrors(null);
+        return null;
+      }
+    }
+    return null;
+  };
+}
 
 export function jsonValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {

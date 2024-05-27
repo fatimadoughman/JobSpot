@@ -13,7 +13,7 @@ export class BasicInfoFormGroupService {
 
     getFormGroup(): FormGroup {
         return new FormGroup({
-            jobtitle: new FormControl(null, [Validators.required,Validators.minLength(3)]),
+            jobtitle: new FormControl(null, [Validators.required]),
             schedule: new FormControl(null, [Validators.required]),
             nbofposition: new FormControl(null, [Validators.required,Validators.min(0)]),
             periodofexp: new FormControl(null, [Validators.required]),

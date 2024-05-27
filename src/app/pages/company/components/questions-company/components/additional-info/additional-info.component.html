@@ -12,7 +12,14 @@
                 Help people get a better understanding of what working at {{ companyName$ | async }} is.
             </p>
         </div>
-        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full relative">
+            @if(isSpinning$|async){
+                <mat-progress-bar class="w-full absolute" color="accent"
+                    mode="indeterminate"></mat-progress-bar>
+                <div class="spinner"></div>
+                }
+            <mat-divider class="w-full"></mat-divider>
+        </div>
         <div class="w-full h-full flex flex-col items-start justify-center gap-5 pl-10">
             <app-text-input [title]="'Total employees at ' + (companyName$ | async) + '?'" [type]="'number'" [control]="getFormControl('companySize')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
             <app-text-input [title]="'Company website link for ' + (companyName$ | async) + '?'" [control]="getFormControl('website')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>

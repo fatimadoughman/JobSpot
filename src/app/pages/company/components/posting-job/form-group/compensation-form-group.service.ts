@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Compensation } from '../models/posting-job-model';
 import { doc, getFirestore, setDoc} from 'firebase/firestore';
+import { minLessThanMaxValidator } from '@root/shared/automatic-form-validation/validators';
 
 
 
@@ -9,17 +10,20 @@ import { doc, getFirestore, setDoc} from 'firebase/firestore';
   providedIn: 'root'
 })
 export class CompensationFormGroupService {
+  compensationForm: FormGroup;
+
   constructor(public fb: FormBuilder,) { }
 
     getFormGroup(): FormGroup {
-        return new FormGroup({
-             typeofpay: new FormControl(null, [Validators.required]),
-             min: new FormControl(null, [Validators.required]),
-             max: new FormControl(null, [Validators.required]),
-             rate: new FormControl(null, [Validators.required]),
-             single: new FormControl(null, [Validators.required]),
+        this.compensationForm = new FormGroup({
+             typeofpay: new FormControl(null),
+             min: new FormControl(null),
+             max: new FormControl(null),
+             rate: new FormControl(null),
+             single: new FormControl(null),
+        }, { validators: minLessThanMaxValidator('min', 'max') });
 
-        });
+    return this.compensationForm;
     }
 
     getValueFromFormGroup(fg: FormGroup): Compensation {

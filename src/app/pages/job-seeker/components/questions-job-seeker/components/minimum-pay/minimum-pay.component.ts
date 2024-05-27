@@ -7,16 +7,21 @@ import { BaseComponent } from '@root/shared/components/base-component/base-compo
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { DropdownModule } from 'primeng/dropdown';
+import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-minimum-pay',
   standalone: true,
-  imports: [TextInputComponent, ReactiveFormsModule, MatDividerModule, DropdownModule],
+  imports: [TextInputComponent, ReactiveFormsModule, MatDividerModule, DropdownModule,
+    MatProgressBarModule, AsyncPipe],
   templateUrl: './minimum-pay.component.html',
   styleUrl: './minimum-pay.component.scss'
 })
 export class MinimumPayComponent extends BaseComponent implements OnInit {
-
+  isSpinning$: Observable<boolean>;
   fg: FormGroup;
   hide = true;
   showErrorMessage = false;
@@ -31,7 +36,8 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
 
   constructor(private router: Router,
     private minimumPayFormGroupService: MinimumPayFormGroupService,
-    private cdr: ChangeDetectorRef,) {
+    private cdr: ChangeDetectorRef,
+    private spinnerService: SpinnerService) {
       super();
     }
 
@@ -46,9 +52,13 @@ export class MinimumPayComponent extends BaseComponent implements OnInit {
   async onClickContinue() {
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         const userData = this.fg.value;
         await this.minimumPayFormGroupService.addFormDataToFirestore(userData);
         this.router.navigate([ApplicationRoutes.DesiredJob]);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

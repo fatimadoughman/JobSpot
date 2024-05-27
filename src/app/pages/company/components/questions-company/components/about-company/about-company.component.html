@@ -12,7 +12,14 @@
                 Let's start building your report with basics, like your job title, location and company.
             </p>
         </div>
-        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full relative">
+            @if(isSpinning$|async){
+                <mat-progress-bar class="w-full absolute" color="accent"
+                    mode="indeterminate"></mat-progress-bar>
+                <div class="spinner"></div>
+                }
+            <mat-divider class="w-full"></mat-divider>
+        </div>
         <div class="w-full flex flex-col items-start justify-start gap-5 pl-10">
             <app-text-input [title]="'What is your company name?'" [control]="getFormControl('companyName')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>
             <app-text-input [title]="'When was your company established?'" [type]="'number'" [control]="getFormControl('yearFounded')" class="border border-neutral-500 rounded-lg w-[75%]"></app-text-input>

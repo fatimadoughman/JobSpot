@@ -12,7 +12,14 @@
                 We use this to match you with jobs nearby.
             </p>
         </div>
-        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full relative">
+            @if(isSpinning$|async){
+                <mat-progress-bar class="w-full absolute" color="accent"
+                    mode="indeterminate"></mat-progress-bar>
+                <div class="spinner"></div>
+                }
+            <mat-divider class="w-full"></mat-divider>
+        </div>
         <div class="w-full h-[45%] flex flex-col items-start justify-start gap-5 pl-10">
             <div class="w-full flex flex-col items-start justify-start gap-2">
                 <p class="text-base text-neutral-800 font-medium">

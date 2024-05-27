@@ -13,9 +13,9 @@ constructor(public fb: FormBuilder) { }
 getFormGroup(): FormGroup {
   return new FormGroup({
 
-    email: new FormControl(null, [Validators.required]),
+    email: new FormControl(null, [Validators.required, Validators.email]),
     fullname: new FormControl(null, [Validators.required]),
-    phonenb: new FormControl(null, [Validators.required]),
+    phonenb: new FormControl(null, [Validators.required, Validators.minLength(8)]),
     prevjob: new FormControl(null,),
     linkedin: new FormControl(null),
     facebook: new FormControl(null),
@@ -41,6 +41,8 @@ async addFormDataToFirestore(locationData: any,uploadedCV: File): Promise<any>{
     const db = getFirestore();
     const applyId = localStorage.getItem('applyid');
     const userId = localStorage.getItem('userId');
+    console.log(userId)
+    console.log(applyId)
     if (!applyId || !userId) {
       console.error('apply ID or User ID not found in local storage.');
       return;

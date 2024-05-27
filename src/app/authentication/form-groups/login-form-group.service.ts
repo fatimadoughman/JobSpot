@@ -1,6 +1,7 @@
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Injectable } from '@angular/core';
 import { Login } from '../models/login.model';
+import { passwordLengthValidator } from '@root/shared/automatic-form-validation/validators';
 
 @Injectable({
     providedIn: 'root',
@@ -12,7 +13,7 @@ export class LoginFormGroupService {
     getFormGroup(): FormGroup {
         return new FormGroup({
             email: new FormControl(null, [Validators.required, Validators.email]),
-            password: new FormControl(null, [Validators.required, Validators.minLength(6)]),
+            password: new FormControl(null, [Validators.required, passwordLengthValidator(6)]),
         });
 
     }

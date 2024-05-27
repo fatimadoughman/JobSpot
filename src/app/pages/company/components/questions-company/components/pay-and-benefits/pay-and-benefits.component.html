@@ -12,7 +12,14 @@
                 Your anonymous pay will help other job seekers.
             </p>
         </div>
-        <mat-divider class="w-full"></mat-divider>
+        <div class="w-full relative">
+            @if(isSpinning$|async){
+                <mat-progress-bar class="w-full absolute" color="accent"
+                    mode="indeterminate"></mat-progress-bar>
+                <div class="spinner"></div>
+                }
+            <mat-divider class="w-full"></mat-divider>
+        </div>
         <div class="w-full h-[58%] flex flex-col items-start justify-start gap-5 pl-10">
             <div class="flex gap-3 w-full">
                 <app-text-input [title]="'Typical hiring budget at ' + (companyName$ | async) + '?'" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('minPay')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>

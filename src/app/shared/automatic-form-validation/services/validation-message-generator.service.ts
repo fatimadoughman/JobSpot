@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 // interface LengthParams {
-//   actualLength?: number;
+  // actualLength?: number;
 //   requiredLength?: number;
 // }
 
@@ -19,11 +19,8 @@ export class ValidationErrorMappingService {
   constructor() {
     this.errorMessages = {
       required: () => 'required',
-      // minlength: ({ actualLength, requiredLength }: LengthParams) =>
-      //   this.translate.instant('validation.minlength', {
-      //     actualLength,
-      //     requiredLength,
-      //   }),
+      minlength: ( _requiredLength : number) =>
+        `The minimum allowed length is 8`,
       // maxlength: ({ requiredLength }: LengthParams) =>
       //   this.translate.instant('validation.maxlength', {
       //     requiredLength,
@@ -55,13 +52,14 @@ export class ValidationErrorMappingService {
       InvalidStringWithSpaceValidator: () => 'Space and special characters are not allowed',
       InvalidRadioButtonValues: () => 'Radio buttons should be less than 7 items and more than one',
       InvalidConfirmPassword: () => 'The Password Confirmation dose not match',
-      InvalidPassword: () => "The password must have a minimum length 8 characters, At least one capital letter and one lower case letter, At least one digit and one special character",
+      InvalidPassword: () => "The password must be at least 6 characters long.",
       InvalidStringWithNumbersAndLettersValidator: () => 'Special characters are not allowed',
       InvalidMinMaxLengthValues: () => 'Max length should be greater than min length',
       InvalidIntegerValue: () => 'Please Enter a valid Number',
       InvalidJson: () => 'Please Enter a valid JSON object',
       InvalidCustomPropertyValidator: () => 'Please Enter a valid value',
-      InvalidContentValue: () => 'Please Upload A Valid File'
+      InvalidContentValue: () => 'Please Upload A Valid File',
+      minLessThanMax: () => 'Min should be less than Max'
     };
   }
 }
