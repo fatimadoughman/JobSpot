@@ -6,56 +6,132 @@
     </div>
     <div class="bg-white rounded-2xl flex p-9 flex-col gap-2 ">
       <div class="flex justify-end  ">
-      @if (!isEditMode) {
-        <button (click)="onClickEdit()">
-          <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
-        </button>
-      } @else {
-        <div class="flex gap-1">
-          <button>
-            <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
+        @if (!isEditModeAbout) {
+          <button  (click)="toggleEdit()">
+            <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
           </button>
-          <button (click)="onClickCancel()">
-            <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
-          </button>
-        </div>}
+        } @else {
+          <div class="flex gap-1">
+            <button (click)="onClickSavenew()">
+              <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
+            </button>
+            <button (click)="onClickCancelAbout()">
+              <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
+            </button>
+          </div>}
         </div>
       <mat-stepper orientation="vertical" >
         <mat-step>
           <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">work</span>  <p class="text-lg font-semibold  tracking-wider">Voice Over Artist</p></span></ng-template>
+           <span class="flex gap-3">
+           <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">work</span>
+           @if (!edit) {
+            <p class="text-lg font-semibold  tracking-wider">{{ postingDetails?.jobtitle }}</p>}
+
+         @if (edit) {  <form [formGroup]="fg" class="h-fit">
+
+           <input formControlName="jobtitle" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+         </form>  }</span>
+        </ng-template>
+
+
           <div matStepContent class="ml-7" >
-            <p class="text-lg text-justify mb-4">We are looking for Social Media Marketing expert to help manage our online networks. You will be responsible for monitoring our social media channels, creating content, finding effective ways to engage the community and incentivize others to engage on our channels.</p>
+             @if (!edit) {
+              <p class="text-lg text-justify mb-4">{{postingDetails?.describe.jobdesc}}</p>}
+           @if (edit) {
+             <form [formGroup]="fg">
+              <textarea rows="6" formControlName="desc" cols="65" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
+            </form>
+             }
           </div>
         </mat-step>
-        <mat-step>
+       <mat-step>
           <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">info</span>  <p class="text-lg font-semibold  tracking-wider">Job details</p></span></ng-template>
+           <span class="flex gap-3">
+              <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">info</span>
+             <p class="text-lg font-semibold  tracking-wider">Job details</p></span></ng-template>
           <div matStepContent class="ml-7" >
            <p class="text-lg font-medium">Pay</p>
-           <p class="text-neutral-700">$<span>500</span> - $<span>1000</span>  <span> per month</span></p>
+           @if (!edit) {<p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span>  <span> {{postingDetails.compansation.rate.value}}</span></p>
+            }
+
+         @if (edit) {  <form [formGroup]="fg" class="h-fit">
+         MIN <input formControlName="paymin" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+          MAX<input formControlName="paymax" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented mr-7 " />per-
+          <input formControlName="rate" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+         </form>  }
+
            <p class="text-lg font-medium mt-2">Job type</p>
-           <p class="text-neutral-700">Full-time</p>
+           @if (!edit) {<p class="text-neutral-700">{{postingDetails.include.time}}</p>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="jobtype" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
            <p class="text-lg font-medium mt-2">Schedule</p>
-           <p class="text-neutral-700">Monday to Friday</p>
+           @if (!edit) {<p class="text-neutral-700">{{ postingDetails.schedule.name }}</p>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="schedule" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
            <p class="text-lg font-medium mt-2">Number of openings for this job </p>
-           <p class="text-neutral-700">3</p>
+           @if (!edit) {<p class="text-neutral-700">{{ postingDetails.nbofposition}}</p>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="nbofposition"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
            <p class="text-lg font-medium mt-2">Skills required </p>
-           @for (item of skills; track item) {
-           <li class="text-neutral-700 ml-2">{{item.skill}}</li>}
-          </div>
+           <!-- @for (item of postingdetails.describe.skills; track item) { -->
+           @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skills}}</li>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="skills" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+           </div>
         </mat-step>
         <mat-step>
           <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">settings</span>  <p class="text-lg font-semibold  tracking-wider">Job settings</p></span></ng-template>
+           <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">settings</span>
+            <p class="text-lg font-semibold  tracking-wider">Job settings</p></span></ng-template>
           <div matStepContent class="ml-7" >
            <p class="text-lg font-medium">Country and language</p>
-           <ul class="list-disc ml-6 mb-4"> <li>Lebanon</li> <li>English</li></ul>
+           @if (!edit) {<ul class="list-disc ml-6 mb-4"> <li>{{postingDetails.country}}</li> <li>{{postingDetails.language}}</li></ul>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="country" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="language" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
            <p class="text-lg font-medium">Expire date</p>
-           <ul class="list-disc ml-6"> <li>2 weeks</li> </ul>
+           @if (!edit) { <ul class="list-disc ml-6"> <li>{{postingDetails.periodofexp.name}}</li> </ul>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="periodofexp" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
            <p class="text-lg font-medium mt-2">Responsibilities </p>
-           @for (item of res; track item) {
-           <li class="text-neutral-700 ml-2">{{item.resp}}</li>}
+            <!-- @for (item of postingdetails.include.responsibilities; track item) { -->
+              @if (!edit) { <li class=" ml-2">{{postingDetails.include.responsibilities}}</li>
+            }
+           @if (edit) {
+             <form [formGroup]="fg">
+              <input formControlName="resp" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            </form>
+             }
+
           </div>
         </mat-step>
         <mat-step>
@@ -63,11 +139,33 @@
            <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">account_circle</span>  <p class="text-lg font-semibold  tracking-wider">Account settings</p></span></ng-template>
           <div matStepContent class="ml-7" >
            <p class="text-lg font-medium">Company name</p>
-           <p class="text-neutral-700">Canva</p>
+           @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.companyname}}</li>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="companyname" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
            <p class="text-lg font-medium mt-2">Role location</p>
-           <p class="text-neutral-700">Remote</p>
+           @if (!edit) {<p class="text-neutral-700">{{postingDetails.describe.rolelocation}}</p>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="rolelocation" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
            <p class="text-lg font-medium mt-2">Number of employers at your company</p>
-           <p class="text-neutral-700">50</p>
+           @if (!edit) {
+            <p class="text-neutral-700">{{postingInfo.question.additionalinfo.companySize}}</p>
+          }
+         @if (edit) {
+           <form [formGroup]="fg">
+            <input formControlName="companySize" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+          </form>
+           }
+
           </div>
         </mat-step>
 
