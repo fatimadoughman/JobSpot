@@ -40,12 +40,11 @@ radioOptions = [
   { value: 'On the road', inputId: 'onroad', label: 'On the road', description: 'Job requires regular travel.' }
 ];
 
-ngOnInit(): void {
+async ngOnInit(): Promise<void> {
   const targetElement = document.getElementById('describe-job')
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
-  async ngOnInit(): Promise<void> {
   this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
 if (!isAuthenticated) {
 this.router.navigate([ApplicationRoutes.Login]);
