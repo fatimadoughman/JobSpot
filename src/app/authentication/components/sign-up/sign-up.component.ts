@@ -124,16 +124,16 @@ async onSubmitted() {
           localStorage.setItem('applyid', applyCustomDocId);
           this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
         } else if (this.role === 'Company') {
-          const applyCustomDocId = this.generateCustomDocId();
-            const applyDocRef = doc(db, 'applyjob', applyCustomDocId);
-            const applyJobData = {
+          const postingCustomDocId = this.generateCustomDocId();
+            const postingDocRef = doc(db, 'postingjob', postingCustomDocId);
+            const postingJobData = {
               uid: user.uid,
               userName: this.fg.get('fullName').value,
               createdAt: new Date().toISOString(),
-              applyid: applyCustomDocId,
+              postingid: postingCustomDocId,
             };
-            await setDoc(applyDocRef, applyJobData);
-            localStorage.setItem('applyid', applyCustomDocId);
+            await setDoc(postingDocRef, postingJobData);
+            localStorage.setItem('postingid', postingCustomDocId);
           this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
         }
       } else {

@@ -6,6 +6,7 @@ import { TextInputComponent } from '@root/shared/components/text-input/text-inpu
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
 
 @Component({
   selector: 'app-describe-job',
@@ -21,6 +22,7 @@ buttonDisabled: boolean = false;
 i: number=0;
   showErrorMessage: boolean=false;
   userId: string;
+  postingdetails: any;
 
 constructor(private describejobformservice:DescribeFormGroupService,
   private router: Router,
@@ -32,13 +34,13 @@ constructor(private describejobformservice:DescribeFormGroupService,
 
 
 radioOptions = [
-  { value: 'onelocation', inputId: 'onelocation', label: 'One location', description: 'Job is performed at a specific address.' },
-  { value: 'multiple', inputId: 'multiple', label: 'Multiple locations', description: 'Job may be performed at multiple sites.' },
-  { value: 'remote', inputId: 'remote', label: 'Remote', description: 'Job is performed remotely.' },
-  { value: 'onroad', inputId: 'onroad', label: 'On the road', description: 'Job requires regular travel.' }
+  { value: 'One location', inputId: 'onelocation', label: 'One location', description: 'Job is performed at a specific address.' },
+  { value: 'Multiple locations', inputId: 'multiple', label: 'Multiple locations', description: 'Job may be performed at multiple sites.' },
+  { value: 'Remote', inputId: 'remote', label: 'Remote', description: 'Job is performed remotely.' },
+  { value: 'On the road', inputId: 'onroad', label: 'On the road', description: 'Job requires regular travel.' }
 ];
 
-ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
   this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
 if (!isAuthenticated) {
 this.router.navigate([ApplicationRoutes.Login]);
@@ -47,7 +49,28 @@ this.router.navigate([ApplicationRoutes.Login]);
 this.fg = this.describejobformservice.getFormGroup();
 this.userId = this.authservice.getUserId();
 this.authservice.checkAuthOnInit();
+const docId = localStorage.getItem('docidnew');
+if (docId) {
+  this.postingdetails = await this.getUserDataFromFirestore(docId);
+}
+}
 
+async getUserDataFromFirestore(docId: string) {
+  try {
+    const db = getFirestore();
+    const docRef = doc(db, 'postingjob', docId);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      const userData = docSnap.data();
+      console.log("User Data:", userData);
+      return userData;
+    } else {
+      return null;
+    }
+  } catch (error) {
+    console.error('Error retrieving user data from Firestore:', error);
+    return null;
+  }
 }
 
 getFormControl(key: string): FormControl {

@@ -4,32 +4,60 @@
   <p class="text-3xl font-medium tracking-wider">Provide basic information</p>
   <img src="assets\images\svg-icons\Office worker study infographic.jpeg" width="230px" height="10px">
   </div>
-  <div class="bg-white rounded-2xl flex p-10 flex-col items-start gap-3">
-    <div class="flex justify-center items-center gap-3">
-      <p class="text-lg font-medium  tracking-wider">Country:
-        <span class="text-neutral-700 text-lg">Lebanon</span>
-      </p>
-      <button class="flex items-end">
-        <span class="material-icons text-accent rounded-full">edit</span>
+
+  <div class="bg-white rounded-2xl flex p-10 flex-col gap-3">
+    <div class="flex justify-end items-end">
+      @if (!isEditModeAbout) {
+      <button  (click)="toggleEdit()">
+        <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
       </button>
+    } @else {
+      <div class="flex gap-1">
+        <button (click)="onClickSavenew()">
+          <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
+        </button>
+        <button (click)="onClickCancelAbout()">
+          <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
+        </button>
+      </div>}
     </div>
+    <div class="items-start flex flex-col gap-3">
+    <div class="flex justify-center items-center gap-3 ">
+      <p class="text-lg font-medium  tracking-wider">Country:
+       @if (!editCountry) {
+         <span class="text-neutral-700 text-lg">{{userdetails.question.aboutcompany.jobLocation}}</span>}
+      </p>
+      @if (editCountry) {  <form [formGroup]="fg" class="h-fit">
+        <input formControlName="country" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+    </form>  }
+
+</div>
+
     <div class="flex justify-center items-center gap-3">
       <p class="text-lg font-medium  tracking-wider">Language:
-        <span class="text-neutral-700 text-lg">English</span>
+        @if (!editCountry) {
+          <span class="text-neutral-700 text-lg">{{userdetails.question.language}}</span>}
       </p>
-      <button class="flex items-end">
-        <span class="material-icons text-accent rounded-full">edit</span>
-      </button>
+      @if (editCountry) {  <form [formGroup]="fg" class="h-fit">
+        <input formControlName="language" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+    </form>  }
+
     </div>
     <div class="flex justify-center items-center gap-3">
       <p class="text-lg font-medium  tracking-wider">Company name:
-        <span class="text-neutral-700 text-lg">Canva</span>
+        @if (!editCountry) {
+          <span class="text-neutral-700 text-lg">{{userdetails.question.aboutcompany.companyName}}</span>}
       </p>
-      <button class="flex items-end">
-        <span class="material-icons text-accent rounded-full">edit</span>
-      </button>
+      @if (editCountry) {  <form [formGroup]="fg" class="h-fit">
+        <input formControlName="companyname" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+    </form>  }
+
     </div>
     </div>
+  </div>
+
+
+
     <div class="bg-white rounded-2xl flex flex-col p-10 gap-1">
       <p class="text-lg font-medium  tracking-wider">Job title<span class="text-accent">*</span></p>
       <app-text-input title="" [control]="getFormControl('jobtitle')" class="rounded-lg border mb-6"></app-text-input>

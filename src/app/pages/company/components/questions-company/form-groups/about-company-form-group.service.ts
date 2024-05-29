@@ -42,7 +42,7 @@ export class AboutCompanyFormGroupService {
           ...existingUserData,
           question: {
             ...(existingUserData.question || {}),
-            aboutcompany: locationData
+            aboutcompany: locationData,language:"English"
           }
         };
         await setDoc(userDocRef, updatedUserData);

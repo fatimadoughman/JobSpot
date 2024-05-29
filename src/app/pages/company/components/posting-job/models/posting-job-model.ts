@@ -3,6 +3,9 @@ export interface  BasicInfo{
   schedule:string,
   nbofposition:number,
   periodofexp:string,
+  country:string,
+  language:string,
+  companyname:string,
 }
 
 export interface Decsribe
@@ -21,4 +24,22 @@ export interface Compensation{
   max:string;
   rate:string;
   single:string;
+}
+export interface ReviewJob {
+  jobtitle: string;
+  schedule?: string;
+  nbofposition?: number;
+  periodofexp?: string;
+  country?: string;
+  language?: string;
+  companyname?: string;
+  desc:string;
+  paymin:string;
+  paymax:string;
+  rate:string;
+  jobtype:string;
+  skills:string;
+  resp:string;
+  rolelocation:string;
+  companySize:number
 }
