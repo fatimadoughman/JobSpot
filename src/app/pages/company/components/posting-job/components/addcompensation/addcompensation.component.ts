@@ -59,7 +59,23 @@ isPayTypeSingle: boolean = true;
       ];
 
 
-showreview(){
+  async showreview(){
+  if (this.fg.valid) {
+    try {
+      this.authservice.setAuthStatus(true);
+      const userData = this.fg.value;
+      await this.copmenstaionformgroup.addFormDataToFirestore(userData);
+      console.log('User data added to Firestore successfully');
+      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+    } catch (error) {
+      console.error('Error adding document to Firestore:', error);
+      this.showErrorMessage = true;
+      this.cdr.detectChanges();
+    }
+  } else {
+    this.showErrorMessage = true;
+    this.cdr.detectChanges();
+  }
   this.router.navigate([`${ApplicationRoutes.ReviewJob}`]);
 }
 

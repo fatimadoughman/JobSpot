@@ -17,15 +17,21 @@ export class BasicInfoFormGroupService {
             schedule: new FormControl(null, [Validators.required]),
             nbofposition: new FormControl(null, [Validators.required,Validators.min(0)]),
             periodofexp: new FormControl(null, [Validators.required]),
-        } );
+            country: new FormControl(null, [Validators.required]),
+            language: new FormControl(null, [Validators.required]),
+            companyname: new FormControl(null, [Validators.required]),
+          })
     }
 
     getValueFromFormGroup(fg: FormGroup): BasicInfo {
         return {
-            jobtitle: fg.controls.companyName.value,
+            jobtitle: fg.controls.jobtitle.value,
             schedule: fg.controls.schedule.value,
             nbofposition: fg.controls.nbofposition.value,
             periodofexp: fg.controls.periodofexp.value,
+            country: fg.controls.country.value,
+            language: fg.controls.language.value,
+            companyname: fg.controls.companyname.value,
         };
     }
 
@@ -58,4 +64,10 @@ export class BasicInfoFormGroupService {
 
 }
 
+
+
+
 }
+
+
+

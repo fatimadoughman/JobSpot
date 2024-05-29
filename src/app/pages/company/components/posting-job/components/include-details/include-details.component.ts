@@ -6,6 +6,7 @@ import { TextInputComponent } from '@root/shared/components/text-input/text-inpu
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
 
 @Component({
   selector: 'app-include-details',
@@ -19,6 +20,7 @@ fg:FormGroup;
 res: string[] = [''];
 buttonDisabled: boolean = false;
   showErrorMessage: boolean;
+  postingdetails: any;
 
   constructor(private includeformgroupservice:IncludeFormGroupService,
     private router: Router,
@@ -26,21 +28,41 @@ buttonDisabled: boolean = false;
   private authservice:AuthService
   ) { }
 
-  ngOnInit() {
+  async ngOnInit() {
     const targetElement = document.getElementById('include-details')
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
     this.fg = this.includeformgroupservice.getFormGroup();
+    const docId = localStorage.getItem('docidnew');
+if (docId) {
+  this.postingdetails = await this.getUserDataFromFirestore(docId);
+}
   }
-
+  async getUserDataFromFirestore(docId: string) {
+    try {
+      const db = getFirestore();
+      const docRef = doc(db, 'postingjob', docId);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        const userData = docSnap.data();
+        console.log("User Data:", userData);
+        return userData;
+      } else {
+        return null;
+      }
+    } catch (error) {
+      console.error('Error retrieving user data from Firestore:', error);
+      return null;
+    }
+  }
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
 
   radiotimeOptions = [
-    { value: 'fulltime', inputId: 'fulltime', label: 'Full-time'},
-    { value: 'parttime', inputId: 'parttime', label: 'Part-time'},
+    { value: 'Full-time', inputId: 'fulltime', label: 'Full-time'},
+    { value: 'Part-time', inputId: 'parttime', label: 'Part-time'},
     { value: 'Either fulltime or parttime', inputId: 'Either fulltime or parttime', label: 'Either fulltime or parttime'},
   ]
   addInput() {

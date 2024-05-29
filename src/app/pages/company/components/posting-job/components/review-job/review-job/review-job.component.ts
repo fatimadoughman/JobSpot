@@ -1,67 +1,199 @@
 import { Component, OnInit } from '@angular/core';
-import {MatButtonModule} from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import {MatStepperModule} from '@angular/material/stepper';
+import { FormGroup, ReactiveFormsModule, FormControl } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatStepperModule } from '@angular/material/stepper';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { getFirestore, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { ButtonModule } from 'primeng/button';
 import { TimelineModule } from 'primeng/timeline';
+import { AuthService } from '@root/authentication/services/auth.service';
+import { ReviewJobFormGroupService } from '../../../form-group/review-job-from-group.service';
+
 @Component({
   selector: 'app-review-job',
   templateUrl: './review-job.component.html',
   styleUrls: ['./review-job.component.scss'],
-  standalone:true,
-  imports:[MatButtonModule,MatStepperModule,MatIcon,ButtonModule,TimelineModule]
+  standalone: true,
+  imports: [
+    MatButtonModule,
+    MatStepperModule,
+    MatIconModule,
+    ButtonModule,
+    TimelineModule,
+    ReactiveFormsModule
+  ]
 })
 export class ReviewJobComponent implements OnInit {
-  isEditMode: boolean = false
+  isEditMode: boolean = false;
+  postingDetails: any = {};
+  postingInfo: any;
+  isEditModeAbout: boolean = false;
+  fg: FormGroup;
+  edit: boolean = false;
 
-  constructor(private router:Router) { }
+  constructor(
+    private router: Router,
+    private authService: AuthService,
+    private reviewForm: ReviewJobFormGroupService
+  ) {}
 
-  ngOnInit() {
-  }
+  async ngOnInit() {
+    const docIdNew = localStorage.getItem('docidnew');
+    const docId = localStorage.getItem('docid');
+    this.fg = this.reviewForm.getFormGroup();
 
-  onClickEdit() {
-    this.isEditMode = true;
-  }
-
-  onClickCancel() {
-    this.isEditMode = false;
-  }
-
-  skills: { skill: string }[] = [
-    {
-      skill: "Design software proficiency"
-    },
-    {
-      skill: "Design principles mastery"
-    },
-    {
-      skill: "Communication, collaboration"
-    },
-    {
-      skill: "Adaptability, creativity"
+    if (docIdNew) {
+      this.postingDetails = await this.getUserDataFromFirestore('postingjob', docIdNew);
     }
-  ];
-
-  res: { resp: string }[] = [
-    {
-      resp: "Design software proficiency"
-    },
-    {
-      resp: "Design principles mastery"
-    },
-    {
-      resp: "Communication, collaboration"
-    },
-    {
-      resp: "Adaptability, creativity"
+    if (docId) {
+      this.postingInfo = await this.getUserDataFromFirestore('Users', docId);
     }
-  ];
+
+    this.patchForm();
+  }
+
   onClickSave() {
-      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
-
+    this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
   }
+
+  async getUserDataFromFirestore(collection: string, docId: string) {
+    try {
+      const db = getFirestore();
+      const docRef = doc(db, collection, docId);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        return docSnap.data();
+      } else {
+        console.error(`No document found with ID: ${docId}`);
+        return null;
+      }
+    } catch (error) {
+      console.error('Error retrieving user data from Firestore:', error);
+      return null;
+    }
+  }
+
+  getFormControl(key: string): FormControl {
+    return this.fg.controls[key] as FormControl;
+  }
+
+  onClickCancelAbout() {
+    this.isEditModeAbout = false;
+    this.edit = !this.edit;
+  }
+
+  toggleEdit() {
+    this.isEditModeAbout = true;
+    this.edit = !this.edit;
+  }
+
+  patchForm() {
+    if (this.postingDetails || this.postingInfo) {
+      const formValues = {
+        jobtitle: this.postingDetails?.jobtitle || this.fg.controls['jobtitle'].value || '',
+        desc: this.postingDetails?.describe?.jobdesc || this.fg.controls['desc'].value || '',
+        paymin: this.postingDetails?.compansation?.min || this.fg.controls['paymin'].value || '',
+        paymax: this.postingDetails?.compansation?.max || this.fg.controls['paymax'].value || '',
+        rate: this.postingDetails?.compansation?.rate?.value || this.fg.controls['rate'].value || '',
+        jobtype: this.postingDetails?.include?.time || this.fg.controls['jobtype'].value || '',
+        schedule: this.postingDetails?.schedule?.name || this.fg.controls['schedule'].value || '',
+        nbofposition: this.postingDetails?.nbofposition || this.fg.controls['nbofposition'].value || '',
+        skills: this.postingDetails?.describe?.skills || this.fg.controls['skills'].value || '',
+        language: this.postingDetails?.language || this.fg.controls['language'].value || '',
+        companyname: this.postingDetails?.companyname || this.fg.controls['companyname'].value || '',
+        country: this.postingInfo?.question?.aboutcompany?.jobLocation || this.fg.controls['country'].value || '',
+        rolelocation: this.postingDetails?.describe?.rolelocation || this.fg.controls['rolelocation'].value || '',
+        periodofexp: this.postingDetails?.periodofexp?.name || this.fg.controls['periodofexp'].value || '',
+        resp: this.postingDetails?.include?.responsibilities || this.fg.controls['resp'].value || '',
+        companySize:this.postingInfo.question.additionalinfo.companySize,
+      };
+      this.fg.patchValue(formValues);
+    }
+  }
+
+  async updateFormDataInFirestore(docIdNew: string, docId: string) {
+    try {
+      const db = getFirestore();
+
+      if (docIdNew) {
+        const docRef = doc(db, 'postingjob', docIdNew);
+        const currentData = (await getDoc(docRef)).data() || {};
+        const updateObject = {
+          ...currentData,
+          jobtitle: this.fg.controls['jobtitle'].value,
+          country: this.fg.controls['country'].value,
+          describe: {
+            ...currentData.describe,
+            jobdesc: this.fg.controls['desc'].value,
+            skills: this.fg.controls['skills'].value,
+            rolelocation: this.fg.controls['rolelocation'].value,
+          },
+          compansation: {
+            ...currentData.compansation,
+            min: this.fg.controls['paymin'].value,
+            max: this.fg.controls['paymax'].value,
+            rate: { value: this.fg.controls['rate'].value },
+          },
+          include: {
+            ...currentData.include,
+            time: this.fg.controls['jobtype'].value,
+            responsibilities: this.fg.controls['resp'].value
+          },
+          schedule: { name: this.fg.controls['schedule'].value },
+          nbofposition: this.fg.controls['nbofposition'].value,
+          language: this.fg.controls['language'].value,
+          companyname: this.fg.controls['companyname'].value,
+          periodofexp: { name: this.fg.controls['periodofexp'].value },
+        };
+        await updateDoc(docRef, updateObject);
+      }
+
+      if (docId) {
+        const docRef = doc(db, 'Users', docId);
+        const currentData = (await getDoc(docRef)).data() || {};
+        const updateObject = {
+          ...currentData,
+          question: {
+            ...currentData.question,
+            aboutcompany: {
+              ...currentData.question?.aboutcompany,
+              companyName: this.fg.controls['companyname'].value,
+            },
+            additionalinfo:{
+              ...currentData.question?.additionalinfo,
+              companySize:this.fg.controls['companySize'].value
+            }
+          }
+        };
+        await updateDoc(docRef, updateObject);
+      }
+
   
+      if (docIdNew) {
+        this.postingDetails = await this.getUserDataFromFirestore('postingjob', docIdNew);
+      }
+      if (docId) {
+        this.postingInfo = await this.getUserDataFromFirestore('Users', docId);
+      }
+
+      this.patchForm();
+    } catch (error) {
+      console.error('Error updating document in Firestore:', error);
+    }
   }
 
+  async onClickSavenew() {
+    try {
+      this.authService.setAuthStatus(true);
+      const docIdNew = localStorage.getItem('docidnew');
+      const docId = localStorage.getItem('docid');
+      await this.updateFormDataInFirestore(docIdNew, docId);
+      this.isEditModeAbout = false;
+      this.edit = !this.edit;
+    } catch (error) {
+      console.error('Error updating document in Firestore:', error);
+    }
+  }
+}
