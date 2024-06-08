@@ -46,15 +46,17 @@ export class AllJobsComponent implements OnInit {
         describe: {
         jobdesc:job.describe?.jobdesc
         },
-        compensation: {
+        compansation: {
           min: job.compansation?.min || '',
           max: job.compansation?.max || '',
-          rate: job.compansation?.rate?.value || ''
+          rate: job.compansation?.rate?.value || '',
+          single: job.compansation?.single || '',
         },
         numberOfPositions: job.nbofposition || '',
         periodOfExpire: job.periodofexp?.name || '',
         schedule: job.schedule?.name || '',
         userId: job.userId || '',
+        imageUrl:job.imageUrl  || ''
       }));
 
       this.filteredData = this.tableData;

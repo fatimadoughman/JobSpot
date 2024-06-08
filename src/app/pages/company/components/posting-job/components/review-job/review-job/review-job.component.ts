@@ -10,24 +10,28 @@ import { ButtonModule } from 'primeng/button';
 import { TimelineModule } from 'primeng/timeline';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { ReviewJobFormGroupService } from '../../../form-group/review-job-from-group.service';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
   selector: 'app-review-job',
   templateUrl: './review-job.component.html',
   styleUrls: ['./review-job.component.scss'],
   standalone: true,
+  providers: [MessageService],
   imports: [
     MatButtonModule,
     MatStepperModule,
     MatIconModule,
     ButtonModule,
     TimelineModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ToastModule
   ]
 })
 export class ReviewJobComponent implements OnInit {
   isEditMode: boolean = false;
-  isDirty: boolean = false; // To track if the form is dirty
+  isDirty: boolean = false;
   postingDetails: any = {};
   postingInfo: any;
   isEditModeAbout: boolean = false;
@@ -37,7 +41,8 @@ export class ReviewJobComponent implements OnInit {
   constructor(
     private router: Router,
     private authService: AuthService,
-    private reviewForm: ReviewJobFormGroupService
+    private reviewForm: ReviewJobFormGroupService,
+    private messageService: MessageService
   ) {}
 
   async ngOnInit() {
@@ -54,19 +59,23 @@ export class ReviewJobComponent implements OnInit {
 
     this.patchForm();
   }
-
   onClickSave() {
     if (this.isDirty) {
-      if (confirm('You have unsaved changes. Are you sure you want to save?')) {
-        this.saveChanges();
-      }
+
+      this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: 'You have unsaved information! ' });
+      setTimeout(() => {
+     }, 3000);
+   
+
     } else {
+      // If not in edit mode, simply navigate
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
     }
   }
 
+
   async saveChanges() {
-    // Save changes logic
+
     this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
   }
 
@@ -109,6 +118,7 @@ export class ReviewJobComponent implements OnInit {
         desc: this.postingDetails?.describe?.jobdesc || this.fg.controls['desc'].value || '',
         paymin: this.postingDetails?.compansation?.min || this.fg.controls['paymin'].value || '',
         paymax: this.postingDetails?.compansation?.max || this.fg.controls['paymax'].value || '',
+        paysingle: this.postingDetails?.compansation?.single|| this.fg.controls['paysingle'].value || '',
         rate: this.postingDetails?.compansation?.rate?.value || this.fg.controls['rate'].value || '',
         jobtype: this.postingDetails?.include?.time || this.fg.controls['jobtype'].value || '',
         schedule: this.postingDetails?.schedule?.name || this.fg.controls['schedule'].value || '',
@@ -147,6 +157,7 @@ export class ReviewJobComponent implements OnInit {
             ...currentData.compansation,
             min:          this.fg.controls['paymin'].value,
             max: this.fg.controls['paymax'].value,
+            single: this.fg.controls['paysingle'].value,
             rate: { value: this.fg.controls['rate'].value },
           },
           include: {

@@ -36,6 +36,7 @@ export interface ReviewJob {
   desc:string;
   paymin:string;
   paymax:string;
+  paysingle:string;
   rate:string;
   jobtype:string;
   skills:string;
