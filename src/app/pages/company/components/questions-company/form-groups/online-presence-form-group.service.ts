@@ -63,21 +63,25 @@ export class OnlinePresenceFormGroupService {
         }
 
         // Add logo URL to the "postingjob" collection
-        await this.addLogoToPostingJobCollection(uploadedLogo);
+        await this.addLogoToPostingJobCollection(uploadedLogo,uploadedImage);
     }
 
-    async addLogoToPostingJobCollection(uploadedLogo: File): Promise<void> {
+    async addLogoToPostingJobCollection(uploadedLogo: File,uploadedImage:File): Promise<void> {
       const db = getFirestore();
       const docId = localStorage.getItem('postingid');
       if (!docId) {
           throw new Error('Posting ID not found in localStorage');
       }
       const storageRefLogo = ref(this.storage, `images/${uploadedLogo.name}`);
+      const storageRefImage = ref(this.storage, `images/${uploadedImage.name}`);
       await uploadBytes(storageRefLogo, uploadedLogo);
+      await uploadBytes(storageRefLogo, uploadedImage);
       const logoUrl = await getDownloadURL(storageRefLogo);
+      const imageUrl = await getDownloadURL(storageRefImage);
       const postingJobDocRef = doc(db, 'postingjob', docId);
       const jobData = {
           logoUrl: logoUrl,
+          imageUrl:imageUrl,
           updatedAt: new Date(),
       };
       await setDoc(postingJobDocRef, jobData, { merge: true });

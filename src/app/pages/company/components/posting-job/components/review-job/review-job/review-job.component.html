@@ -40,7 +40,7 @@
               <p class="text-lg text-justify mb-4">{{postingDetails?.describe.jobdesc}}</p>}
            @if (edit) {
              <form [formGroup]="fg">
-              <textarea rows="6" (input)="onFormChange()" formControlName="desc" cols="65" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
+              <textarea rows="6" (input)="onFormChange()" formControlName="desc" cols="50" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
             </form>
              }
           </div>
@@ -53,16 +53,21 @@
           <div matStepContent class="ml-7" >
            <p class="text-lg font-medium">Pay</p>
            @if (!edit) { <div class="flex gap-2">
-            <p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span></p>
-             @if (postingDetails.compansation.single) {<span class="text-neutral-700" >   {{postingDetails.compansation.single}}</span> }
-              @else { <span class="text-neutral-700">   {{postingDetails.compansation.rate.name}}</span>} </div> }
+            @if (postingDetails.compansation?.min){
+            <p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span></p><span class="text-neutral-700">   {{postingDetails.compansation.rate.name}}</span>}
+             @if (postingDetails.compansation.single) {<span class="text-neutral-700" >$   {{postingDetails.compansation.single}}</span> }
+           </div>}
 
 
-         @if (edit) {  <form [formGroup]="fg" class="h-fit">
+         @if (edit && postingDetails.compansation?.min) {  <form [formGroup]="fg" class="h-fit">
          MIN <input formControlName="paymin"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
           MAX<input formControlName="paymax" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented mr-7 " />per-
           <input formControlName="rate" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
          </form>  }
+         @else if(edit && postingDetails.compansation?.single) {
+          <form [formGroup]="fg" class="h-fit">
+            <input formControlName="paysingle" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+          </form>  }
 
            <p class="text-lg font-medium mt-2">Job type</p>
            @if (!edit) {<p class="text-neutral-700">{{postingDetails.include.time}}</p>
@@ -179,6 +184,7 @@
     </div>
 
 
-    </div>
+    </div><p-toast position="bottom-center" key="bc"></p-toast>
   </div>
 </div>
+

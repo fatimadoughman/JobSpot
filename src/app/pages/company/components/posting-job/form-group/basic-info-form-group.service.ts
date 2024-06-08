@@ -47,11 +47,13 @@ export class BasicInfoFormGroupService {
         const postingJobDocSnapshot = await getDoc(postingJobDocRef);
         const postingJobData = postingJobDocSnapshot.data();
         const logoUrl = postingJobData.logoUrl;
+        const imageUrl = postingJobData.imageUrl;
 
         const docRef = await addDoc(collection(db, 'postingjob'), {
           userId: userId,
           postingid: postingId,
           logoUrl:logoUrl,
+          imageUrl:imageUrl,
           ...locationData
         });
         const newDocId = docRef.id;

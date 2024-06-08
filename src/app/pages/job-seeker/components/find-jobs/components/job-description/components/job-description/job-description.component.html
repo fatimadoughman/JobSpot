@@ -88,16 +88,17 @@
     </div>
     <div class="flex gap-5">
     <p class="text-neutral-700">Job Expired after</p>
-    <P>{{ jobDescription.periodOfExpire  }}weeks</P>
+    <P>{{ jobDescription.periodOfExpire  }}</P>
      </div>
     <mat-divider class="w-full"></mat-divider>
 
 
      <p class="font-bold text-2xl tracking-wide">Salary <span class="text-accent">$</span></p>
-     <div class="w-[10%] flex text-xl gap-2">
-      <p class="text-xl  catgreenbtn">Range:</p>
-      <p class="text-neutral-700">500$</p><span class="text-neutral-700">-</span>
-      <p class="text-neutral-700">1500$</p>
+     <div class="w-[13%] flex text-xl gap-2">
+
+      @if (jobDescription.compansation?.min){ <p class="text-xl  catgreenbtn">Range:</p><p class="text-neutral-700 flex w-full ">$<span>{{jobDescription.compansation?.min}}</span> -$<span>{{jobDescription.compansation?.max}}</span></p><span class="text-neutral-700">  {{jobDescription.compansation?.rate?.name}} </span>}
+      @if (jobDescription.compansation?.single) {  <p class="text-xl  catgreenbtn">Payment:</p><span class="text-neutral-700" >${{jobDescription.compansation.single}}</span> }
+
     </div>
      <div class=" w-[40%] text-xl flex gap-5">
         </div>
@@ -112,7 +113,7 @@
    <mat-divider class="w-full"></mat-divider>
        <p class="font-bold text-2xl tracking-wide ">Language</p>
       <div class="flex gap-2">
-      <button class="skillsbtn">English</button>
+      <button class="skillsbtn">{{jobDescription.language}}</button>
     </div>
     </div>
   </div>
@@ -126,19 +127,19 @@
       <div class=" items-center flex w-[90%] h-[40%]">
       <div class="flex flex-col w-[40%] h-[40%] gap-5 ">
           <div class="flex tracking-wider items-start gap-4 ">
-            <img src="assets\images\feature-logo-card\brandd.svg" class="w-[10%]">
+            <img src="{{jobDescription.logo}}" class="w-[10%]">
             <div class="flex flex-col ">
-              <p class="font-bold text-3xl ">Stripe</p>
-            <button (click)="toCompanyProfile()" class="text-accent font-medium text-lg flex gap-2 " > Read more about Stripe <span><mat-icon>arrow_forward</mat-icon></span></button>
+              <p class="font-bold text-3xl ">{{jobDescription.companyName}}</p>
+            <button (click)="toCompanyProfile()" class="text-accent font-medium text-lg flex gap-2 " > Read more about {{jobDescription.companyName}} <span><mat-icon>arrow_forward</mat-icon></span></button>
             </div>
           </div>
            <div class="text-neutral-700 text-base">
-            <p class=" text-justify">Stripe is a technology company that builds economic infrastructure for the internet. Businesses of every size—from new startups to public companies—use our software to accept payments and manage their businesses online.</p>
+            <p class=" text-justify">{{jobDescription.describe?.jobdesc}}</p>
            </div>
       </div>
       <div class="w-[15%] h-full"> </div>
       <div class="w-[40%] h-full flex ">
-        <img src="assets\images\svg-icons\businessimg.png">
+        <img src="{{jobDescription?.imageUrl}}">
       </div>
       </div>
       </div>
