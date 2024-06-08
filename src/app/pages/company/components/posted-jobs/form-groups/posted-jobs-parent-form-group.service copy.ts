@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { PostedJobsFormGroupService } from './posted-jobs-form-group.service';
 import { PostedJobs } from '../models/posted-jobs.model';
 import { FormArrayService } from '@root/shared/services/form-array.service';
@@ -18,7 +18,6 @@ export class PostedJobsParentFormGroupService {
 
     initialize(items: PostedJobs[]): void {
         this.fg = this.fb.group({
-            filterTable: new FormControl('Open and Paused'),
             items: this.fb.array([])
         });
         items?.forEach((page) => {

@@ -7,6 +7,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { DropdownModule } from 'primeng/dropdown';
 import { SearchBoxFormGroupService } from './form-groups/search-box-form-group.service';
 import { EventEmitter, Output } from '@angular/core';
+import { LocationDropdown } from './models/location-dropdown.enum';
 @Component({
   selector: 'app-search-box',
   standalone: true,
@@ -27,13 +28,14 @@ export class SearchBoxComponent extends BaseComponent implements OnInit {
 
 
   showErrorMessage = false;
-  locationOptions: { name: string }[] = [
-    { name: 'Beirut' },
-    { name: 'Saida' },
-    { name: 'Tyre' },
-    { name: 'Nabatieh' },
-    { name: 'Beirut, Ashrafiyeh' }
-  ];
+  // locationOptions: { name: string }[] = [
+  //   { name: 'Beirut' },
+  //   { name: 'Saida' },
+  //   { name: 'Tyre' },
+  //   { name: 'Nabatieh' },
+  //   { name: 'Beirut, Ashrafiyeh' }
+  // ];
+  locationOptions = LocationDropdown
   @Output() clearInput = new EventEmitter<void>();
   constructor(private searchBoxFormGroupService: SearchBoxFormGroupService,
     private cdr: ChangeDetectorRef) {

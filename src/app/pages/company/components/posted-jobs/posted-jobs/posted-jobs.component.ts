@@ -4,7 +4,7 @@ import { PostedJobs } from '../models/posted-jobs.model';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { DropdownModule } from 'primeng/dropdown';
-import { FormGroup, FormBuilder, FormArray, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormBuilder, FormArray, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { SelectButtonModule } from 'primeng/selectbutton';
 // import { PostedJobsParentFormGroupService } from '../form-groups/posted-jobs-parent-form-group.service';
 // import { FormArrayService } from '@root/shared/services/form-array.service';
@@ -20,7 +20,6 @@ import { PostedJobsFormGroupService } from '../form-groups/posted-jobs-form-grou
 })
 export class PostedJobsComponent implements OnInit {
   expandedRowIndex: number = -1;
-
   statusOptions: { name: string }[] = [
     { name: 'opened' },
     { name: 'paused' },
@@ -55,6 +54,7 @@ export class PostedJobsComponent implements OnInit {
     private postedJobsFormGroupService: PostedJobsFormGroupService
   ) {
     this.postedJobsForm = this.fb.group({
+      filterTable: new FormControl('Open and Paused'),
       postedJobs: this.fb.array([]) // Initialize the form array
     });
   }

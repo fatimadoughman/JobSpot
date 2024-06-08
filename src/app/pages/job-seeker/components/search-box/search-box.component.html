@@ -19,7 +19,7 @@
         <div class="items-center flex gap-3 w-full">
           <mat-icon> location_on</mat-icon>
               <form [formGroup]="fg" class="w-[90%]">
-                  <p-dropdown formControlName="location"  [options]="locationOptions" optionLabel="name" placeholder="Select a city" ></p-dropdown>
+                  <p-dropdown [filter]="true" filterBy="city" [showClear]="true" formControlName="location"  [options]="locationOptions" optionLabel="city" placeholder="Select a city" ></p-dropdown>
               </form>
         </div>
       </div>
