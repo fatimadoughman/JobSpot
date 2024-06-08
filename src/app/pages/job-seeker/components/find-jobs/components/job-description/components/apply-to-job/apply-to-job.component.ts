@@ -9,15 +9,19 @@ import { InputTextareaModule } from 'primeng/inputtextarea';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
-import { NgStyle } from '@angular/common';
+import { AsyncPipe, NgStyle } from '@angular/common';
 import { AuthService } from '@root/authentication/services/auth.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SpinnerService } from '@root/shared/services/spinner.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-apply-to-job',
   templateUrl: './apply-to-job.component.html',
   standalone:true,
   styleUrls: ['./apply-to-job.component.scss'],
-  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule, MatIconModule, NgStyle],
+  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule, MatIconModule, 
+    NgStyle, MatProgressSpinnerModule, AsyncPipe],
 
 })
 export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
@@ -29,9 +33,12 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   imageLink: string;
   fileUrl: any;
   showErrorMessage: boolean;
+  isSpinning$: Observable<boolean>;
 
   constructor (private applytojobgroupservice:ApllyToJobFormGroupService,
-    private dialog: MatDialog,private authservice:AuthService,
+    private dialog: MatDialog,
+    private authservice:AuthService,
+    private spinnerService: SpinnerService
    ) { super() }
 
   get fileExtensions() {
@@ -75,12 +82,16 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
 
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
         await this.applytojobgroupservice.addFormDataToFirestore(userData,this.uploadedFile);
         console.log('User data added to Firestore successfully');
         const value = false;
         this.closeApply.emit(value);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;
