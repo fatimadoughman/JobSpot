@@ -1,5 +1,5 @@
-import { FormGroup, FormBuilder, FormControl } from '@angular/forms';
 import { Injectable } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { PostedJobsFormGroupService } from './posted-jobs-form-group.service';
 import { PostedJobs } from '../models/posted-jobs.model';
 import { FormArrayService } from '@root/shared/services/form-array.service';
@@ -8,11 +8,12 @@ import { FormArrayService } from '@root/shared/services/form-array.service';
     providedIn: 'root',
 })
 export class PostedJobsParentFormGroupService {
-    declare protected fg: FormGroup;
+    private fg: FormGroup;
 
-    constructor(public fb: FormBuilder,
+    constructor(
+        public fb: FormBuilder,
         private postedJobsFormGroupService: PostedJobsFormGroupService,
-        private formArrayService: FormArrayService,
+        private formArrayService: FormArrayService
     ) {}
 
     initialize(items: PostedJobs[]): void {
@@ -26,7 +27,7 @@ export class PostedJobsParentFormGroupService {
     }
 
     getValue(): PostedJobs[] {
-        const data: PostedJobs[] = []
+        const data: PostedJobs[] = [];
         this.formArrayService.getFormArrayItems('items', this.fg).controls.forEach((item: FormGroup) => {
             data.push(this.postedJobsFormGroupService.getValueFromFormGroup(item));
         });

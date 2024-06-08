@@ -30,7 +30,7 @@
 
          @if (edit) {  <form [formGroup]="fg" class="h-fit">
 
-           <input formControlName="jobtitle" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+           <input formControlName="jobtitle"  (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
          </form>  }</span>
         </ng-template>
 
@@ -40,7 +40,7 @@
               <p class="text-lg text-justify mb-4">{{postingDetails?.describe.jobdesc}}</p>}
            @if (edit) {
              <form [formGroup]="fg">
-              <textarea rows="6" formControlName="desc" cols="65" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
+              <textarea rows="6" (input)="onFormChange()" formControlName="desc" cols="65" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
             </form>
              }
           </div>
@@ -52,12 +52,15 @@
              <p class="text-lg font-semibold  tracking-wider">Job details</p></span></ng-template>
           <div matStepContent class="ml-7" >
            <p class="text-lg font-medium">Pay</p>
-           @if (!edit) {<p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span>  <span> {{postingDetails.compansation.rate.value}}</span></p>
-            }
+           @if (!edit) { <div class="flex gap-2">
+            <p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span></p>
+             @if (postingDetails.compansation.single) {<span class="text-neutral-700" >   {{postingDetails.compansation.single}}</span> }
+              @else { <span class="text-neutral-700">   {{postingDetails.compansation.rate.name}}</span>} </div> }
+
 
          @if (edit) {  <form [formGroup]="fg" class="h-fit">
-         MIN <input formControlName="paymin" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
-          MAX<input formControlName="paymax" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented mr-7 " />per-
+         MIN <input formControlName="paymin"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+          MAX<input formControlName="paymax" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented mr-7 " />per-
           <input formControlName="rate" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
          </form>  }
 
@@ -66,7 +69,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="jobtype" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="jobtype" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
            <p class="text-lg font-medium mt-2">Schedule</p>
@@ -74,7 +77,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="schedule" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="schedule" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 
@@ -83,7 +86,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="nbofposition"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="nbofposition" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 
@@ -93,7 +96,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="skills" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="skills" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
            </div>
@@ -108,8 +111,8 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="country" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-            <input formControlName="language" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="country"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="language" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 
@@ -118,7 +121,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="periodofexp" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="periodofexp"(input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 
@@ -128,7 +131,7 @@
             }
            @if (edit) {
              <form [formGroup]="fg">
-              <input formControlName="resp" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              <input formControlName="resp" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
             </form>
              }
 
@@ -143,7 +146,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="companyname" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="companyname"(input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 
@@ -152,7 +155,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="rolelocation" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="rolelocation" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 
@@ -162,7 +165,7 @@
           }
          @if (edit) {
            <form [formGroup]="fg">
-            <input formControlName="companySize" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+            <input formControlName="companySize" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
           </form>
            }
 

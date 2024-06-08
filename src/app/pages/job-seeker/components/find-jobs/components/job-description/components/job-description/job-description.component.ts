@@ -6,8 +6,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { CompanyProfileComponent } from '@root/pages/job-seeker/components/browse-companies/components/company profile/company-profile/company-profile.component';
-import { Router } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { ApllyToJobFormGroupService } from '../../form-groups/apply-to-job-form-group.service';
 
 
 
@@ -20,11 +21,13 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
 })
 export class JobDescriptionComponent implements OnInit {
   company:boolean=true
-  constructor(private router: Router) { }
+  jobDescription: any;
+  userId: string | null = null;
+  constructor(private router: Router,private apply:ApllyToJobFormGroupService,private route: ActivatedRoute) { }
 
   visible: boolean = false;
   applybtn(){
-
+    this.jobDescription = this.apply.fetchJobDescriptionFromFirestore(this.userId)
       this.visible = true;
   }
 
@@ -33,6 +36,17 @@ export class JobDescriptionComponent implements OnInit {
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
+        this.route.paramMap.subscribe((params: ParamMap) => {
+          const jobData = params.get('data');
+          console.log(jobData);
+
+              this.jobDescription = JSON.parse(jobData);
+             console.log(this.jobDescription)
+
+          // Now you can use jobId to fetch data or perform other operations
+        });
+
+
   }
 
   onValueChange(value: boolean) {

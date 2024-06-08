@@ -1,11 +1,11 @@
 <div class="h-fit w-full">
   <div class="flex items-center w-full h-[290px] justify-center bg-neutral-400 ">
   <div class=" w-[90%] h-[40%] bg-white items-center flex p-16 jobbox gap-6">
-    <img id="job-description" src="assets\images\feature-logo-card\canva.svg" class="w-[7%]">
+    <img id="job-description" src= "{{jobDescription.logo}}"class="w-[7%]">
     <div class="flex gap-4 w-[50%]" >
       <div class="flex flex-col gap-3 items-start justify-center">
-      <p class="font-semibold text-3xl tracking-wide">Social Media Assistant</p>
-      <p class="text-neutral-700 tracking-wider text-xl ">Canva &bull; location &bull;Full-time</p>
+      <p class="font-semibold text-3xl tracking-wide">{{jobDescription.jobTitle}}</p>
+      <p class="text-neutral-700 tracking-wider text-xl ">{{jobDescription.companyName}} &bull; {{jobDescription.country}} &bull;{{jobDescription.jobType}}</p>
     </div>
     </div>
     <div class="items-center flex justify-end w-[50%] h-full gap-4">
@@ -23,7 +23,7 @@
   <div class=" flex gap-11 w-[70%] h-full flex-col">
     <div class=" gap-4 w-[75%] flex  flex-col">
     <p class="font-bold text-2xl tracking-wide">Description</p>
-    <p class="text-neutral-700 text-lg text-justify">Stripe is looking for Social Media Marketing expert to help manage our online networks. You will be responsible for monitoring our social media channels, creating content, finding effective ways to engage the community and incentivize others to engage on our channels.</p>
+    <p class="text-neutral-700 text-lg text-justify">{{jobDescription.describe?.jobdesc}}</p>
      </div>
      <div class=" gap-4 w-[70%] flex  flex-col">
       <p class="font-bold text-2xl tracking-wide">Responsibilities</p>
@@ -68,27 +68,27 @@
     <p class="font-bold text-2xl tracking-wide">About this role</p>
     <div class="flex gap-8">
     <p class="text-neutral-700">Location</p>
-    <p>Beirut ,Jounieh</p>
+    <p>{{jobDescription.country}}</p>
     </div>
     <div class="flex gap-8">
     <p class="text-neutral-700">Job Type</p>
-    <P>Full Time</P>
+    <P>{{jobDescription.jobType}}</P>
     </div>
     <div class="flex gap-5">
     <p class="text-neutral-700">Role location</p>
-    <P>Remote</P>
+    <P>{{jobDescription.location}}</P>
     </div>
     <div class="flex gap-5">
     <p class="text-neutral-700">Schedule</p>
-    <P>Monday To Friday</P>
+    <P>{{jobDescription.schedule}}</P>
     </div>
     <div class="flex gap-5">
     <p class="text-neutral-700">Current Openings</p>
-    <P>2<span>  Positions</span></P>
+    <P>{{jobDescription.numberOfPositions}}<span>  Positions</span></P>
     </div>
     <div class="flex gap-5">
     <p class="text-neutral-700">Job Expired after</p>
-    <P>2 weeks</P>
+    <P>{{ jobDescription.periodOfExpire  }}weeks</P>
      </div>
     <mat-divider class="w-full"></mat-divider>
 

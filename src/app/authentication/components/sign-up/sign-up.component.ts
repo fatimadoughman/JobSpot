@@ -139,6 +139,7 @@ async onSubmitted() {
               userName: this.fg.get('fullName').value,
               createdAt: new Date().toISOString(),
               postingid: postingCustomDocId,
+              
             };
             await setDoc(postingDocRef, postingJobData);
             localStorage.setItem('postingid', postingCustomDocId);

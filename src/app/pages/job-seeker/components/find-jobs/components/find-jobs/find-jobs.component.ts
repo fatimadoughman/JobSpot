@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { SearchBoxComponent } from '../../../search-box/search-box.component';
 import { RouterOutlet } from '@angular/router';
 import { AllJobsComponent } from '../all-jobs/all-jobs.component';
@@ -16,19 +16,40 @@ import { AuthService } from '@root/authentication/services/auth.service';
 })
 export class FindJobsComponent {
 
-  titlefindjob:string="dream job"
-  descrfind:string="Find your next career at companies like HubSpot, Nike, and Dropbox"
-  examplefind:string="Popular: UI Designer, UX Researcher, Android, Admin"
-  placeholderfind:string="Job title or keyword"
-  widthfind:number=280
+
+  titlefindjob: string = "dream job";
+  descrfind: string = "Find your next career at companies like HubSpot, Nike, and Dropbox";
+  examplefind: string = "Popular: UI Designer, UX Researcher, Android, Admin";
+  placeholderfind: string = "Job title or keyword";
+  widthfind: number = 280;
   fg: FormGroup;
 
-  ngOnInit() { this.authservice.checkAuthOnInit()
-    const targetElement = document.getElementById('find-jobs')
-      if (targetElement) {
-        targetElement.scrollIntoView({ block: "end" });
-      }
-      this.fg = this.searchBoxFormGroupService.getFormGroup();
+  @ViewChild(AllJobsComponent) allJobsComponent: AllJobsComponent;
+
+  constructor(
+    private searchBoxFormGroupService: SearchBoxFormGroupService,
+    private authservice: AuthService
+  ) {}
+
+  ngOnInit() {
+    this.authservice.checkAuthOnInit();
+    const targetElement = document.getElementById('find-jobs');
+    if (targetElement) {
+      targetElement.scrollIntoView({ block: "end" });
+    }
+    this.fg = this.searchBoxFormGroupService.getFormGroup();
   }
-  constructor(private searchBoxFormGroupService:SearchBoxFormGroupService,private authservice:AuthService){}
+
+  onSearch(event: { jobTitle: string, location: string }) {
+    this.allJobsComponent.filterJobs(event);
+  }
+
+  onClearInput() {
+    console.log("Input cleared!");
+    this.displayAllJobs();
+  }
+
+  displayAllJobs() {
+    this.allJobsComponent.fetchJobs();
+  }
 }

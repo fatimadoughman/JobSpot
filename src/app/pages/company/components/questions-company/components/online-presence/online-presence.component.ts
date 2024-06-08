@@ -111,6 +111,7 @@ export class OnlinePresenceComponent extends BaseComponent implements OnInit {
         this.isSpinning$ = this.spinnerService.getSpinner();
         const userData = this.fg.value;
         await this.onlinePresenceFormGroupService.addFormDataToFirestore(userData, this.uploadedLogo, this.uploadedImage);
+        await this.onlinePresenceFormGroupService.addLogoToPostingJobCollection( this.uploadedLogo);
         this.router.navigate([`${ApplicationRoutes.PayAndBenefits}`]);
         this.spinnerService.stopSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();

@@ -22,7 +22,7 @@
     <ng-template pTemplate="body" let-item let-expanded="expanded" let-editing="editing">
         <tr class="px-4">
           <td>
-            <button type="button" pButton pRipple [pRowToggler]="item" (click)="expandRow(item.id)" class="p-button-text p-button-rounded p-button-plain">
+            <button type="button" pButton pRipple [pRowToggler]="item" (click)="expandRow(item)" class="p-button-text p-button-rounded p-button-plain">
                 <span class="material-icons expand-icon text-accent">
                     {{expanded?'remove_circle':'add_circle'}}
                 </span>
@@ -33,10 +33,10 @@
                 {{item[column.key]}}
             </td> }
           <td class="cursor-pointer flex justify-center">
-            <ng-container [formGroup]="getStatusFg(item.id)">
+            <ng-container [formGroup]="getStatusFg(tableData.indexOf(item))">
               <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="opened" class="border rounded-lg"></p-dropdown>
             </ng-container>
-          </td> 
+          </td>
         </tr>
     </ng-template>
     <ng-template pTemplate="rowexpansion" let-item>
@@ -45,12 +45,13 @@
               <div class="w-full gap-20 flex rounded-md bg-[#e6e6e6] py-5 px-10">
                 <p class="text-sm text-justify text-[#535353] w-1/2">
                   <span class="text-base font-semibold tracking-wider text-accent">Description:</span>
-                  {{ item.description }}
+                  {{ item.describe}}
                 </p>
                 <div class="w-1/2 h-full flex flex-col justify-start gap-5">
                   <p class="text-sm text-justify text-[#535353]">
                     <span class="text-base font-semibold tracking-wider text-accent">Salary:</span>
-                    {{ item.salary }}
+                   @if (item.typeofpay=='single') { {{ item.single }}
+                   }@else { {{ item.min }} to {{item.max}} }
                   </p>
                   <p class="text-sm text-justify text-[#535353]">
                     <span class="text-base font-semibold tracking-wider text-accent">Role:</span>

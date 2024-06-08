@@ -4,28 +4,28 @@
       <p class="text-neutral-700 text-sm tracking-wider">Based on your profile, company preferences, and recent activity</p>
   </div>
   <div class="parent w-[75%] grid-cols-3 grid-rows-2">
-    @for(card of cardbrowse.slice(currentIndex, currentIndex + slotsToShow); track card){
+    @for(card of filteredCompanies.slice(currentIndex, currentIndex + slotsToShow); track card){
       <button type="button" mat-button (click)="openCompanyProfile()">
-      <app-cardfeature class="h-full w-full" [recommended]="true" [icon]="card.icon" [title]="card.title" [description]="card.description"  [buttons]="card.buttons">
-      </app-cardfeature>
-    </button>}
+        <app-cardfeature class="h-full w-full mall-image " [recommended]="true" [icon]="card.icon" [title]="card.title" [description]="card.description" [buttons]="card.buttons"></app-cardfeature>
+        <!-- <button class="fulltime"> <p>{{ card.jobCount }}Jobs</p></button> -->
+      </button>}
   </div>
   <div class="card flex justify-center w-[75%] py-7">
     <div class="flex gap-12">
       <!-- First button -->
-      <button (click)="updateVisibleCardBrowse('first')"  [disabled]="isFirstButtonDisabled">
+      <button (click)="updateVisiblefilteredCompanies('first')"  [disabled]="isFirstButtonDisabled">
           <i class="pi pi-angle-double-left" [ngClass]="{'text-neutral-300' : isFirstButtonDisabled}"></i>
       </button>
       <!-- Next button -->
-      <button (click)="updateVisibleCardBrowse('previous')"  [disabled]="isPreviousButtonDisabled">
+      <button (click)="updateVisiblefilteredCompanies('previous')"  [disabled]="isPreviousButtonDisabled">
           <i class="pi pi-angle-left" [ngClass]="{'text-neutral-300' : isPreviousButtonDisabled}"></i>
       </button>
       <!-- Previous button -->
-      <button (click)="updateVisibleCardBrowse('next')" [disabled]="isNextButtonDisabled">
+      <button (click)="updateVisiblefilteredCompanies('next')" [disabled]="isNextButtonDisabled">
           <i class="pi pi-angle-right" [ngClass]="{'text-neutral-300' : isNextButtonDisabled}"></i>
       </button>
       <!-- Last button -->
-      <button (click)="updateVisibleCardBrowse('last')"  [disabled]="isLastButtonDisabled">
+      <button (click)="updateVisiblefilteredCompanies('last')"  [disabled]="isLastButtonDisabled">
         <i class="pi pi-angle-double-right" [ngClass]="{'text-neutral-300' : isLastButtonDisabled}"></i>
     </button>
   </div>
