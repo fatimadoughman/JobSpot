@@ -32,12 +32,13 @@
                     What benefits does {{ companyName$ | async }} afford to its employees? <span class="text-sm text-neutral-700">*</span>
                 </p>
                 <form [formGroup]="fg" class="flex flex-col justify-start items-start gap-2 h-full w-[70%]">
+                  <div formArrayName="benefits">
                     @for (benefit of benefitOptions; track benefit) {
                         <div class="flex items-center gap-1">
                             <p-checkbox formControlName="benefits" value="{{benefit.value}}" inputId="benefit"></p-checkbox>
                             <label for="benefit" class="text-sm text-neutral-700 font-light">{{ benefit.label }}</label>
                         </div>
-                    }
+                    }</div>
                     <div class="flex items-center gap-1">
                         <p-checkbox (onChange)="handleCheckboxChange($event)" value="Others" inputId="benefit"></p-checkbox>
                         <label for="benefit" class="text-sm text-neutral-700 font-light">Others</label>

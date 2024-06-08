@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { BasicInfo } from '../models/posting-job-model';
-import { getFirestore, addDoc,collection,} from 'firebase/firestore';
+import { getFirestore, addDoc,collection, doc, getDoc,} from 'firebase/firestore';
 
 
 @Injectable({
@@ -43,10 +43,15 @@ export class BasicInfoFormGroupService {
         if (!postingId || !userId) {
           console.error('Posting ID or User ID not found in local storage.');
           return;
-        }
+        }  const postingJobDocRef = doc(db, 'postingjob', postingId);
+        const postingJobDocSnapshot = await getDoc(postingJobDocRef);
+        const postingJobData = postingJobDocSnapshot.data();
+        const logoUrl = postingJobData.logoUrl;
+
         const docRef = await addDoc(collection(db, 'postingjob'), {
           userId: userId,
           postingid: postingId,
+          logoUrl:logoUrl,
           ...locationData
         });
         const newDocId = docRef.id;

@@ -4,10 +4,11 @@ import { PostedJobs } from '../models/posted-jobs.model';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { DropdownModule } from 'primeng/dropdown';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormBuilder, FormArray, ReactiveFormsModule } from '@angular/forms';
 import { SelectButtonModule } from 'primeng/selectbutton';
-import { PostedJobsParentFormGroupService } from '../form-groups/posted-jobs-parent-form-group.service copy';
-import { FormArrayService } from '@root/shared/services/form-array.service';
+// import { PostedJobsParentFormGroupService } from '../form-groups/posted-jobs-parent-form-group.service';
+// import { FormArrayService } from '@root/shared/services/form-array.service';
+import { PostedJobsFormGroupService } from '../form-groups/posted-jobs-form-group.service';
 
 
 @Component({
@@ -19,9 +20,10 @@ import { FormArrayService } from '@root/shared/services/form-array.service';
 })
 export class PostedJobsComponent implements OnInit {
   expandedRowIndex: number = -1;
-  statusOptions: {name: string}[] = [
+
+  statusOptions: { name: string }[] = [
     { name: 'opened' },
-    { name: 'paused'},
+    { name: 'paused' },
     { name: 'closed' },
   ];
   stateOptions: any[] = [
@@ -31,121 +33,108 @@ export class PostedJobsComponent implements OnInit {
   totalCount: number;
   pageSize = 5;
   pageIndex = 0;
-  tableColumns: {
-    displayName: string;
-    key: string;
-  }[] = [
-      {
-        displayName: 'Job Title',
-        key: 'JobTitle',
-      }, {
-        displayName: 'Job Type',
-        key: 'JobType',
-      }, {
-        displayName: 'Candidates',
-        key: 'candidates',
-      }, {
-        displayName: 'Expiry Date',
-        key: 'expiryDate',
-      },
-    ];
-    
-    // tableData: PostedJobs[] = []
-    tableData: PostedJobs[] = [
-      {
-        id: 0,
-        JobTitle: 'Designer',
-        JobType: 'part-time',
-        candidates: 5,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-      {
-        id: 1,
-        JobTitle: 'Developer',
-        JobType: 'part-time',
-        candidates: 15,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-      {
-        id: 2,
-        JobTitle: 'Cheff',
-        JobType: 'part-time',
-        candidates: 6,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-      {
-        id: 3,
-        JobTitle: 'Driver',
-        JobType: 'part-time',
-        candidates: 8,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-      {
-        id: 4,
-        JobTitle: 'Software Engineer',
-        JobType: 'part-time',
-        candidates: 3,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-      {
-        id: 5,
-        JobTitle: 'Teacher',
-        JobType: 'part-time',
-        candidates: 5,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-      {
-        id: 6,
-        JobTitle: 'Doctor',
-        JobType: 'part-time',
-        candidates: 5,
-        expiryDate: '10/5/2024',
-        description: 'Graphic Designer needed for creating visually engaging graphics across digital and print media, requiring proficiency in Adobe Creative Suite and offering remote flexibility with competitive compensation.',
-        salary: '$50,000 - $70,000 per year',
-        role: 'Remote (US)'
-      },
-    ]
+  tableColumns: { displayName: string; key: string; }[] = [
+    { displayName: 'Job Title', key: 'jobtitle' },
+    { displayName: 'Job Type', key: 'jobType' },
+    { displayName: 'Candidates', key: 'numberOfCandidates' },
+    { displayName: 'Expiry Date', key: 'periodofexp' },
+];
 
-  constructor(private cdr: ChangeDetectorRef,
+
+
+
+  tableData: PostedJobs[] = [];
+  postedJobsForm: FormGroup;
+
+  constructor(
+    private cdr: ChangeDetectorRef,
     private router: Router,
-    private postedJobsParentFormGroupService: PostedJobsParentFormGroupService,
-    private formArrayService: FormArrayService
-  ) { }
-
-  get fg(): FormGroup {
-    return this.postedJobsParentFormGroupService.getFormGroup();
+    private fb: FormBuilder,
+    // private postedJobsParentFormGroupService: PostedJobsParentFormGroupService,
+    // private formArrayService: FormArrayService,
+    private postedJobsFormGroupService: PostedJobsFormGroupService
+  ) {
+    this.postedJobsForm = this.fb.group({
+      postedJobs: this.fb.array([]) // Initialize the form array
+    });
   }
 
-  get items() {
-    return this.formArrayService.getFormArrayItems('items', this.fg);
+  get fg(): FormGroup {
+    return this.postedJobsForm;
+  }
+
+  get items(): FormArray {
+    return this.postedJobsForm.get('postedJobs') as FormArray;
   }
 
   ngOnInit() {
-    this.postedJobsParentFormGroupService.initialize(this.tableData);
-    this.cdr.detectChanges();
-    this.totalCount = this.tableData.length;
-  }
+    this.postedJobsFormGroupService.getAllPostedJobsFromFirestore('postingjob')
+        .then((data: PostedJobs[]) => {
+            this.tableData = data;
+            this.initializeForm(data);
+            this.totalCount = this.tableData.length;
+            this.cdr.detectChanges();
+        })
+        .catch((error: any) => {
+            console.error('Error fetching posted jobs data:', error);
+        });
+}
 
-  getStatusFg(index: number) {
-    return this.items.controls[index] as FormGroup;
+initializeForm(jobs: PostedJobs[]) {
+  const jobsArray = this.items;
+  jobs.forEach(job => {
+      jobsArray.push(this.createJobFormGroup(job));
+  });
+  console.log('Form initialized with jobs:', this.postedJobsForm.value);
+}
+
+createJobFormGroup(job:PostedJobs): FormGroup {
+  const group = this.fb.group({
+      // id: [job.userId],
+      jobtitle: [job.jobtitle],
+      companyname: [job.companyname],
+      country: [job.country],
+      language: [job.language],
+      nbofposition: [job.nbofposition],
+      userId: [job.userId],
+      postingid: [job.postingid],
+      compensation: this.fb.group({
+          max: [job.compansation?.max],
+          min: [job.compansation?.min],
+          rate: this.fb.group({
+              value: [job.compansation?.rate?.value],
+          }),
+          single: [job.compansation?.single],
+          typeofpay: this.fb.group({
+              name: [job.compansation?.typeofpay?.name],
+              value: [job.compansation?.typeofpay?.value],
+          }),
+      }),
+      describe: this.fb.group({
+          jobdesc: [job.describe?.jobdesc],
+          rolelocation: [job.describe?.rolelocation],
+          skills: [job.describe?.skills],
+      }),
+      include:
+      this.fb.group({
+          // responsibilities: [job.include?.responsibilities],
+          time: [job.include?.time],
+
+      }),
+      periodofexp: this.fb.group({
+          name: [job.periodofexp?.name],
+      }),
+      schedule: this.fb.group({
+          name: [job.schedule?.name],
+      }),
+  });
+  console.log('Created form group for job:', group.value);
+  return group;
+}
+
+
+  getStatusFg(index: number): FormGroup {
+    return this.items.at(index) as FormGroup;
   }
 
   openPostJob() {
@@ -154,6 +143,6 @@ export class PostedJobsComponent implements OnInit {
 
   expandRow(index: number) {
     this.expandedRowIndex = this.expandedRowIndex === index ? -1 : index;
-  }
-  
+}
+
 }

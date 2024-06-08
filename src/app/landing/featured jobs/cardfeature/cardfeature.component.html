@@ -1,11 +1,16 @@
 
 <div [ngClass]="{'gap-3 px-7': !recommended}" class="featuredcard w-fit h-fit flex flex-col justify-start items-start px-6 py-5 gap-2">
   <div class="h-[25%] w-full flex items-center justify-between">
-    <img class="h-full" src="{{ icon }}">
+     @if(!recommended){
+<img class="h-full " src="{{ icon }}">
+     }@else{
+      <img class="h-20 w-20" src="{{ icon }}">
+     }
     @if (!recommended) {
       <button class="fulltime" (click)="navigateToSignUp()">Full Time</button>}
     @else {
-      <button class="fulltime">3 Jobs</button>
+
+      <button class="fulltime"> <p>  {{ jobsCountMap.get(jobsCountMap.keys().next().value) }} Jobs</p></button>
     }
   </div>
   <div class="flex-col flex justify-start items-start">

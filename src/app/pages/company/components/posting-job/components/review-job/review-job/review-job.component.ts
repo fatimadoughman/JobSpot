@@ -27,6 +27,7 @@ import { ReviewJobFormGroupService } from '../../../form-group/review-job-from-g
 })
 export class ReviewJobComponent implements OnInit {
   isEditMode: boolean = false;
+  isDirty: boolean = false; // To track if the form is dirty
   postingDetails: any = {};
   postingInfo: any;
   isEditModeAbout: boolean = false;
@@ -55,6 +56,17 @@ export class ReviewJobComponent implements OnInit {
   }
 
   onClickSave() {
+    if (this.isDirty) {
+      if (confirm('You have unsaved changes. Are you sure you want to save?')) {
+        this.saveChanges();
+      }
+    } else {
+      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+    }
+  }
+
+  async saveChanges() {
+    // Save changes logic
     this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
   }
 
@@ -87,6 +99,7 @@ export class ReviewJobComponent implements OnInit {
   toggleEdit() {
     this.isEditModeAbout = true;
     this.edit = !this.edit;
+    this.isEditMode = true;  // Set isEditMode to true when entering edit mode
   }
 
   patchForm() {
@@ -107,7 +120,7 @@ export class ReviewJobComponent implements OnInit {
         rolelocation: this.postingDetails?.describe?.rolelocation || this.fg.controls['rolelocation'].value || '',
         periodofexp: this.postingDetails?.periodofexp?.name || this.fg.controls['periodofexp'].value || '',
         resp: this.postingDetails?.include?.responsibilities || this.fg.controls['resp'].value || '',
-        companySize:this.postingInfo.question.additionalinfo.companySize,
+        companySize: this.postingInfo?.question?.additionalinfo?.companySize || this.fg.controls['companySize'].value || ''
       };
       this.fg.patchValue(formValues);
     }
@@ -132,7 +145,7 @@ export class ReviewJobComponent implements OnInit {
           },
           compansation: {
             ...currentData.compansation,
-            min: this.fg.controls['paymin'].value,
+            min:          this.fg.controls['paymin'].value,
             max: this.fg.controls['paymax'].value,
             rate: { value: this.fg.controls['rate'].value },
           },
@@ -161,16 +174,15 @@ export class ReviewJobComponent implements OnInit {
               ...currentData.question?.aboutcompany,
               companyName: this.fg.controls['companyname'].value,
             },
-            additionalinfo:{
+            additionalinfo: {
               ...currentData.question?.additionalinfo,
-              companySize:this.fg.controls['companySize'].value
+              companySize: this.fg.controls['companySize'].value
             }
           }
         };
         await updateDoc(docRef, updateObject);
       }
 
-  
       if (docIdNew) {
         this.postingDetails = await this.getUserDataFromFirestore('postingjob', docIdNew);
       }
@@ -178,7 +190,7 @@ export class ReviewJobComponent implements OnInit {
         this.postingInfo = await this.getUserDataFromFirestore('Users', docId);
       }
 
-      this.patchForm();
+      this.isDirty = false; // Reset dirty flag after saving changes
     } catch (error) {
       console.error('Error updating document in Firestore:', error);
     }
@@ -196,4 +208,10 @@ export class ReviewJobComponent implements OnInit {
       console.error('Error updating document in Firestore:', error);
     }
   }
+
+  // Function to set isDirty flag when form value changes
+  onFormChange() {
+    this.isDirty = true;
+  }
 }
+

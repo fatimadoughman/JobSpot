@@ -12,6 +12,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 
+
 @Component({
   selector: 'app-basic-info',
   templateUrl: './basic-info.component.html',
@@ -103,6 +104,7 @@ export class BasicInfoComponent implements OnInit {
         this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
+
         await this.basicinfoformgroupservice.addFormDataToFirestore(userData);
         console.log('User data added to Firestore successfully');
         this.router.navigate([ApplicationRoutes.DescribeJob]);
@@ -151,7 +153,7 @@ export class BasicInfoComponent implements OnInit {
             ...existingData.question,
             language: languageValue || existingData.question.language,
             aboutcompany: {
-              ...existingData.question.aboutcompany, 
+              ...existingData.question.aboutcompany,
               jobLocation: countryValue || existingData.question.aboutcompany.jobLocation,
               companyName: companynameValue || existingData.question.aboutcompany.companyName,
             }

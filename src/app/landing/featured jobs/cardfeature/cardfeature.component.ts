@@ -20,9 +20,17 @@ export class CardfeatureComponent {
   @Input() recommended:boolean = false;
 
   constructor(private router: Router) { }
-  
+
   navigateToSignUp(){
     this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
+  jobsCountMap: Map<string, number> = new Map();
+
+
+
+  ngOnInit(): void {
+
+  }
+
 
 }

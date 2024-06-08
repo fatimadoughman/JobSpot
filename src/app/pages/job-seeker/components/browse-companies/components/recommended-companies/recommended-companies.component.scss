@@ -2,9 +2,11 @@
 
     .parent{
         display: grid;
-        // grid-template-columns: repeat(3, 1fr);
-        // grid-column-gap: 20px;
         grid-row-gap: 20px;
-  
+
+    }
+    .mall-image{
+      max-width: 10px !important;
+      max-height: 100px;
     }
 }

@@ -8,7 +8,7 @@ export interface AboutCompany {
 export interface PayAndBenefits {
     minPay: string;
     paymentUnit: string;
-    benefits: string;
+    benefits: string[];
 }
 
 export interface OnlinePresence {

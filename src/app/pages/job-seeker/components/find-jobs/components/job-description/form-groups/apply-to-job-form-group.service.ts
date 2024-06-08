@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ApplyToJob } from '../models/apply.model';
-import { getFirestore, addDoc, collection } from 'firebase/firestore';
+import { getFirestore, addDoc, collection, getDoc, doc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
 @Injectable({
   providedIn: 'root'
@@ -69,5 +69,26 @@ async addFormDataToFirestore(locationData: any,uploadedCV: File): Promise<any>{
   }
 
 }
+
+
+
+
+async fetchJobDescriptionFromFirestore(uersId: string): Promise<string> {
+  const db = getFirestore();
+  try {
+    const jobDoc = await getDoc(doc(db, 'postingjobs', uersId));
+    if (jobDoc.exists()) {
+      return jobDoc.data().describe?.jobdesc || '';
+
+    } else {
+      return '';
+    }
+  } catch (error) {
+    console.error('Error fetching job description:', error);
+    return '';
+  }
+}
+
+
 }
 

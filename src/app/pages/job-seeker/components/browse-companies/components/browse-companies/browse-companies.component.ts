@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { SearchBoxComponent } from '../../../search-box/search-box.component';
 import { RecommendedCompaniesComponent } from '../recommended-companies/recommended-companies.component';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
@@ -14,13 +14,14 @@ import { SearchBoxFormGroupService } from '../../../search-box/form-groups/searc
   templateUrl: './browse-companies.component.html',
   styleUrl: './browse-companies.component.scss'
 })
+
 export class BrowseCompaniesComponent {
 titlebrowse:string="dream company"
 describbrowse:string="Find and explore the dream companies where you envision your future career path unfolding."
 examplebrowse:string="Popular : Twitter, Microsoft, Apple, Facebook"
 placeholderbrowse:string="Company name or keyword"
 fg: FormGroup;
-
+@ViewChild(RecommendedCompaniesComponent) recommendedComponent: RecommendedCompaniesComponent;
 ngOnInit() {
   const targetElement = document.getElementById('browse-companies')
     if (targetElement) {
@@ -28,5 +29,20 @@ ngOnInit() {
     }
     this.fg = this.searchBoxFormGroupService.getFormGroup();
 }
+
+
+displayAllJobs() {
+  this.recommendedComponent.fetchJobs
+}
+onSearchh(event: { title: string }) {
+  const searchParams = { title: event.title };
+  this.recommendedComponent.filterJobs(searchParams);
+}
+
+
+onClearInput() {
+  this.recommendedComponent.fetchJobs();
+}
+
 constructor(private searchBoxFormGroupService:SearchBoxFormGroupService,){}
 }
