@@ -7,13 +7,17 @@ import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-include-details',
   templateUrl: './include-details.component.html',
   styleUrls: ['./include-details.component.scss'],
   standalone:true,
-  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent]
+  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, MatProgressSpinnerModule]
 })
 export class IncludeDetailsComponent implements OnInit {
 fg:FormGroup;
@@ -21,11 +25,13 @@ res: string[] = [''];
 buttonDisabled: boolean = false;
   showErrorMessage: boolean;
   postingdetails: any;
+  isSpinning$: Observable<boolean>;
 
   constructor(private includeformgroupservice:IncludeFormGroupService,
     private router: Router,
   private cdr: ChangeDetectorRef,
-  private authservice:AuthService
+  private authservice:AuthService,
+  private spinnerService: SpinnerService
   ) { }
 
   async ngOnInit() {
@@ -81,11 +87,15 @@ if (docId) {
   async onClickSave() {
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
         await this.includeformgroupservice.addFormDataToFirestore(userData);
         console.log('User data added to Firestore successfully');
         this.router.navigate([`${ApplicationRoutes.Compensation}`]);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

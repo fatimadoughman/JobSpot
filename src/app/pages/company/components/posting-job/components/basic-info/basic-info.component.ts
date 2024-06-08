@@ -7,13 +7,17 @@ import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { getFirestore, doc, getDoc, updateDoc } from 'firebase/firestore';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-basic-info',
   templateUrl: './basic-info.component.html',
   styleUrls: ['./basic-info.component.scss'],
   standalone: true,
-  imports: [TextInputComponent, DropdownModule, ReactiveFormsModule, FormsModule]
+  imports: [TextInputComponent, DropdownModule, ReactiveFormsModule, FormsModule, AsyncPipe, MatProgressSpinnerModule]
 })
 export class BasicInfoComponent implements OnInit {
   showErrorMessage: boolean = false;
@@ -22,6 +26,7 @@ export class BasicInfoComponent implements OnInit {
   userId: string;
   userdetails: any;
   isEditModeAbout: boolean = false;
+  isSpinning$: Observable<boolean>;
 
   schedule: { name: string }[] = [
     { name: 'Monday to Friday' },
@@ -43,6 +48,7 @@ export class BasicInfoComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private authservice: AuthService,
+    private spinnerService: SpinnerService
   ) { }
 
   async ngOnInit(): Promise<void> {
@@ -93,11 +99,15 @@ export class BasicInfoComponent implements OnInit {
   async onClickSave() {
     if (this.fg.valid) {
       try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
         await this.basicinfoformgroupservice.addFormDataToFirestore(userData);
         console.log('User data added to Firestore successfully');
         this.router.navigate([ApplicationRoutes.DescribeJob]);
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;

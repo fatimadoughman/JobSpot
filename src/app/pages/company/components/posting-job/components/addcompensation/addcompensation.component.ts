@@ -10,6 +10,10 @@ import { ValidatorFormDirective } from '@root/shared/automatic-form-validation/c
 import { SubmissionValidationTriggerDirective } from '@root/shared/automatic-form-validation/components/submission-validation-trigger.directive';
 import { FormControlContainerValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-container-validator.directive';
 import { FormControlValidatorDirective } from '@root/shared/automatic-form-validation/components/form-control-validator.directive';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-addcompensation',
@@ -18,7 +22,7 @@ import { FormControlValidatorDirective } from '@root/shared/automatic-form-valid
   standalone:true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports:[ReactiveFormsModule,DropdownModule,TextInputComponent, ValidatorFormDirective, SubmissionValidationTriggerDirective,
-     FormControlContainerValidatorDirective, FormControlValidatorDirective],
+     FormControlContainerValidatorDirective, FormControlValidatorDirective, AsyncPipe, MatProgressSpinnerModule],
 })
 export class AddcompensationComponent implements OnInit {
 fg:FormGroup;
@@ -26,11 +30,13 @@ showMinMaxInputs: boolean = false;
 isPayTypeSingle: boolean = true;
   showErrorMessage: boolean;
   userId: string;
+  isSpinning$: Observable<boolean>;
 
   constructor( private copmenstaionformgroup:CompensationFormGroupService,
     private router:Router,
     private cdr: ChangeDetectorRef,
-    private authservice:AuthService ) { }
+    private authservice:AuthService,
+    private spinnerService: SpinnerService ) { }
 
     ngOnInit(): void {
       this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
@@ -62,11 +68,15 @@ isPayTypeSingle: boolean = true;
   async showreview(){
   if (this.fg.valid) {
     try {
+      this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       this.authservice.setAuthStatus(true);
       const userData = this.fg.value;
       await this.copmenstaionformgroup.addFormDataToFirestore(userData);
       console.log('User data added to Firestore successfully');
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+      this.spinnerService.stopSpinner();
+      this.isSpinning$ = this.spinnerService.getSpinner();
     } catch (error) {
       console.error('Error adding document to Firestore:', error);
       this.showErrorMessage = true;
@@ -82,11 +92,15 @@ isPayTypeSingle: boolean = true;
 async onClickFinish() {
   if (this.fg.valid) {
     try {
+      this.spinnerService.startSpinner();
+      this.isSpinning$ = this.spinnerService.getSpinner();
       this.authservice.setAuthStatus(true);
       const userData = this.fg.value;
       await this.copmenstaionformgroup.addFormDataToFirestore(userData);
       console.log('User data added to Firestore successfully');
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+      this.spinnerService.stopSpinner();
+                  this.isSpinning$ = this.spinnerService.getSpinner();
     } catch (error) {
       console.error('Error adding document to Firestore:', error);
       this.showErrorMessage = true;
