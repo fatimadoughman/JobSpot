@@ -45,5 +45,6 @@ export interface PostedJobs {
   include: Include;
   periodofexp: PeriodOfExp;
   schedule: Schedule;
-  
+  applyJobCount: number;
+  status:string
 }

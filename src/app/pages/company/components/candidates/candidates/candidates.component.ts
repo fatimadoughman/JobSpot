@@ -7,6 +7,8 @@ import { TableModule } from 'primeng/table';
 import { Candidates } from '../models/candidates.model';
 import { MatMenuModule } from '@angular/material/menu';
 import { FormArrayService } from '@root/shared/services/form-array.service';
+import { PostedJobsFormGroupService } from '../../posted-jobs/form-groups/posted-jobs-form-group.service';
+
 
 @Component({
   selector: 'app-candidates',
@@ -52,54 +54,12 @@ export class CandidatesComponent implements OnInit {
     ];
 
     // tableData: Candidates[] = []
-    tableData: Candidates[] = [
-      {
-        id: 0,
-        name: 'Fatima Tarhini',
-        email: 'fatimatarhini177@gmail.com',
-        skills: 'angular',
-        experience: 'Assentify'
-      },
-      {
-        id: 1,
-        name: 'Doughi',
-        email: 'fatimadoughman710@gmail.com',
-        skills: 'firebase',
-        experience: 'Libanux'
-      },
-      {
-        id: 2,
-        name: 'Tarek',
-        email: 'tarek@gmail.com',
-        skills: 'react',
-        experience: 'Monty Mobile'
-      },
-      {
-        id: 3,
-        name: 'Fatima Tarhini',
-        email: 'fatimatarhini177@gmail.com',
-        skills: 'angular',
-        experience: 'Assentify'
-      },
-      {
-        id: 4,
-        name: 'Doughi',
-        email: 'fatimadoughman710@gmail.com',
-        skills: 'firebase',
-        experience: 'Libanux'
-      },
-      {
-        id: 5,
-        name: 'Tarek',
-        email: 'tarek@gmail.com',
-        skills: 'react',
-        experience: 'Monty Mobile'
-      },
-    ]
+    tableData: Candidates[] = []
 
   constructor(private cdr: ChangeDetectorRef,
     private candidatesParentFormGroupService: CandidatesParentFormGroupService,
-    private formArrayService: FormArrayService
+    private formArrayService: FormArrayService,
+    private postedJobsFormGroupService:PostedJobsFormGroupService
   ) { }
 
   get fg(): FormGroup {
@@ -111,9 +71,12 @@ export class CandidatesComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.candidatesParentFormGroupService.initialize(this.tableData);
     this.cdr.detectChanges();
     this.totalCount = this.tableData.length;
+    this.postedJobsFormGroupService.getAllPostedaccounts()
+
   }
 
   getInterestedFg(index: number) {

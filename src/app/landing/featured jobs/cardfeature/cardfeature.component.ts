@@ -16,15 +16,14 @@ export class CardfeatureComponent {
   @Input() location: string;
   @Input() description:string;
   @Input() buttons:{text:string,bgcolor:string,color:string}[];
-  @Input() jobsnum:string;
   @Input() recommended:boolean = false;
-
+  @Input() counter: string;
   constructor(private router: Router) { }
 
   navigateToSignUp(){
     this.router.navigate([`${ApplicationRoutes.SignUp}`]);
   }
-  jobsCountMap: Map<string, number> = new Map();
+
 
 
 

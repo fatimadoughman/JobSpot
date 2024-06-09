@@ -6,17 +6,17 @@
         </div>
         }
          <div class="flex gap-5 w-[70%] pb-3">
-           <img src="assets\images\feature-logo-card\canva.svg" class="w-[15%]">
+           <img src="{{jobDescription.logo}}" class="w-[15%]">
            <div class="flex flex-col items-start justify-center gap-1">
-             <p class="font-bold ">Social Media Assistant</p>
-             <p class="text-neutral-700 tracking-widest text-xs  "> Canva   &bull;  location   &bull;  Full-time </p>
+             <p class="font-bold ">{{jobDescription?.companyName}}</p>
+             <p class="text-neutral-700 tracking-widest text-xs  "> {{jobDescription?.jobTitle}}  &bull; {{jobDescription?.country}}  &bull; {{jobDescription?.jobType}}</p>
            </div>
          </div>
          <mat-divider></mat-divider>
 
          <div class="gap-2 flex flex-col py-5 px-3">
           <p class="font-bold tracking-wider">Submit your application</p>
-          <p class="text-neutral-700 text-xs">The following is required and will only be shared with Canva</p>
+          <p class="text-neutral-700 text-xs">The following is required and will only be shared with {{jobDescription.companyName}}</p>
          </div>
 
          <form class="w-full gap-7 flex flex-col"  [formGroup]="fg">
@@ -39,7 +39,7 @@
                     description
                 </span>
                 <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{fileName}}</div>
-                <button (click)="displayFile()">    
+                <button (click)="displayFile()">
                     <mat-icon class="preview-icon">fullscreen</mat-icon>
                 </button>
                 <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">

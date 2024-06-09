@@ -12,17 +12,15 @@ import { ref, getStorage, getDownloadURL } from 'firebase/storage';
   standalone: true,
   imports: [CardfeatureComponent ,FeaturedJobsComponent, NgClass],
   templateUrl: './recommended-companies.component.html',
-  styleUrl: './recommended-companies.component.scss'
+  styleUrls: ['./recommended-companies.component.scss']
 })
 export class RecommendedCompaniesComponent {
-
   currentIndex = 0;
   slotsToShow = 6;
-
   filteredCompanies: any[] = [];
-  tableData: any;
-  filteredData: any;
-  totalCount: any;
+  tableData: any[] = [];
+  filteredData: any[] = [];
+  totalCount: number = 0;
 
   get isNextButtonDisabled() {
     return !(this.currentIndex + this.slotsToShow < this.filteredCompanies.length);
@@ -33,11 +31,11 @@ export class RecommendedCompaniesComponent {
   }
 
   get isFirstButtonDisabled() {
-    return !(this.currentIndex - this.slotsToShow == 0);
+    return this.currentIndex === 0;
   }
 
   get isLastButtonDisabled() {
-    return !(this.currentIndex - this.slotsToShow == this.filteredCompanies.length);
+    return this.currentIndex + this.slotsToShow >= this.filteredCompanies.length;
   }
 
   constructor(
@@ -47,12 +45,12 @@ export class RecommendedCompaniesComponent {
   ) {}
 
   async ngOnInit(): Promise<void> {
-    this.fetchJobs();
+    await this.fetchJobs();
   }
+
   async fetchJobs() {
     try {
       const companies = await this.postedJobsFormGroupService.getAllCompaniesFromFirestore();
-      console.log('Companies:', companies);
 
       this.filteredCompanies = await Promise.all(
         companies.map(async company => {
@@ -62,12 +60,15 @@ export class RecommendedCompaniesComponent {
 
             return {
               icon: logoUrl,
-              title: company?.question?.aboutcompany?.companyName,
+              location: company?.question?.aboutcompany?.jobLocation,
+              jobTitle: company?.question?.aboutcompany?.companyName,
+              counter:company?.counter,
               description: company.question?.additionalinfo?.description
                 .split(' ')
                 .slice(0, 10)
                 .join(' '),
-              buttons: [{ text: 'Marketing', bgcolor: 'rgb(254, 240, 207)', color: '#FFB836' }]
+              buttons: [{ text: company?.question?.aboutcompany?.jobLocation, bgcolor: 'rgb(254, 240, 207)', color: '#FFB836' }],
+
             };
           } catch (error) {
             console.error('Error fetching logo:', error);
@@ -77,38 +78,33 @@ export class RecommendedCompaniesComponent {
       );
 
       this.filteredCompanies = this.filteredCompanies.filter(company => company !== null);
-      console.log('Card Browse:', this.filteredCompanies);
+      this.tableData = [...this.filteredCompanies];
+      this.filteredData = [...this.filteredCompanies];
+  
+
+
     } catch (error) {
       console.error('Error fetching companies:', error);
     }
   }
 
+  filterJobs(searchParams: { jobTitle: string; city: string }) {
+    console.log('Search Parameters:', searchParams);
+    const { jobTitle, city } = searchParams;
 
-
-  filterJobs(searchParams: { title: string }) {
-    const { title} = searchParams;
-
-    // Check if filteredCompanies is initialized and is an array
-    if (Array.isArray(this.filteredCompanies)) {
-      this.filteredData = this.filteredCompanies.filter((company: any) =>
-       company.title.toLowerCase().includes(title)
-
-      );
-      this.totalCount = this.filteredData.length;
+    // If search parameters are empty, show all jobs
+    if (!jobTitle && !city) {
+      this.filteredData = [...this.tableData];
     } else {
-      // If filteredCompanies is not initialized or not an array, set filteredData to an empty array
-      this.filteredData = [];
-      this.totalCount = 0;
+      this.filteredData = this.tableData.filter((company: any) => {
+        const titleMatch = company.jobTitle.toLowerCase().includes(jobTitle.toLowerCase());
+        const cityMatch = company.location.toLowerCase().includes(city.toLowerCase());
+        return titleMatch || cityMatch;
+      });
     }
 
     this.cdr.detectChanges();
   }
-
-
-
-
-
-
 
   openCompanyProfile() {
     this.router.navigate([`${ApplicationRoutes.CompanyProfile}`]);
@@ -125,7 +121,4 @@ export class RecommendedCompaniesComponent {
       this.currentIndex = this.filteredCompanies.length - this.slotsToShow;
     }
   }
-
-
-
 }

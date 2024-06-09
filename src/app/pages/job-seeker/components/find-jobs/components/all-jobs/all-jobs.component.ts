@@ -33,32 +33,65 @@ export class AllJobsComponent implements OnInit {
 
   async fetchJobs() {
     try {
-      const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
-      this.tableData = jobs.map(job => ({
-        jobTitle: job.jobtitle || '',
-        companyName: job.companyname || '',
-        location: job.describe?.rolelocation || '',
-        jobType: job.include?.time || '',
-        category: job.describe?.skills || '',
-        language: job.language || '',
-        country:job.country,
-        logo: job.logoUrl || '',
-        describe: {
-        jobdesc:job.describe?.jobdesc
-        },
-        compansation: {
-          min: job.compansation?.min || '',
-          max: job.compansation?.max || '',
-          rate: job.compansation?.rate?.value || '',
-          single: job.compansation?.single || '',
-        },
-        numberOfPositions: job.nbofposition || '',
-        periodOfExpire: job.periodofexp?.name || '',
-        schedule: job.schedule?.name || '',
-        userId: job.userId || '',
-        imageUrl:job.imageUrl  || ''
-      }));
+      // Fetch posted jobs and companies data
+      const [jobs, companies] = await Promise.all([
+        this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob'),
+        this.postedJobsFormGroupService.getAllCompaniesFromFirestore()
+      ]);
 
+
+      const companyMap = new Map(companies.map(company => [company.question?.aboutcompany?.companyName, company]));
+
+      this.tableData = jobs.map(job => {
+        const company = companyMap.get(job.companyname) || {};
+        const aboutCompany = company.question?.aboutcompany || {};
+        const additionalInfo = company.question?.additionalinfo || {};
+        const payAndBenefits = company.payandbenefits || {};
+        const onlinepresence = company.question?.onlinepresence || {};
+        return {
+          jobTitle: job.jobtitle || '',
+          companyName: job.companyname || '',
+          location: job.describe?.rolelocation || '',
+          counter: company.counter || '',
+          jobType: job.include?.time || '',
+          category: job.describe?.skills || '',
+          language: job.language || '',
+          country: job.country || '',
+          logo: job.logoUrl || '',
+          website: additionalInfo.website || '',
+          yearFounded: aboutCompany?.yearFounded || '',
+          jobDomain: aboutCompany.jobDomain || '',
+          jobLocation: aboutCompany.jobLocation || '',
+          companySize: additionalInfo.companySize || '',
+          description: additionalInfo.description || '',
+          benefits: payAndBenefits.benefits || [],
+          minPay: payAndBenefits.minPay || '',
+          paymentUnit: payAndBenefits.paymentUnit?.name || '',
+          describe: {
+            jobdesc: job.describe?.jobdesc || ''
+          },
+          compansation: {
+            min: job.compansation?.min || '',
+            max: job.compansation?.max || '',
+            rate: job.compansation?.rate?.value || '',
+            single: job.compansation?.single || '',
+          },
+          numberOfPositions: job.nbofposition || '',
+          periodOfExpire: job.periodofexp?.name || '',
+          schedule: job.schedule?.name || '',
+          userId: job.userId || '',
+          imageUrl: job.imageUrl || '',
+
+            email: company.email || '',
+            name: company.name || '',
+            type: company.type || '',
+            uid: company.uid || '',
+            facebook: onlinepresence.facebook || '',
+            linkedIn: onlinepresence.linkedIn || '',
+            others: company.onlinepresence?.others || ''
+        }
+      });
+      console.log("Table Data:", this.tableData);
       this.filteredData = this.tableData;
       this.totalCount = this.tableData.length;
       this.cdr.detectChanges();
@@ -67,11 +100,11 @@ export class AllJobsComponent implements OnInit {
     }
   }
 
-  filterJobs(searchParams: { jobTitle: string, location: string }) {
-    const { jobTitle, location } = searchParams;
+  filterJobs(searchParams: { jobTitle: string,city:any}) {
+    const { jobTitle, city } = searchParams;
     this.filteredData = this.tableData.filter(job =>
-      job.jobTitle.toLowerCase().includes(jobTitle.toLowerCase()) &&
-      (!location || job.location?.toLowerCase().includes(location.toLowerCase()))
+      job.jobTitle.toLowerCase().includes(jobTitle.toLowerCase()) ||
+      (job.country .includes(city))
     );
     this.totalCount = this.filteredData.length;
     this.cdr.detectChanges();
@@ -79,7 +112,6 @@ export class AllJobsComponent implements OnInit {
 
   openJobDescription(jobData: any) {
     if (jobData) {
-        // Assuming 'JobDescription' route accepts a parameter for job data
         this.router.navigate([`${ApplicationRoutes.JobDescription}`, { data: JSON.stringify(jobData) }]);
     } else {
         console.error("Job data is null or undefined.");

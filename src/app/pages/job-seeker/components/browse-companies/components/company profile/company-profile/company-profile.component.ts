@@ -3,6 +3,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { PerksBenefitsComponent } from '../perks-benefits/perks-benefits.component';
 import { OpenJobsComponent } from '../open- jobs/components/open-jobs/open-jobs.component';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
   selector: 'app-company-profile',
@@ -12,14 +13,20 @@ import { OpenJobsComponent } from '../open- jobs/components/open-jobs/open-jobs.
   imports:[MatIconModule,OpenJobsComponent,FooterComponent,PerksBenefitsComponent]
 })
 export class CompanyProfileComponent implements OnInit {
+  jobDescription: any;
 
-  constructor() { }
+  constructor(private route:ActivatedRoute) { }
 
   ngOnInit() {
     const targetElement = document.getElementById('company-profile')
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
+      this.route.paramMap.subscribe((params: ParamMap) => {
+        const jobData = params.get('data');
+        this.jobDescription = JSON.parse(jobData);
+        console.log(this.jobDescription)
+      });
   }
 
   onScroll(){

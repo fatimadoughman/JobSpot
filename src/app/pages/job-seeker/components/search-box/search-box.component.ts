@@ -24,17 +24,10 @@ export class SearchBoxComponent extends BaseComponent implements OnInit {
   @Input() lineSrc: string;
   @Input() lineWidth: number;
   @Input() Searchtype: string;
-  @Output() search = new EventEmitter<{ jobTitle: string, location: string, title: string }>();
+  @Output() search = new EventEmitter<{ jobTitle: string, city:string }>();
 
 
   showErrorMessage = false;
-  // locationOptions: { name: string }[] = [
-  //   { name: 'Beirut' },
-  //   { name: 'Saida' },
-  //   { name: 'Tyre' },
-  //   { name: 'Nabatieh' },
-  //   { name: 'Beirut, Ashrafiyeh' }
-  // ];
   locationOptions = LocationDropdown
   @Output() clearInput = new EventEmitter<void>();
   constructor(private searchBoxFormGroupService: SearchBoxFormGroupService,
@@ -51,28 +44,41 @@ export class SearchBoxComponent extends BaseComponent implements OnInit {
   }
 
   onClickSearch() {
+    if (this.fg.valid) {
+      const jobTitle = this.getFormControl('jobTitle').value;
+      const country = this.getFormControl('location').value;
+      const city = country.city;
 
-      if (this.fg.valid) {
-        const jobTitle = this.getFormControl('jobTitle').value;
-        const location = this.getFormControl('location').value;
-        const title = this.getFormControl('companyname').value;
-        this.search.emit({ jobTitle, location, title});
-      } else {
-        this.showErrorMessage = true;
-        this.cdr.detectChanges();
-      }
+      this.search.emit({ jobTitle, city });
+    } else {
+      this.showErrorMessage = true;
+      this.cdr.detectChanges();
     }
+  }
 
 
   inputValue: string = '';
 
-
-  // other methods...
-
   onInputChanged() {
     const trimmedValue = this.inputValue.trim();
     if (!trimmedValue) {
-      this.clearInput.emit(); // Emit clearInput event when input is cleared
+      this.clearInput.emit();
     }
 }
+
+@Input() formGroup: FormGroup;
+
+@Output() clear = new EventEmitter<void>();
+
+
+
+onSearch() {
+  this.search.emit(this.formGroup.value);
+}
+
+onClear() {
+  this.formGroup.reset();
+  this.clear.emit();
+}
+
 }

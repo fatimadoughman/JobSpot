@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
@@ -20,12 +20,13 @@ import { Observable } from 'rxjs';
   templateUrl: './apply-to-job.component.html',
   standalone:true,
   styleUrls: ['./apply-to-job.component.scss'],
-  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule, MatIconModule, 
+  imports:[MatDividerModule,TextInputComponent,ReactiveFormsModule,InputTextareaModule, MatIconModule,
     NgStyle, MatProgressSpinnerModule, AsyncPipe],
 
 })
 export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
   @Output() closeApply = new EventEmitter<boolean>();
+  @Input() jobDescription: any;
   fg:FormGroup;
   uploadedFile: any;
   fileName: string;
@@ -79,14 +80,13 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
     this.uploadedFile = null;
   }
   async onClickSubmit() {
-
     if (this.fg.valid) {
       try {
         this.spinnerService.startSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
-        await this.applytojobgroupservice.addFormDataToFirestore(userData,this.uploadedFile);
+        await this.applytojobgroupservice.addFormDataToFirestore(userData, this.uploadedFile, this.jobDescription.companyName,this.jobDescription.jobTitle);
         console.log('User data added to Firestore successfully');
         const value = false;
         this.closeApply.emit(value);
@@ -95,11 +95,10 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
       } catch (error) {
         console.error('Error adding document to Firestore:', error);
         this.showErrorMessage = true;
-
       }
     } else {
       this.showErrorMessage = true;
-
     }
   }
+
 }

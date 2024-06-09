@@ -6,7 +6,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
-import { getFirestore, doc, getDoc, updateDoc } from 'firebase/firestore';
+import { getFirestore, doc, getDoc, updateDoc, collection} from 'firebase/firestore';
 import { AsyncPipe } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
@@ -100,13 +100,14 @@ export class BasicInfoComponent implements OnInit {
   async onClickSave() {
     if (this.fg.valid) {
       try {
+
+
         this.spinnerService.startSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
-
-        await this.basicinfoformgroupservice.addFormDataToFirestore(userData);
-        console.log('User data added to Firestore successfully');
+        await this.basicinfoformgroupservice.addFormDataToFirestore(userData)
+        await this.createPostingJobWithCounter()
         this.router.navigate([ApplicationRoutes.DescribeJob]);
         this.spinnerService.stopSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
@@ -120,6 +121,48 @@ export class BasicInfoComponent implements OnInit {
       this.cdr.detectChanges();
     }
   }
+
+  async createPostingJobWithCounter(): Promise<void> {
+    try {
+      const db = getFirestore();
+      const userId = localStorage.getItem('postingid'); // Get the user ID from localStorage
+      const userDocRef = doc(db, 'postingjob', userId); // Reference to the user document in "postingjob" collection
+
+      // Check if the user document exists
+      const userDocSnap = await getDoc(userDocRef);
+      if (userDocSnap.exists()) {
+        // If the user document exists, get the current counter value
+        const userData = userDocSnap.data();
+        const counter = userData ? (userData.counter || 0) + 1 : 1;
+
+        // Update the user document with the incremented counter value
+        const updateData = {
+          counter: counter,
+        };
+        await updateDoc(userDocRef, updateData);
+        console.log('Counter updated successfully in postingjob collection.');
+
+        // Now, update the user document in the "Users" collection
+        const docId = localStorage.getItem('docid'); // Get the docId from localStorage
+        if (docId) {
+          const userCollectionRef = collection(db, 'Users');
+          const userDocRef = doc(userCollectionRef, docId); // Reference to the user document in "Users" collection
+
+          await updateDoc(userDocRef, { counter: counter });
+          console.log('Counter updated successfully in Users collection.');
+        } else {
+          console.error('No docId found in localStorage.');
+        }
+      } else {
+        // If the user document doesn't exist, log an error
+        console.error('User document not found in "postingjob" collection.');
+      }
+    } catch (error) {
+      console.error('Error creating posting job with counter:', error);
+      throw error;
+    }
+  }
+
 
   toggleEdit() {
     this.isEditModeAbout = true;

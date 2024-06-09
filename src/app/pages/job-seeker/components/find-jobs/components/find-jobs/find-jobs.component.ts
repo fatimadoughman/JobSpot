@@ -40,7 +40,7 @@ export class FindJobsComponent {
     this.fg = this.searchBoxFormGroupService.getFormGroup();
   }
 
-  onSearch(event: { jobTitle: string, location: string }) {
+  onSearch(event: { jobTitle: string, city: string }) {
     this.allJobsComponent.filterJobs(event);
   }
 

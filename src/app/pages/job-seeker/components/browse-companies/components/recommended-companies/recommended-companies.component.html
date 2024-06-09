@@ -4,9 +4,9 @@
       <p class="text-neutral-700 text-sm tracking-wider">Based on your profile, company preferences, and recent activity</p>
   </div>
   <div class="parent w-[75%] grid-cols-3 grid-rows-2">
-    @for(card of filteredCompanies.slice(currentIndex, currentIndex + slotsToShow); track card){
+    @for(card of filteredData.slice(currentIndex, currentIndex + slotsToShow); track card){
       <button type="button" mat-button (click)="openCompanyProfile()">
-        <app-cardfeature class="h-full w-full mall-image " [recommended]="true" [icon]="card.icon" [title]="card.title" [description]="card.description" [buttons]="card.buttons"></app-cardfeature>
+        <app-cardfeature class="h-full w-full mall-image " [counter]="card.counter" [recommended]="true" [icon]="card.icon" [title]="card.jobTitle" [description]="card.description" [buttons]="card.buttons"></app-cardfeature>
         <!-- <button class="fulltime"> <p>{{ card.jobCount }}Jobs</p></button> -->
       </button>}
   </div>

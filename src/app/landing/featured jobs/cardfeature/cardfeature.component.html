@@ -9,8 +9,7 @@
     @if (!recommended) {
       <button class="fulltime" (click)="navigateToSignUp()">Full Time</button>}
     @else {
-
-      <button class="fulltime"> <p>  {{ jobsCountMap.get(jobsCountMap.keys().next().value) }} Jobs</p></button>
+      <button class="fulltime"> <p>  {{counter}} Jobs</p></button>
     }
   </div>
   <div class="flex-col flex justify-start items-start">

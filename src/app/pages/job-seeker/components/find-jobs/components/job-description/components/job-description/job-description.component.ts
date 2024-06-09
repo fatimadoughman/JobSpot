@@ -8,9 +8,6 @@ import { ButtonModule } from 'primeng/button';
 import { CompanyProfileComponent } from '@root/pages/job-seeker/components/browse-companies/components/company profile/company-profile/company-profile.component';
 import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { ApllyToJobFormGroupService } from '../../form-groups/apply-to-job-form-group.service';
-
-
 
 @Component({
   selector: 'app-job-description',
@@ -20,42 +17,41 @@ import { ApllyToJobFormGroupService } from '../../form-groups/apply-to-job-form-
   imports:[ApplyToJobComponent,FooterComponent,MatDividerModule,MatIconModule,DialogModule,ButtonModule,CompanyProfileComponent],
 })
 export class JobDescriptionComponent implements OnInit {
-  company:boolean=true
+  company: boolean = true;
   jobDescription: any;
   userId: string | null = null;
-  constructor(private router: Router,private apply:ApllyToJobFormGroupService,private route: ActivatedRoute) { }
-
   visible: boolean = false;
-  applybtn(){
-    this.jobDescription = this.apply.fetchJobDescriptionFromFirestore(this.userId)
-      this.visible = true;
+
+  constructor(private router: Router, private route: ActivatedRoute) {}
+
+  applybtn() {
+    this.visible = true;
   }
 
   ngOnInit(): void {
-    const targetElement = document.getElementById('job-description')
-      if (targetElement) {
-        targetElement.scrollIntoView({ block: "end" });
-      }
-        this.route.paramMap.subscribe((params: ParamMap) => {
-          const jobData = params.get('data');
-          console.log(jobData);
-
-              this.jobDescription = JSON.parse(jobData);
-             console.log(this.jobDescription)
-
-          // Now you can use jobId to fetch data or perform other operations
-        });
-
-
+    const targetElement = document.getElementById('job-description');
+    if (targetElement) {
+      targetElement.scrollIntoView({ block: 'end' });
+    }
+    this.route.paramMap.subscribe((params: ParamMap) => {
+      const jobData = params.get('data');
+      this.jobDescription = JSON.parse(jobData);
+    });
   }
 
   onValueChange(value: boolean) {
     this.visible = value;
   }
 
-  toCompanyProfile() {
-    this.router.navigate([`${ApplicationRoutes.CompanyProfile}`]);
-  }
+
+
+  toCompanyProfile(jobData: any) {
+    if (jobData) {
+        this.router.navigate([`${ApplicationRoutes.CompanyProfile}`, { data: JSON.stringify(jobData) }]);
+    } else {
+        console.error("Job data is null or undefined.");
+    }
+}
 
   }
 

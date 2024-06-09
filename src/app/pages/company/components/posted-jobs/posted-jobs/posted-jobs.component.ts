@@ -35,7 +35,7 @@ export class PostedJobsComponent implements OnInit {
   tableColumns: { displayName: string; key: string; }[] = [
     { displayName: 'Job Title', key: 'jobtitle' },
     { displayName: 'Job Type', key: 'jobType' },
-    { displayName: 'Candidates', key: 'numberOfCandidates' },
+    { displayName: 'Candidates', key: 'applyJobCount' },
     { displayName: 'Expiry Date', key: 'periodofexp' },
 ];
 
@@ -68,6 +68,7 @@ export class PostedJobsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.postedJobsFormGroupService.updateUsersWithApplyJobCounts()
     this.postedJobsFormGroupService.getAllPostedJobsFromFirestore('postingjob')
         .then((data: PostedJobs[]) => {
             this.tableData = data;
@@ -90,11 +91,12 @@ initializeForm(jobs: PostedJobs[]) {
 
 createJobFormGroup(job:PostedJobs): FormGroup {
   const group = this.fb.group({
-      // id: [job.userId],
+      
       jobtitle: [job.jobtitle],
       companyname: [job.companyname],
       country: [job.country],
       language: [job.language],
+      applyJobCount:[job.applyJobCount],
       nbofposition: [job.nbofposition],
       userId: [job.userId],
       postingid: [job.postingid],
