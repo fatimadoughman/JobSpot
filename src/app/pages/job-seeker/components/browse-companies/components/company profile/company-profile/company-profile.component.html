@@ -1,7 +1,7 @@
 <div class="flex w-full flex-col items-center justify-center gap-4">
     <div id="company-profile" class="w-full h-[50%] bg-neutral-100 items-center justify-center flex">
         <div class="w-[80%] items-start justify-start flex p-20 gap-8 h-full">
-            <img src="assets\images\feature-logo-card\canva.svg" class="w-[15%]">
+            <img src="{{jobDescription?.logo}}" class="w-[15%]">
             <div class="gap-6 flex flex-col">
                 <div class="flex flex-col gap-4 items-start">
                     <div class="flex gap-5 items-center">
@@ -12,7 +12,7 @@
                 </div>
                 <div class="flex gap-10">
                     <div class="flex gap-3">
-                        <img src="{{jobDescription.logo}}">
+                        <img src="assets\images\svg-icons\founded.svg">
                         <div class="flex flex-col">
                             <p class="text-neutral-700">Founded</p>
                             <p class="font-medium">{{jobDescription.yearFounded}}</p>
@@ -22,7 +22,7 @@
                         <img src="assets\images\svg-icons\employee.svg">
                         <div class="flex flex-col">
                             <p class="text-neutral-700">Employees</p>
-                            <p class="font-medium">{{jobDescription. numberOfPositions
+                            <p class="font-medium">{{jobDescription.companySize
                             }}</p>
                         </div>
                     </div>
@@ -49,27 +49,30 @@
 <div class="items-start flex-col flex justify-center w-[70%] gap-4">
     <p class="text-3xl font-semibold tracking-wider">Company Profile</p>
     <p class="text-neutral-700 text-justify">{{jobDescription.description}}</p>
+    @if (jobDescription.facebook || jobDescription.linkedIn) {
     <p class="text-3xl font-semibold">Contact</p>
     <div class="gap-4 flex ">
+      @if (jobDescription.facebook) {
         <button class="socialmediabtn">
             <div class="flex items-center gap-2">
                 <i class="fab fa-facebook text-xl"></i>
                 <a href="https://facebook.com/StripeHQ" class="text-base">{{jobDescription.facebook}}</a>
             </div>
-        </button>
+        </button>}
+        @if (jobDescription.linkedIn) {
         <button class="socialmediabtn">
             <div class="flex items-center gap-2">
                 <i class="fab fa-linkedin  text-xl"></i>
                 <a href="https://linkedin.com/company/stripe" class="text-base">{{jobDescription.linkedIn}}</a>
             </div>
-        </button>
+        </button>}
         <!-- <button class="socialmediabtn">
             <div class="flex items-center gap-2">
                 <i class="fab fa-twitter  text-xl"></i>
                 <a href="https://twitter.com/stripe" class="text-base">twitter.com/stripe</a>
             </div>
         </button> -->
-    </div>
+    </div>}
     <img class="w-full" src="{{jobDescription.imageUrl}}" alt="photo" />
 </div>
 </div>

@@ -1,7 +1,7 @@
 <div class="h-full w-full bg-neutral-400 flex flex-col justify-start items-center">
   <div class="w-[78%] flex justify-between pt-5">
     <form [formGroup]="fg">
-      <p-dropdown formControlName="jobTitle" [options]="jobTitles" optionLabel="name" placeholder="All Jobs" class=" border rounded-lg"></p-dropdown>
+      <p-dropdown [options]="jobTitles" (onChange)="onJobTitleChange($event)" optionLabel="name" placeholder="Select a job title"></p-dropdown>
     </form>
   </div>
   <p-table class="w-[80%]" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="tableData" dataKey="id">

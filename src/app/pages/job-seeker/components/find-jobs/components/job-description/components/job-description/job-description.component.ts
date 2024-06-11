@@ -22,7 +22,7 @@ export class JobDescriptionComponent implements OnInit {
   userId: string | null = null;
   visible: boolean = false;
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
+  constructor(private router: Router,public route: ActivatedRoute) {}
 
   applybtn() {
     this.visible = true;
@@ -36,6 +36,7 @@ export class JobDescriptionComponent implements OnInit {
     this.route.paramMap.subscribe((params: ParamMap) => {
       const jobData = params.get('data');
       this.jobDescription = JSON.parse(jobData);
+      console.log(this.jobDescription)
     });
   }
 
@@ -52,6 +53,7 @@ export class JobDescriptionComponent implements OnInit {
         console.error("Job data is null or undefined.");
     }
 }
+
 
   }
 

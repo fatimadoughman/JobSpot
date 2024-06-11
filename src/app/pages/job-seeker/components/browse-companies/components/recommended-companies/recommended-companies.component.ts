@@ -1,6 +1,6 @@
 import { NgClass } from '@angular/common';
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { Router } from '@angular/router';
+import {   Router } from '@angular/router';
 import { CardfeatureComponent } from '@root/landing/featured jobs/cardfeature/cardfeature.component';
 import { FeaturedJobsComponent } from '@root/landing/featured jobs/featured-jobs/featured-jobs.component';
 import { PostedJobsFormGroupService } from '@root/pages/company/components/posted-jobs/form-groups/posted-jobs-form-group.service';
@@ -21,6 +21,7 @@ export class RecommendedCompaniesComponent {
   tableData: any[] = [];
   filteredData: any[] = [];
   totalCount: number = 0;
+  jobDescription: any;
 
   get isNextButtonDisabled() {
     return !(this.currentIndex + this.slotsToShow < this.filteredCompanies.length);
@@ -41,58 +42,90 @@ export class RecommendedCompaniesComponent {
   constructor(
     private router: Router,
     private postedJobsFormGroupService: PostedJobsFormGroupService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+
   ) {}
 
   async ngOnInit(): Promise<void> {
     await this.fetchJobs();
-  }
 
+
+  }
   async fetchJobs() {
     try {
       const companies = await this.postedJobsFormGroupService.getAllCompaniesFromFirestore();
 
-      this.filteredCompanies = await Promise.all(
-        companies.map(async company => {
-          try {
-            const logoRef = ref(getStorage(), company?.question?.logoUrl);
-            const logoUrl = await getDownloadURL(logoRef);
+      const companyPromises = companies.map(async company => {
+        try {
+          const logoRef = ref(getStorage(), company?.question?.logoUrl);
+          const logoUrl = await getDownloadURL(logoRef);
+          const aboutCompany = company?.question?.aboutcompany || {};
+          const additionalInfo = company?.question?.additionalinfo || {};
+          const payAndBenefits = company?.payandbenefits || {};
+          const onlinePresence = company?.onlinepresence || {};
+          const imageRef = ref(getStorage(), company?.question?.imageUrl);
+          const imageUrl = await getDownloadURL(imageRef);
+          return {
+            icon: logoUrl,
+            logo:logoUrl,
+            companyName: aboutCompany?.companyName || '',
+            jobTitle: aboutCompany?.companyName||'',
+            location: aboutCompany?.jobLocation || '',
+            yearFounded: aboutCompany?.yearFounded || '',
+            description: additionalInfo?.description?.split(' ').slice(0, 10).join(' ') || '',
+            companySize: additionalInfo?.companySize || '',
+            website: additionalInfo?.website || '',
+            benefits: payAndBenefits?.benefits || [],
+            minPay: payAndBenefits?.minPay || '',
+            paymentUnit: payAndBenefits?.paymentUnit?.name || '',
+            jobType: company?.include?.time || '',
+            category: company?.describe?.skills || '',
+            language: company?.language || '',
+            country: aboutCompany?.jobLocation || '',
+            imageUrl: imageUrl|| '',
+            describe: {
+              companydesc: company?.describe?.companydesc || ''
+            },
+            compansation: {
+              min: company?.compansation?.min || '',
+              max: company?.compansation?.max || '',
+              rate: company?.compansation?.rate?.value || '',
+              single: company?.compansation?.single || '',
+            },
+            numberOfPositions: company?.nbofposition || '',
+            periodOfExpire: company?.periodofexp?.name || '',
+            schedule: company?.schedule?.name || '',
+            userId: company?.userId || '',
+            email: company?.email || '',
+            name: company?.name || '',
+            type: company?.type || '',
+            uid: company?.uid || '',
+            onlinePresence: {
+              facebook: onlinePresence?.facebook || '',
+              linkedIn: onlinePresence?.linkedIn || '',
+              others: onlinePresence?.others || ''
+            },
+            buttons: [{ text: aboutCompany?.jobLocation || '', bgcolor: 'rgb(254, 240, 207)', color: '#FFB836' }],
+            counter: company?.counter || ''
+          };
+        } catch (err) {
+          console.error('Error fetching logo URL:', err);
+          return null; // Return null in case of an error
+        }
+      });
 
-            return {
-              icon: logoUrl,
-              location: company?.question?.aboutcompany?.jobLocation,
-              jobTitle: company?.question?.aboutcompany?.companyName,
-              counter:company?.counter,
-              description: company.question?.additionalinfo?.description
-                .split(' ')
-                .slice(0, 10)
-                .join(' '),
-              buttons: [{ text: company?.question?.aboutcompany?.jobLocation, bgcolor: 'rgb(254, 240, 207)', color: '#FFB836' }],
-
-            };
-          } catch (error) {
-            console.error('Error fetching logo:', error);
-            return null;
-          }
-        })
-      );
-
-      this.filteredCompanies = this.filteredCompanies.filter(company => company !== null);
+      this.filteredCompanies = (await Promise.all(companyPromises)).filter(company => company !== null);
       this.tableData = [...this.filteredCompanies];
       this.filteredData = [...this.filteredCompanies];
-  
-
-
     } catch (error) {
       console.error('Error fetching companies:', error);
     }
   }
 
+
   filterJobs(searchParams: { jobTitle: string; city: string }) {
     console.log('Search Parameters:', searchParams);
     const { jobTitle, city } = searchParams;
-
-    // If search parameters are empty, show all jobs
     if (!jobTitle && !city) {
       this.filteredData = [...this.tableData];
     } else {
@@ -106,10 +139,19 @@ export class RecommendedCompaniesComponent {
     this.cdr.detectChanges();
   }
 
-  openCompanyProfile() {
-    this.router.navigate([`${ApplicationRoutes.CompanyProfile}`]);
-  }
 
+
+
+
+
+
+  openCompanyProfile(jobData: any) {
+    if (jobData) {
+        this.router.navigate([`${ApplicationRoutes.CompanyProfile}`, { data: JSON.stringify(jobData) }]);
+    } else {
+        console.error("Job data is null or undefined.");
+    }
+}
   updateVisiblefilteredCompanies(direction: string) {
     if (direction === 'first') {
       this.currentIndex = 0;

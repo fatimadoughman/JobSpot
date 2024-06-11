@@ -1,9 +1,11 @@
+
+
 export interface Candidates {
     id: number
-    name: string;
+    fullname: string;
     email: string;
-    skills: string;
-    experience: string;
+    phonenb:String
+    prevjob: string;
     interested?: string;
-    jobTitle?: string;
+    jobtitle?: string;
 }

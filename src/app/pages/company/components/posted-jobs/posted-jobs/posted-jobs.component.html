@@ -5,12 +5,12 @@
     </div>
     }
   <div class="w-[85%] flex justify-between pt-5">
-    <form [formGroup]="fg" class="flex justify-center items-center">
+    <form [formGroup]="postedJobsForm" class="flex justify-center items-center">
       <p-selectButton [options]="stateOptions" formControlName="filterTable" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg"></p-selectButton>
     </form>
     <button (click)="openPostJob()" type="button" class="postJobButton"><span>Post a Job</span></button>
   </div>
-  <p-table class="w-[80%]" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
+  <p-table class="w-[80%]" [paginator]="filteredData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="filteredData" dataKey="id">
     <ng-template pTemplate="header">
         <tr>
           <th></th>
@@ -38,10 +38,10 @@
                 {{item[column.key]}}
             </td> }
           <td class="cursor-pointer flex justify-center">
-            <ng-container [formGroup]="getStatusFg(tableData.indexOf(item))">
-              <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="opened" class="border rounded-lg"></p-dropdown>
-            </ng-container>
-          </td>
+            <!-- <ng-container [formGroup]="getStatusFg(filteredData.indexOf(item))"> -->
+              <form [formGroup]="fg">
+              <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="Select Status" [(ngModel)]="item.status" class="border rounded-lg" (onChange)="logStatusChange(item)"></p-dropdown>            <!-- </ng-container> -->
+          </form></td>
         </tr>
     </ng-template>
     <ng-template pTemplate="rowexpansion" let-item>
@@ -68,7 +68,7 @@
       </tr>
   </ng-template>
   </p-table>
-  @if (tableData?.length == 0) {
+  @if (filteredData?.length == 0) {
     <div class="w-[79%] bg-white py-3 flex justify-evenly items-center">
       <p class="text-3xl font-medium tracking-wider">You don't have any posted jobs!</p>
       <img src="assets/images/svg-icons/no-posted-jobs.svg" class="w-1/4 rounded-md" alt="">

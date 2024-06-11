@@ -33,7 +33,7 @@ export class AllJobsComponent implements OnInit {
 
   async fetchJobs() {
     try {
-      // Fetch posted jobs and companies data
+     
       const [jobs, companies] = await Promise.all([
         this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob'),
         this.postedJobsFormGroupService.getAllCompaniesFromFirestore()
