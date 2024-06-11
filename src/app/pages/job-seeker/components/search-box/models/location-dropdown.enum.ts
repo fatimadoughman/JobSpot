@@ -1,5 +1,9 @@
 export const LocationDropdown = [
         {
+          "city": "Remote",
+          "admin_name": "World Wide"
+        },
+        {
           "city": "Beirut",
           "admin_name": "Beyrouth"
         },

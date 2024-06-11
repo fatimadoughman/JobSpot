@@ -12,10 +12,10 @@ getFormGroup(): FormGroup {
   return new FormGroup({
     companyName: new FormControl(null, [Validators.required]),
     website: new FormControl(null),
-    linkedIn: new FormControl(null),
-    phone: new FormControl(null, [Validators.required]),
+    linkedIn: new FormControl(null, [Validators.required]),
+    phone: new FormControl(null),
     email: new FormControl(null, [Validators.required, Validators.email]),
-    location: new FormControl(null),
+    location: new FormControl(null, [Validators.required]),
   });
 }
 

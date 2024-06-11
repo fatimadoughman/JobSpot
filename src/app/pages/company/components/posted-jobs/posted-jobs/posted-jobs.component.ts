@@ -9,14 +9,17 @@ import { SelectButtonModule } from 'primeng/selectbutton';
 // import { PostedJobsParentFormGroupService } from '../form-groups/posted-jobs-parent-form-group.service';
 // import { FormArrayService } from '@root/shared/services/form-array.service';
 import { PostedJobsFormGroupService } from '../form-groups/posted-jobs-form-group.service';
-
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-posted-jobs',
   templateUrl: './posted-jobs.component.html',
   styleUrls: ['./posted-jobs.component.scss'],
   standalone: true,
-  imports: [TableModule, DropdownModule, ReactiveFormsModule, SelectButtonModule]
+  imports: [TableModule, DropdownModule, ReactiveFormsModule, SelectButtonModule, AsyncPipe, MatProgressSpinnerModule]
 })
 export class PostedJobsComponent implements OnInit {
   expandedRowIndex: number = -1;
@@ -38,7 +41,7 @@ export class PostedJobsComponent implements OnInit {
     { displayName: 'Candidates', key: 'applyJobCount' },
     { displayName: 'Expiry Date', key: 'periodofexp' },
 ];
-
+isSpinning$: Observable<boolean>;
 
 
 
@@ -51,7 +54,8 @@ export class PostedJobsComponent implements OnInit {
     private fb: FormBuilder,
     // private postedJobsParentFormGroupService: PostedJobsParentFormGroupService,
     // private formArrayService: FormArrayService,
-    private postedJobsFormGroupService: PostedJobsFormGroupService
+    private postedJobsFormGroupService: PostedJobsFormGroupService,
+    private spinnerService: SpinnerService
   ) {
     this.postedJobsForm = this.fb.group({
       filterTable: new FormControl('Open and Paused'),
@@ -68,6 +72,8 @@ export class PostedJobsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
     this.postedJobsFormGroupService.updateUsersWithApplyJobCounts()
     this.postedJobsFormGroupService.getAllPostedJobsFromFirestore('postingjob')
         .then((data: PostedJobs[]) => {
@@ -79,6 +85,8 @@ export class PostedJobsComponent implements OnInit {
         .catch((error: any) => {
             console.error('Error fetching posted jobs data:', error);
         });
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
 }
 
 initializeForm(jobs: PostedJobs[]) {

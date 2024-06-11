@@ -12,6 +12,10 @@ import { AuthService } from '@root/authentication/services/auth.service';
 import { ReviewJobFormGroupService } from '../../../form-group/review-job-from-group.service';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-review-job',
@@ -26,7 +30,9 @@ import { ToastModule } from 'primeng/toast';
     ButtonModule,
     TimelineModule,
     ReactiveFormsModule,
-    ToastModule
+    ToastModule,
+    AsyncPipe,
+    MatProgressSpinnerModule
   ]
 })
 export class ReviewJobComponent implements OnInit {
@@ -37,15 +43,19 @@ export class ReviewJobComponent implements OnInit {
   isEditModeAbout: boolean = false;
   fg: FormGroup;
   edit: boolean = false;
+  isSpinning$: Observable<boolean>;
 
   constructor(
     private router: Router,
     private authService: AuthService,
     private reviewForm: ReviewJobFormGroupService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private spinnerService: SpinnerService
   ) {}
 
   async ngOnInit() {
+    this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
     const docIdNew = localStorage.getItem('docidnew');
     const docId = localStorage.getItem('docid');
     this.fg = this.reviewForm.getFormGroup();
@@ -58,8 +68,12 @@ export class ReviewJobComponent implements OnInit {
     }
 
     this.patchForm();
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
   onClickSave() {
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     if (this.isDirty) {
 
       this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: 'You have unsaved information! ' });
@@ -71,6 +85,8 @@ export class ReviewJobComponent implements OnInit {
       // If not in edit mode, simply navigate
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
     }
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
 
 
@@ -209,12 +225,16 @@ export class ReviewJobComponent implements OnInit {
 
   async onClickSavenew() {
     try {
+      this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       this.authService.setAuthStatus(true);
       const docIdNew = localStorage.getItem('docidnew');
       const docId = localStorage.getItem('docid');
       await this.updateFormDataInFirestore(docIdNew, docId);
       this.isEditModeAbout = false;
       this.edit = !this.edit;
+      this.spinnerService.stopSpinner();
+      this.isSpinning$ = this.spinnerService.getSpinner();
     } catch (error) {
       console.error('Error updating document in Firestore:', error);
     }

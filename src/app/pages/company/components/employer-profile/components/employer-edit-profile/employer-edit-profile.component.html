@@ -9,19 +9,19 @@
         <app-text-input [title]="''"  [control]="getFormControl('companyName')" placeholder="Enter your company name" class="rounded-lg w-full border"></app-text-input>
       </div>
       <div class="flex flex-col gap-1">
-        <p class="font-medium">Website Link<span class="text-accent">*</span></p>
+        <p class="font-medium">Website Link</p>
         <app-text-input [title]="''"  [control]="getFormControl('website')" placeholder="Enter your website link "class="rounded-lg w-full border" ></app-text-input>
       </div>
       <div class="flex flex-col gap-1">
-        <p class="font-medium">LinkedIn<span class="text-accent">*</span></p>
+        <p class="font-medium">LinkedIn <span class="text-accent">*</span></p>
         <app-text-input [title]="''"  [control]="getFormControl('linkedIn')" placeholder="Enter your linkedIn"class="rounded-lg w-full border" ></app-text-input>
       </div>
       <div class="flex flex-col gap-1">
-        <p class="font-medium">Phone Number <span class="text-accent">*</span></p>
+        <p class="font-medium">Phone Number</p>
         <app-text-input [title]="''"  [control]="getFormControl('phone')" placeholder="Enter your phone number" class="rounded-lg w-full border" ></app-text-input>
       </div>
       <p class="text-neutral-700 text-[15px] text-justify">By submitting the form, you confirm that you are the primary representative and authorized contact for the company associated with the provided telephone number. You agree to receive calls (including using artificial or pre-recorded voice), texts, and WhatsApp messages from JobSpot and potential candidates who use JobSpot at the telephone number provided above.</p>
-      <p class="text-xl font-medium">Email</p>
+      <p class="text-xl font-medium">Email <span class="text-accent">*</span></p>
       <app-text-input title=""  [control]="getFormControl('email')" placeholder="Enter your email address" class="rounded-lg w-full " ></app-text-input>
       <p class="font-semibold text-2xl tracking-wide">Location</p>
       <div class="flex flex-col gap-2">
@@ -32,7 +32,7 @@
         <p class="text-xl ">Country<span class="text-accent"> *</span></p>
         <app-text-input [title]="''"  [control]="getFormControl('location')" placeholder="Enter your Location" class="rounded-lg w-full border" ></app-text-input>
       </div>
-      <button (click)="onSave()" class="savebtn">Save</button>
+      <button (click)="updateFormDataInFirestore()" class="savebtn">Save</button>
       <div class="w-full h-[5%]"></div>
     </form></div>
 </div>

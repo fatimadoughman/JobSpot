@@ -1,4 +1,9 @@
 <div class="h-full w-full bg-neutral-400 flex flex-col justify-start items-center">
+  @if((isSpinning$|async)){
+    <div class="spinner h-52">
+        <mat-spinner color="accent"></mat-spinner>
+    </div>
+    }
   <div class="w-[85%] flex justify-between pt-5">
     <form [formGroup]="fg" class="flex justify-center items-center">
       <p-selectButton [options]="stateOptions" formControlName="filterTable" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg"></p-selectButton>
