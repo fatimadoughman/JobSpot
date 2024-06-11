@@ -75,4 +75,20 @@ export class ApllyToJobFormGroupService {
       return null;
     }
   }
+
+
+
+
+  private jobData: any;
+
+
+  setJobData(data: any) {
+    this.jobData = data;
+  }
+
+  getJobData() {
+    return this.jobData;
+  }
 }
+
+

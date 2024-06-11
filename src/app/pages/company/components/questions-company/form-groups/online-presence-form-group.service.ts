@@ -75,7 +75,7 @@ export class OnlinePresenceFormGroupService {
       const storageRefLogo = ref(this.storage, `images/${uploadedLogo.name}`);
       const storageRefImage = ref(this.storage, `images/${uploadedImage.name}`);
       await uploadBytes(storageRefLogo, uploadedLogo);
-      await uploadBytes(storageRefLogo, uploadedImage);
+      await uploadBytes(storageRefImage, uploadedImage);
       const logoUrl = await getDownloadURL(storageRefLogo);
       const imageUrl = await getDownloadURL(storageRefImage);
       const postingJobDocRef = doc(db, 'postingjob', docId);

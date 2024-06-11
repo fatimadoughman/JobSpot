@@ -65,10 +65,9 @@ export class ReviewJobComponent implements OnInit {
       this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Attention!', detail: 'You have unsaved information! ' });
       setTimeout(() => {
      }, 3000);
-   
+
 
     } else {
-      // If not in edit mode, simply navigate
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
     }
   }
@@ -108,7 +107,7 @@ export class ReviewJobComponent implements OnInit {
   toggleEdit() {
     this.isEditModeAbout = true;
     this.edit = !this.edit;
-    this.isEditMode = true;  // Set isEditMode to true when entering edit mode
+    this.isEditMode = true;
   }
 
   patchForm() {
@@ -201,7 +200,7 @@ export class ReviewJobComponent implements OnInit {
         this.postingInfo = await this.getUserDataFromFirestore('Users', docId);
       }
 
-      this.isDirty = false; // Reset dirty flag after saving changes
+      this.isDirty = false; 
     } catch (error) {
       console.error('Error updating document in Firestore:', error);
     }
@@ -220,7 +219,6 @@ export class ReviewJobComponent implements OnInit {
     }
   }
 
-  // Function to set isDirty flag when form value changes
   onFormChange() {
     this.isDirty = true;
   }

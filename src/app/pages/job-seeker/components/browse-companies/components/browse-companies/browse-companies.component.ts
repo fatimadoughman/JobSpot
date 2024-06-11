@@ -6,6 +6,7 @@ import { FooterComponent } from '@root/shared/components/footer/footer.component
 import { CompanyProfileComponent } from '../company profile/company-profile/company-profile.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SearchBoxFormGroupService } from '../../../search-box/form-groups/search-box-form-group.service';
+import { ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
   selector: 'app-browse-companies',
@@ -22,8 +23,9 @@ export class BrowseCompaniesComponent implements OnInit {
   fg: FormGroup;
 
   @ViewChild(RecommendedCompaniesComponent) recommendedComponent: RecommendedCompaniesComponent;
+  jobDescription: any;
 
-  constructor(private searchBoxFormGroupService: SearchBoxFormGroupService) {}
+  constructor(private searchBoxFormGroupService: SearchBoxFormGroupService,private route:ActivatedRoute) {}
 
   ngOnInit() {
     const targetElement = document.getElementById('browse-companies');
@@ -31,7 +33,10 @@ export class BrowseCompaniesComponent implements OnInit {
       targetElement.scrollIntoView({ block: "end" });
     }
     this.fg = this.searchBoxFormGroupService.getFormGroup();
-    
+    this.route.paramMap.subscribe((params: ParamMap) => {
+      const jobData = params.get('data');
+      this.jobDescription = JSON.parse(jobData);
+    });
     this.setupFormListeners();
   }
 

@@ -5,7 +5,7 @@
   </div>
   <div class="parent w-[75%] grid-cols-3 grid-rows-2">
     @for(card of filteredData.slice(currentIndex, currentIndex + slotsToShow); track card){
-      <button type="button" mat-button (click)="openCompanyProfile()">
+      <button type="button" mat-button (click)="openCompanyProfile(card)">
         <app-cardfeature class="h-full w-full mall-image " [counter]="card.counter" [recommended]="true" [icon]="card.icon" [title]="card.jobTitle" [description]="card.description" [buttons]="card.buttons"></app-cardfeature>
         <!-- <button class="fulltime"> <p>{{ card.jobCount }}Jobs</p></button> -->
       </button>}

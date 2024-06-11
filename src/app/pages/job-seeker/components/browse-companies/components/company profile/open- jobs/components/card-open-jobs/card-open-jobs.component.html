@@ -1,9 +1,9 @@
 <div  class="featuredcard flex flex-col justify-start items-start px-6 py-5 gap-2 bg-white">
-  @for (job of filteredData; track trackByJob) {<div class="flex gap-4">
-    <img class="h-16" [src]="job.logo" alt="{{ job.companyName }}">
+ <div class="flex gap-4">
+    <img class="h-16 rounded-full w-16" [src]="icon" alt="{{ icon}}">
     <div class="flex flex-col gap-3 justify-start">
-      <p class="text-xl font-medium tracking-wider">{{ job.jobTitle }}</p>
-      <p class="text-neutral-700 text-sm">{{ job.location }}</p>
+      <p class="text-xl font-medium tracking-wider">{{ title }}</p>
+      <p class="text-neutral-700">{{ location }}</p>
     </div>
   </div>
 
@@ -18,6 +18,6 @@
         </button>
       }
     </div>
-  </div>}
+  </div>
 </div>
 
