@@ -3,75 +3,76 @@
     <div class="spinner h-52">
         <mat-spinner color="accent"></mat-spinner>
     </div>
+    }@else {
+      <div class="w-[85%] flex justify-between pt-5">
+        <form [formGroup]="postedJobsForm" class="flex justify-center items-center">
+          <p-selectButton [options]="stateOptions" formControlName="filterTable" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg"></p-selectButton>
+        </form>
+        <button (click)="openPostJob()" type="button" class="postJobButton"><span>Post a Job</span></button>
+      </div>
+      <p-table class="w-[80%]" [paginator]="filteredData?.length > 0" [rows]="pageSize" [lazy]="true" [totalRecords]="totalCount" [value]="filteredData" dataKey="id">
+        <ng-template pTemplate="header">
+            <tr>
+              <th></th>
+                @for ( column of tableColumns; track column.key;) {
+                <th class="text-base font-semibold p-4" [pSortableColumn]="column.displayName">
+                    <div class="flex items-center justify-center text-base">
+                        {{column.displayName}}
+                    </div>
+                </th>
+                }
+                <th>Status</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item let-expanded="expanded" let-editing="editing">
+            <tr class="px-4">
+              <td>
+                <button type="button" pButton pRipple [pRowToggler]="item" (click)="expandRow(item)" class="p-button-text p-button-rounded p-button-plain">
+                    <span class="material-icons expand-icon text-accent">
+                        {{expanded?'remove_circle':'add_circle'}}
+                    </span>
+                </button>
+            </td>
+                @for ( column of tableColumns; track column.key; let columnIndex = $index) {
+                <td class="text-neutral-800 text-sm relative w-fit">
+                    {{item[column.key]}}
+                </td> }
+              <td class="cursor-pointer flex justify-center">
+                <!-- <ng-container [formGroup]="getStatusFg(filteredData.indexOf(item))"> -->
+                  <form [formGroup]="fg">
+                  <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="Select Status" [(ngModel)]="item.status" class="border rounded-lg" (onChange)="logStatusChange(item)"></p-dropdown>            <!-- </ng-container> -->
+              </form></td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="rowexpansion" let-item>
+          <tr>
+              <td colspan="10">
+                  <div class="w-full gap-20 flex rounded-md bg-[#e6e6e6] py-5 px-10">
+                    <p class="text-sm text-justify text-[#535353] w-1/2">
+                      <span class="text-base font-semibold tracking-wider text-accent">Description:</span>
+                      {{ item.describe}}
+                    </p>
+                    <div class="w-1/2 h-full flex flex-col justify-start gap-5">
+                      <p class="text-sm text-justify text-[#535353]">
+                        <span class="text-base font-semibold tracking-wider text-accent">Salary:</span>
+                       @if (item.typeofpay=='single') { {{ item.single }}
+                       }@else { {{ item.min }} to {{item.max}} }
+                      </p>
+                      <p class="text-sm text-justify text-[#535353]">
+                        <span class="text-base font-semibold tracking-wider text-accent">Role:</span>
+                        {{ item.role }}
+                      </p>
+                    </div>
+                  </div>
+              </td>
+          </tr>
+      </ng-template>
+      </p-table>
+      @if (filteredData?.length == 0) {
+        <div class="w-[79%] bg-white py-3 flex justify-evenly items-center">
+          <p class="text-3xl font-medium tracking-wider">You don't have any posted jobs!</p>
+          <img src="assets/images/svg-icons/no-posted-jobs.svg" class="w-1/4 rounded-md" alt="">
+        </div>
+      }
     }
-  <div class="w-[85%] flex justify-between pt-5">
-    <form [formGroup]="postedJobsForm" class="flex justify-center items-center">
-      <p-selectButton [options]="stateOptions" formControlName="filterTable" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg"></p-selectButton>
-    </form>
-    <button (click)="openPostJob()" type="button" class="postJobButton"><span>Post a Job</span></button>
-  </div>
-  <p-table class="w-[80%]" [paginator]="filteredData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="filteredData" dataKey="id">
-    <ng-template pTemplate="header">
-        <tr>
-          <th></th>
-            @for ( column of tableColumns; track column.key;) {
-            <th class="text-base font-semibold p-4" [pSortableColumn]="column.displayName">
-                <div class="flex items-center justify-center text-base">
-                    {{column.displayName}}
-                </div>
-            </th>
-            }
-            <th>Status</th>
-        </tr>
-    </ng-template>
-    <ng-template pTemplate="body" let-item let-expanded="expanded" let-editing="editing">
-        <tr class="px-4">
-          <td>
-            <button type="button" pButton pRipple [pRowToggler]="item" (click)="expandRow(item)" class="p-button-text p-button-rounded p-button-plain">
-                <span class="material-icons expand-icon text-accent">
-                    {{expanded?'remove_circle':'add_circle'}}
-                </span>
-            </button>
-        </td>
-            @for ( column of tableColumns; track column.key; let columnIndex = $index) {
-            <td class="text-neutral-800 text-sm relative w-fit">
-                {{item[column.key]}}
-            </td> }
-          <td class="cursor-pointer flex justify-center">
-            <!-- <ng-container [formGroup]="getStatusFg(filteredData.indexOf(item))"> -->
-              <form [formGroup]="fg">
-              <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="Select Status" [(ngModel)]="item.status" class="border rounded-lg" (onChange)="logStatusChange(item)"></p-dropdown>            <!-- </ng-container> -->
-          </form></td>
-        </tr>
-    </ng-template>
-    <ng-template pTemplate="rowexpansion" let-item>
-      <tr>
-          <td colspan="10">
-              <div class="w-full gap-20 flex rounded-md bg-[#e6e6e6] py-5 px-10">
-                <p class="text-sm text-justify text-[#535353] w-1/2">
-                  <span class="text-base font-semibold tracking-wider text-accent">Description:</span>
-                  {{ item.describe}}
-                </p>
-                <div class="w-1/2 h-full flex flex-col justify-start gap-5">
-                  <p class="text-sm text-justify text-[#535353]">
-                    <span class="text-base font-semibold tracking-wider text-accent">Salary:</span>
-                   @if (item.typeofpay=='single') { {{ item.single }}
-                   }@else { {{ item.min }} to {{item.max}} }
-                  </p>
-                  <p class="text-sm text-justify text-[#535353]">
-                    <span class="text-base font-semibold tracking-wider text-accent">Role:</span>
-                    {{ item.role }}
-                  </p>
-                </div>
-              </div>
-          </td>
-      </tr>
-  </ng-template>
-  </p-table>
-  @if (filteredData?.length == 0) {
-    <div class="w-[79%] bg-white py-3 flex justify-evenly items-center">
-      <p class="text-3xl font-medium tracking-wider">You don't have any posted jobs!</p>
-      <img src="assets/images/svg-icons/no-posted-jobs.svg" class="w-1/4 rounded-md" alt="">
-    </div>
-  }
 </div>

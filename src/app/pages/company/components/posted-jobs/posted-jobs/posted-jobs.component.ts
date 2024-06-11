@@ -7,14 +7,19 @@ import { DropdownModule } from 'primeng/dropdown';
 import { FormGroup, FormBuilder, FormArray, ReactiveFormsModule, FormControl, FormsModule } from '@angular/forms';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { PostedJobsFormGroupService } from '../form-groups/posted-jobs-form-group.service';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-posted-jobs',
   templateUrl: './posted-jobs.component.html',
   styleUrls: ['./posted-jobs.component.scss'],
   standalone: true,
-  imports: [TableModule, DropdownModule, ReactiveFormsModule, SelectButtonModule, FormsModule, CommonModule, ReactiveFormsModule]
+  imports: [TableModule, DropdownModule, ReactiveFormsModule, SelectButtonModule, FormsModule, CommonModule, ReactiveFormsModule,
+    AsyncPipe, MatProgressSpinnerModule
+  ]
 })
 export class PostedJobsComponent implements OnInit {
   expandedRowIndex: number = -1;
@@ -40,12 +45,14 @@ export class PostedJobsComponent implements OnInit {
   postedJobsForm: FormGroup;
   filteredData: PostedJobs[] = [];
 fg: FormGroup<any>;
+isSpinning$: Observable<boolean>;
 
   constructor(
     private cdr: ChangeDetectorRef,
     private router: Router,
     private fb: FormBuilder,
-    private postedJobsFormGroupService: PostedJobsFormGroupService
+    private postedJobsFormGroupService: PostedJobsFormGroupService,
+    private spinnerService: SpinnerService,
   ) {
     this.postedJobsForm = this.fb.group({
       filterTable: new FormControl('Open and Paused'),
@@ -58,6 +65,8 @@ fg: FormGroup<any>;
   }
 
   ngOnInit() {
+    this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
     this.postedJobsFormGroupService.updateUsersWithApplyJobCounts();
     this.postedJobsFormGroupService.getAllPostedJobsFromFirestore('postingjob')
       .then((data: PostedJobs[]) => {
@@ -73,6 +82,8 @@ fg: FormGroup<any>;
         this.initializeForm(this.tableData);
         this.applyFilter(this.postedJobsForm.get('filterTable')?.value || 'Open and Paused');
         this.cdr.detectChanges();
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
       })
       .catch((error: any) => {
         console.error('Error fetching posted jobs data:', error);

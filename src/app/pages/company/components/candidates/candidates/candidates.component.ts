@@ -7,13 +7,19 @@ import { CandidatesFormGroupService } from '../form-groups/candidates-form-group
 import { PostedJobsFormGroupService } from '../../posted-jobs/form-groups/posted-jobs-form-group.service';
 import { DropdownModule } from 'primeng/dropdown';
 import { MatMenuModule } from '@angular/material/menu';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-candidates',
   templateUrl: './candidates.component.html',
   styleUrls: ['./candidates.component.scss'],
   standalone: true,
-  imports: [TableModule, ReactiveFormsModule, SelectButtonModule, DropdownModule, MatMenuModule]
+  imports: [TableModule, ReactiveFormsModule, SelectButtonModule, DropdownModule, MatMenuModule,
+    AsyncPipe, MatProgressSpinnerModule
+  ]
 })
 export class CandidatesComponent implements OnInit {
   fg: FormGroup;
@@ -28,6 +34,7 @@ export class CandidatesComponent implements OnInit {
   pageIndex = 0;
   selectedJobTitle: string = ''; // Add selected job title property
   previousSelectedJobTitle: string = ''; // Add previous selected job title property
+  isSpinning$: Observable<boolean>;
   tableColumns: {
     displayName: string;
     key: string;
@@ -55,17 +62,22 @@ export class CandidatesComponent implements OnInit {
   constructor(
     private cdr: ChangeDetectorRef,
     private candidatesFormGroupService: CandidatesFormGroupService,
-    private postedJobService: PostedJobsFormGroupService
+    private postedJobService: PostedJobsFormGroupService,
+    private spinnerService: SpinnerService,
   ) { }
 
   candidatesForm: FormGroup;
 
   ngOnInit() {
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     this.postedJobService.getAllPostedJobsFromFirestore('postingjob')
       .then((postedJobs: any[]) => {
         this.jobTitles = postedJobs.map(job => ({ name: job.jobtitle }));
         this.loadCandidatesData();
         this.cdr.detectChanges();
+        this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
       }).catch(error => {
         console.error('Error fetching job titles:', error);
       });

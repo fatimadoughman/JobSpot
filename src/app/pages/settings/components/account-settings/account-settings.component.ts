@@ -21,7 +21,8 @@ import { getAuth } from 'firebase/auth';
   styleUrls: ['./account-settings.component.scss'],
   standalone:true,
   providers: [MessageService],
-  imports:[MatDivider,DialogModule,ButtonModule,RadioButtonModule,ReactiveFormsModule,TextInputComponent, ToastModule,CommonModule,FormsModule]
+  imports:[MatDivider,DialogModule,ButtonModule,RadioButtonModule,ReactiveFormsModule,TextInputComponent, 
+    ToastModule,CommonModule,FormsModule, ]
 })
 export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   fg: FormGroup;
@@ -53,6 +54,12 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
     this.populateForm();
   };
 
+  getMaskedPassword(password: string | undefined | null): string {
+    if (password) {
+      return '*'.repeat(password.length);
+    }
+    return '';
+  }
 
   async updateFormData() {
     try {
@@ -173,6 +180,11 @@ savebutton1(){
         });
         await deleteDoc(doc(db, 'postingjob', localStorage.getItem('postingid')));
         await deleteDoc(doc(db, 'Users', docId));
+        const user = getAuth().currentUser;
+
+        if (user) {
+          // Delete the user's account from Firebase Authentication
+          await user.delete();}
         }
         else{
           const postingJobCollection = collection(db, 'applyjob');

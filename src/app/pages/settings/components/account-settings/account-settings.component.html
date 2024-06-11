@@ -36,7 +36,7 @@
       </div>
       <div class="flex">
         <p-button (click)="showDialog2()" label="Change email" class="setButton"></p-button>
-        <p-dialog header="Changing email address for fatimahassandoughman@gmail.com" [(visible)]="visible2" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false" >
+        <p-dialog header="Changing email address for {{accountinfo?.email}}" [(visible)]="visible2" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false" >
           <form [formGroup]="fg" class="flex flex-col gap-3">
             <div class="flex flex-col gap-1">
               <label class="font-medium">New email address</label>
@@ -44,7 +44,7 @@
             </div>
             <div class="flex flex-col gap-1">
               <label class="font-medium">Current password</label>
-              <app-text-input [control]="getFormControl('currentpass')" title="" class="rounded-lg border"></app-text-input>
+              <app-text-input [control]="getFormControl('currentpass')" type="password" title="" class="rounded-lg border"></app-text-input>
             </div>
           <div class="flex gap-4">
             <button class="savebtn" (click)="savebutton()">Save email</button>
@@ -60,22 +60,22 @@
     <div class="flex items-center justify-between">
       <div class="flex flex-col">
         <p class="font-medium text-lg"> Password:</p>
-        <p>{{accountinfo?.password}}</p>
+        <p>{{getMaskedPassword(accountinfo?.password)}}</p>
       </div>
       <div class="flex-shrink-0">
         <p-button (click)="showDialog3()" label="Change password" class="setButton"></p-button>
-        <p-dialog header="Changing password for fatimahassandoughman@gmail.com" [(visible)]="visible3" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false" >
+        <p-dialog header="Changing password for {{accountinfo?.email}}" [(visible)]="visible3" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false" >
           <form [formGroup]="fg" class="flex flex-col gap-3">
             <div class="flex flex-col gap-1">
               <label class="font-medium">Current Password</label>
-            <app-text-input [control]="getFormControl('currentpass')" title="" class="rounded-lg border"></app-text-input>
+            <app-text-input [control]="getFormControl('currentpass')" type="password" title="" class="rounded-lg border"></app-text-input>
             </div>
           <div class="flex flex-col gap-1">
             <label class="font-medium">New password</label>
-            <app-text-input [control]="getFormControl('newpass')" title="" class="rounded-lg border"></app-text-input>
+            <app-text-input [control]="getFormControl('newpass')" type="password" title="" class="rounded-lg border"></app-text-input>
           </div>
           <div class="flex gap-4">
-            <button class="savebtn" (click)="savebutton()">Save email</button>
+            <button class="savebtn" (click)="savebutton()">Save password</button>
          <button class="setButton" (click)="cancel()">Cancel changes</button>
          </div>
           </form>
