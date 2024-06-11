@@ -1,190 +1,195 @@
 <div class=" w-full items-center justify-center flex bg-neutral-400 relative ">
-  <div class="w-[50%] flex flex-col p-4 gap-6">
-    <div id="describe-job" class="bg-white rounded-2xl flex p-10 h-[157px]  justify-between items-center">
-    <p class="text-3xl font-medium tracking-wider">Review the job post</p>
-    <img src="assets\images\svg-icons\jobp.jpeg" width="240px" >
+  @if((isSpinning$|async)){
+    <div class="spinner h-52">
+        <mat-spinner color="accent"></mat-spinner>
     </div>
-    <div class="bg-white rounded-2xl flex p-9 flex-col gap-2 ">
-      <div class="flex justify-end  ">
-        @if (!isEditModeAbout) {
-          <button  (click)="toggleEdit()">
-            <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
-          </button>
-        } @else {
-          <div class="flex gap-1">
-            <button (click)="onClickSavenew()">
-              <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
-            </button>
-            <button (click)="onClickCancelAbout()">
-              <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
-            </button>
-          </div>}
+    }@else {
+      <div class="w-[50%] flex flex-col p-4 gap-6">
+        <div id="describe-job" class="bg-white rounded-2xl flex p-10 h-[157px]  justify-between items-center">
+        <p class="text-3xl font-medium tracking-wider">Review the job post</p>
+        <img src="assets\images\svg-icons\jobp.jpeg" width="240px" >
         </div>
-      <mat-stepper orientation="vertical" >
-        <mat-step>
-          <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">
-           <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">work</span>
-           @if (!edit) {
-            <p class="text-lg font-semibold  tracking-wider">{{ postingDetails?.jobtitle }}</p>}
-
-         @if (edit) {  <form [formGroup]="fg" class="h-fit">
-
-           <input formControlName="jobtitle"  (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
-         </form>  }</span>
-        </ng-template>
-
-
-          <div matStepContent class="ml-7" >
-             @if (!edit) {
-              <p class="text-lg text-justify mb-4">{{postingDetails?.describe.jobdesc}}</p>}
-           @if (edit) {
-             <form [formGroup]="fg">
-              <textarea rows="6" (input)="onFormChange()" formControlName="desc" cols="50" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
-            </form>
-             }
-          </div>
-        </mat-step>
-       <mat-step>
-          <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">
-              <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">info</span>
-             <p class="text-lg font-semibold  tracking-wider">Job details</p></span></ng-template>
-          <div matStepContent class="ml-7" >
-           <p class="text-lg font-medium">Pay</p>
-           @if (!edit) { <div class="flex gap-2">
-            @if (postingDetails.compansation?.min){
-            <p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span></p><span class="text-neutral-700">   {{postingDetails.compansation.rate.name}}</span>}
-             @if (postingDetails.compansation.single) {<span class="text-neutral-700" >$   {{postingDetails.compansation.single}}</span> }
-           </div>}
-
-
-         @if (edit && postingDetails.compansation?.min) {  <form [formGroup]="fg" class="h-fit">
-         MIN <input formControlName="paymin"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
-          MAX<input formControlName="paymax" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented mr-7 " />per-
-          <input formControlName="rate" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-         </form>  }
-         @else if(edit && postingDetails.compansation?.single) {
-          <form [formGroup]="fg" class="h-fit">
-            <input formControlName="paysingle" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
-          </form>  }
-
-           <p class="text-lg font-medium mt-2">Job type</p>
-           @if (!edit) {<p class="text-neutral-700">{{postingDetails.include.time}}</p>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="jobtype" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-           <p class="text-lg font-medium mt-2">Schedule</p>
-           @if (!edit) {<p class="text-neutral-700">{{ postingDetails.schedule.name }}</p>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="schedule" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-           <p class="text-lg font-medium mt-2">Number of openings for this job </p>
-           @if (!edit) {<p class="text-neutral-700">{{ postingDetails.nbofposition}}</p>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="nbofposition" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-           <p class="text-lg font-medium mt-2">Skills required </p>
-           <!-- @for (item of postingdetails.describe.skills; track item) { -->
-           @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skills}}</li>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="skills" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-           </div>
-        </mat-step>
-        <mat-step>
-          <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">settings</span>
-            <p class="text-lg font-semibold  tracking-wider">Job settings</p></span></ng-template>
-          <div matStepContent class="ml-7" >
-           <p class="text-lg font-medium">Country and language</p>
-           @if (!edit) {<ul class="list-disc ml-6 mb-4"> <li>{{postingDetails.country}}</li> <li>{{postingDetails.language}}</li></ul>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="country"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-            <input formControlName="language" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-           <p class="text-lg font-medium">Expire date</p>
-           @if (!edit) { <ul class="list-disc ml-6"> <li>{{postingDetails.periodofexp.name}}</li> </ul>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="periodofexp"(input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-           <p class="text-lg font-medium mt-2">Responsibilities </p>
-            <!-- @for (item of postingdetails.include.responsibilities; track item) { -->
-              @if (!edit) { <li class=" ml-2">{{postingDetails.include.responsibilities}}</li>
-            }
-           @if (edit) {
-             <form [formGroup]="fg">
-              <input formControlName="resp" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-            </form>
-             }
-
-          </div>
-        </mat-step>
-        <mat-step>
-          <ng-template matStepLabel class="flex flex-row">
-           <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">account_circle</span>  <p class="text-lg font-semibold  tracking-wider">Account settings</p></span></ng-template>
-          <div matStepContent class="ml-7" >
-           <p class="text-lg font-medium">Company name</p>
-           @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.companyname}}</li>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="companyname"(input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-           <p class="text-lg font-medium mt-2">Role location</p>
-           @if (!edit) {<p class="text-neutral-700">{{postingDetails.describe.rolelocation}}</p>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="rolelocation" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-           <p class="text-lg font-medium mt-2">Number of employers at your company</p>
-           @if (!edit) {
-            <p class="text-neutral-700">{{postingInfo.question.additionalinfo.companySize}}</p>
-          }
-         @if (edit) {
-           <form [formGroup]="fg">
-            <input formControlName="companySize" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
-          </form>
-           }
-
-          </div>
-        </mat-step>
-
-      </mat-stepper>
-
-      <div class="flex w-full pr-5 justify-end items-center">
-        <button (click)="onClickSave()" class="saveandcontbtn">Save</button>
-    </div>
-
-
-    </div><p-toast position="bottom-center" key="bc"></p-toast>
-  </div>
+        <div class="bg-white rounded-2xl flex p-9 flex-col gap-2 ">
+          <div class="flex justify-end  ">
+            @if (!isEditModeAbout) {
+              <button  (click)="toggleEdit()">
+                <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">edit</span>
+              </button>
+            } @else {
+              <div class="flex gap-1">
+                <button (click)="onClickSavenew()">
+                  <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-success rounded-full border-2 border-success">done</span>
+                </button>
+                <button (click)="onClickCancelAbout()">
+                  <span class="material-icons h-8 w-8 flex items-center justify-center font-semibold text-warn rounded-full border-2 border-warn">close</span>
+                </button>
+              </div>}
+            </div>
+          <mat-stepper orientation="vertical" >
+            <mat-step>
+              <ng-template matStepLabel class="flex flex-row">
+               <span class="flex gap-3">
+               <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">work</span>
+               @if (!edit) {
+                <p class="text-lg font-semibold  tracking-wider">{{ postingDetails?.jobtitle }}</p>}
+    
+             @if (edit) {  <form [formGroup]="fg" class="h-fit">
+    
+               <input formControlName="jobtitle"  (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+             </form>  }</span>
+            </ng-template>
+    
+    
+              <div matStepContent class="ml-7" >
+                 @if (!edit) {
+                  <p class="text-lg text-justify mb-4">{{postingDetails?.describe.jobdesc}}</p>}
+               @if (edit) {
+                 <form [formGroup]="fg">
+                  <textarea rows="6" (input)="onFormChange()" formControlName="desc" cols="50" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
+                </form>
+                 }
+              </div>
+            </mat-step>
+           <mat-step>
+              <ng-template matStepLabel class="flex flex-row">
+               <span class="flex gap-3">
+                  <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">info</span>
+                 <p class="text-lg font-semibold  tracking-wider">Job details</p></span></ng-template>
+              <div matStepContent class="ml-7" >
+               <p class="text-lg font-medium">Pay</p>
+               @if (!edit) { <div class="flex gap-2">
+                @if (postingDetails.compansation?.min){
+                <p class="text-neutral-700">$<span>{{postingDetails.compansation.min}}</span> - $<span>{{postingDetails.compansation.max}}</span></p><span class="text-neutral-700">   {{postingDetails.compansation.rate.name}}</span>}
+                 @if (postingDetails.compansation.single) {<span class="text-neutral-700" >$   {{postingDetails.compansation.single}}</span> }
+               </div>}
+    
+    
+             @if (edit && postingDetails.compansation?.min) {  <form [formGroup]="fg" class="h-fit">
+             MIN <input formControlName="paymin"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md w-[15%] mr-2 text-indented" />
+              MAX <input formControlName="paymax" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented mr-6 w-[15%]" />per-
+              <input formControlName="rate" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 w-[25%]" />
+             </form>  }
+             @else if(edit && postingDetails.compansation?.single) {
+              <form [formGroup]="fg" class="h-fit">
+                <input formControlName="paysingle" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+              </form>  }
+    
+               <p class="text-lg font-medium mt-2">Job type</p>
+               @if (!edit) {<p class="text-neutral-700">{{postingDetails.include.time}}</p>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="jobtype" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+               <p class="text-lg font-medium mt-2">Schedule</p>
+               @if (!edit) {<p class="text-neutral-700">{{ postingDetails.schedule.name }}</p>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="schedule" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+               <p class="text-lg font-medium mt-2">Number of openings for this job </p>
+               @if (!edit) {<p class="text-neutral-700">{{ postingDetails.nbofposition}}</p>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="nbofposition" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+               <p class="text-lg font-medium mt-2">Skills required </p>
+               <!-- @for (item of postingdetails.describe.skills; track item) { -->
+               @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skills}}</li>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="skills" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+               </div>
+            </mat-step>
+            <mat-step>
+              <ng-template matStepLabel class="flex flex-row">
+               <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">settings</span>
+                <p class="text-lg font-semibold  tracking-wider">Job settings</p></span></ng-template>
+              <div matStepContent class="ml-7" >
+               <p class="text-lg font-medium">Country and language</p>
+               @if (!edit) {<ul class="list-disc ml-6 mb-4"> <li>{{postingDetails.country}}</li> <li>{{postingDetails.language}}</li></ul>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="country"  (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+                <input formControlName="language" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+               <p class="text-lg font-medium">Expire date</p>
+               @if (!edit) { <ul class="list-disc ml-6"> <li>{{postingDetails.periodofexp.name}}</li> </ul>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="periodofexp"(input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+               <p class="text-lg font-medium mt-2">Responsibilities </p>
+                <!-- @for (item of postingdetails.include.responsibilities; track item) { -->
+                  @if (!edit) { <li class=" ml-2">{{postingDetails.include.responsibilities}}</li>
+                }
+               @if (edit) {
+                 <form [formGroup]="fg">
+                  <input formControlName="resp" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+                </form>
+                 }
+    
+              </div>
+            </mat-step>
+            <mat-step>
+              <ng-template matStepLabel class="flex flex-row">
+               <span class="flex gap-3">   <span class="material-icons h-8 w-8 flex items-center justify-center text-accent rounded-full border-2 border-accent">account_circle</span>  <p class="text-lg font-semibold  tracking-wider">Account settings</p></span></ng-template>
+              <div matStepContent class="ml-7" >
+               <p class="text-lg font-medium">Company name</p>
+               @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.companyname}}</li>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="companyname"(input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+               <p class="text-lg font-medium mt-2">Role location</p>
+               @if (!edit) {<p class="text-neutral-700">{{postingDetails.describe.rolelocation}}</p>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="rolelocation" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+               <p class="text-lg font-medium mt-2">Number of employers at your company</p>
+               @if (!edit) {
+                <p class="text-neutral-700">{{postingInfo.question.additionalinfo.companySize}}</p>
+              }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="companySize" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+    
+              </div>
+            </mat-step>
+    
+          </mat-stepper>
+    
+          <div class="flex w-full pr-5 justify-end items-center">
+            <button (click)="onClickSave()" class="saveandcontbtn">Save</button>
+        </div>
+    
+    
+        </div><p-toast position="bottom-center" key="bc"></p-toast>
+      </div>}
 </div>
 

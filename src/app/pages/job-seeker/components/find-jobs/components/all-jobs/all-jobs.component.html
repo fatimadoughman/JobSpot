@@ -3,7 +3,7 @@
     <p class="text-3xl font-bold text-neutral-800 tracking-wide">All Jobs</p>
     <p class="text-neutral-700 text-sm tracking-wider">Showing {{ filteredData.length }} results</p>
   </div>
-  <p-table #table class="mt-4 w-full" [paginator]="true" [rows]="pageSize" [lazy]="false" [totalRecords]="filteredData.length" [value]="filteredData" dataKey="id">
+  <p-table #table class="mt-4 w-full" [paginator]="filteredData.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="filteredData.length" [value]="filteredData" dataKey="id">
     <ng-template pTemplate="body" let-item>
       <tr (click)="openJobDescription(item)" class="cursor-pointer px-4">
         <td class="text-neutral-800 text-xs xxl:text-sm cursor-pointer relative w-fit">
