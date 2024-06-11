@@ -32,6 +32,7 @@ export interface Schedule {
 }
 
 export interface PostedJobs {
+  status: string;
   id: string;
   jobtitle: string;
   companyname: string;
@@ -46,5 +47,5 @@ export interface PostedJobs {
   periodofexp: PeriodOfExp;
   schedule: Schedule;
   applyJobCount: number;
-  status:string
+
 }

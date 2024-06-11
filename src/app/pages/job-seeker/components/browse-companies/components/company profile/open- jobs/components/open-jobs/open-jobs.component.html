@@ -6,8 +6,8 @@
         </p>
     </div>
     <div class="w-[70%] openjobparent grid-cols-2 grid-rows-3">
-      @for(card of cardopenjobs.slice(currentIndex, currentIndex + slotsToShow); track card){
-        <button (click)="openJobDescription()">
+      @for(card of filteredData.slice(currentIndex, currentIndex + slotsToShow); track card){
+        <button (click)="openJobDescription(card)">
           <app-card-open-jobs class="h-full w-full"  [icon]="card.icon" [title]="card.title" [location]="card.location"  [buttons]="card.buttons">
           </app-card-open-jobs>
         </button>
@@ -16,7 +16,7 @@
   <div class="card flex justify-center w-[70%] py-7">
     <div class="flex gap-12">
       <!-- First button -->
-      <button (click)="handleFirstsButton()"  [disabled]="isFirstButtonDisabled">
+      <button (click)="handleFirstButton()"  [disabled]="isFirstButtonDisabled">
           <i class="pi pi-angle-double-left" [ngClass]="{'text-[#6b7280]' : isFirstButtonDisabled}"></i>
       </button>
       <!-- Previous button -->
