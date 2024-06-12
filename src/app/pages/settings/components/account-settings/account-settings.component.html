@@ -9,23 +9,24 @@
       </div>
       <div class="flex">
         <p-button (click)="showDialog1()" label="Change account type" class="setButton"></p-button>
-        <p-dialog  header="Change account type" [(visible)]="visible1" [style]="{width: '30vw'}"  [closable]="false" [modal]="true" [draggable]="false" [resizable]="false"  >
+        <p-dialog header="Change account type" [(visible)]="visible1" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false">
           <form [formGroup]="fg" class="px-2">
             <div class="border border-neutral-500 rounded-md p-4 mb-4">
-              <p-radioButton value="jobseeker" inputId="jobseeker" formControlName="accounttype" class="border rounded-full">fffff</p-radioButton>
-              <label for="jobseeker" class="ml-2 text-black" >Job seeker (looking for a job)</label>
+              <p-radioButton value="Job Seeker" inputId="Job Seeker" formControlName="accounttype" class="border rounded-full"></p-radioButton>
+              <label for="Job Seeker" class="ml-2 text-black">Job seeker (looking for a job)</label>
             </div>
             <div class="border border-neutral-500 rounded-md p-5 mb-4">
-              <p-radioButton value="Company" inputId="Company" formControlName="accounttype" class="border rounded-full">fffff</p-radioButton>
+              <p-radioButton value="Company" inputId="Company" formControlName="accounttype" class="border rounded-full"></p-radioButton>
               <label for="Company" class="ml-2 text-black text-start">Company (hiring, sourcing candidates, or advertising jobs)</label>
             </div>
           </form>
           <div class="flex gap-4">
-             <button class="savebtn" (click)="savebutton1()" >Save</button>
-          <button class="setButton" (click)="cancel()" >Cancel</button>
+            <button class="savebtn" (click)="savebutton1()">Save</button>
+            <button class="setButton" (click)="cancel()">Cancel</button>
           </div>
         </p-dialog>
       </div>
+
     </div>
 
   <mat-divider></mat-divider>
@@ -76,6 +77,33 @@
           </div>
           <div class="flex gap-4">
             <button class="savebtn" (click)="savebutton()">Save password</button>
+         <button class="setButton" (click)="cancel()">Cancel changes</button>
+         </div>
+          </form>
+        </p-dialog>
+      </div>
+    </div>
+
+
+
+    <mat-divider></mat-divider>
+    <div class="flex items-center justify-between">
+      <div class="flex flex-col">
+        <p class="font-medium text-lg"> Phone number:</p>
+        @if (accountinfo?.phone) { <p>{{accountinfo?.phone}}</p>}
+        @else if (accountinfo2?.phonenb){ <p>{{accountinfo2?.phonenb}}</p>}
+
+      </div>
+      <div class="flex">
+        <p-button (click)="showDialog4()" label="Change Phone number" class="setButton"></p-button>
+        <p-dialog header="Changing phone  for {{accountinfo?.email}}" [(visible)]="visible4" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false" >
+          <form [formGroup]="fg" class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <label class="font-medium">New phone number</label>
+              <app-text-input [control]="getFormControl('phonenb')" title="" class="rounded-lg border m-3"></app-text-input>
+            </div>
+          <div class="flex gap-4">
+            <button class="savebtn" (click)="savebutton1()">Save phone number</button>
          <button class="setButton" (click)="cancel()">Cancel changes</button>
          </div>
           </form>

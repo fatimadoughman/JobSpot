@@ -39,6 +39,7 @@ isPayTypeSingle: boolean = true;
     private spinnerService: SpinnerService ) { }
 
     ngOnInit(): void {
+
       this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
   if (!isAuthenticated) {
     this.router.navigate([ApplicationRoutes.Login]);
@@ -74,7 +75,7 @@ isPayTypeSingle: boolean = true;
       const userData = this.fg.value;
       await this.copmenstaionformgroup.addFormDataToFirestore(userData);
       console.log('User data added to Firestore successfully');
-      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);  this.copmenstaionformgroup.createNotification()
       this.spinnerService.stopSpinner();
       this.isSpinning$ = this.spinnerService.getSpinner();
     } catch (error) {
@@ -86,6 +87,7 @@ isPayTypeSingle: boolean = true;
     this.showErrorMessage = true;
     this.cdr.detectChanges();
   }
+
   this.router.navigate([`${ApplicationRoutes.ReviewJob}`]);
 }
 
@@ -98,6 +100,7 @@ async onClickFinish() {
       const userData = this.fg.value;
       await this.copmenstaionformgroup.addFormDataToFirestore(userData);
       console.log('User data added to Firestore successfully');
+      this.copmenstaionformgroup.createNotification()
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
       this.spinnerService.stopSpinner();
                   this.isSpinning$ = this.spinnerService.getSpinner();

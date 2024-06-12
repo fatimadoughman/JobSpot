@@ -102,10 +102,11 @@ export class EmployerEditProfileComponent extends BaseComponent implements OnIni
         const currentData = (await getDoc(docRef)).data() || {};
         const updateObject = {
           ...currentData,
+          phone: this.fg.controls['phone'].value,
           question: {
             ...currentData.question,
             email: this.fg.controls['email'].value,
-            phone: this.fg.controls['phone'].value,
+
             aboutcompany: {
               ...currentData.question?.aboutcompany,
               companyName: this.fg.controls['companyName'].value,

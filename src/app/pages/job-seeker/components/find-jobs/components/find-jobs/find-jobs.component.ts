@@ -38,6 +38,7 @@ export class FindJobsComponent {
       targetElement.scrollIntoView({ block: "end" });
     }
     this.fg = this.searchBoxFormGroupService.getFormGroup();
+
   }
 
   onSearch(event: { jobTitle: string, city: string }) {
@@ -52,4 +53,10 @@ export class FindJobsComponent {
   displayAllJobs() {
     this.allJobsComponent.fetchJobs();
   }
+
+
+
+
+
+
 }

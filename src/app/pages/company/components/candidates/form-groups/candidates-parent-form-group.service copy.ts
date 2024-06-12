@@ -22,7 +22,6 @@ export class CandidatesParentFormGroupService {
       items: this.fb.array([]),
     });
     items?.forEach((page) => {
-      // Ensure candidatesFormGroupService is properly initialized and provides the getFormGroup method
       const formGroup = this.candidatesFormGroupService.getFormGroup(page);
       this.formArrayService.addItemToFormArray('items', this.fg, formGroup);
     });

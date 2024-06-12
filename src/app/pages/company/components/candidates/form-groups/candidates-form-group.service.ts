@@ -41,12 +41,13 @@ export class CandidatesFormGroupService {
       email: [candidate.email || null],
       jobtitle: [candidate.jobtitle || null],
       prevjob: [candidate.prevjob || null],
-      interested: [candidate.interested || null],
+      interested: [candidate.interested || null], // Make sure 'interested' is included here
       phonenb: [candidate.phonenb || null],
     });
 
-    return formGroup as FormGroup; // Explicitly cast to FormGroup
+    return formGroup as FormGroup;
   }
+
   createCandidatesForm(candidates: Candidates[]): FormGroup {
     return this.fb.group({
       candidates: this.fb.array(candidates.map(candidate => this.createCandidateFormGroup(candidate)))

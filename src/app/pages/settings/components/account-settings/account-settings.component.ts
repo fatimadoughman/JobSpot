@@ -15,13 +15,14 @@ import { getFirestore, doc, getDoc, updateDoc, deleteDoc, getDocs, collection, q
 import { CommonModule } from '@angular/common';
 import { getAuth } from 'firebase/auth';
 
+
 @Component({
   selector: 'app-account-settings',
   templateUrl: './account-settings.component.html',
   styleUrls: ['./account-settings.component.scss'],
   standalone:true,
   providers: [MessageService],
-  imports:[MatDivider,DialogModule,ButtonModule,RadioButtonModule,ReactiveFormsModule,TextInputComponent, 
+  imports:[MatDivider,DialogModule,ButtonModule,RadioButtonModule,ReactiveFormsModule,TextInputComponent,
     ToastModule,CommonModule,FormsModule, ]
 })
 export class AccountSettingsComponent extends BaseComponent implements OnInit  {
@@ -31,7 +32,9 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   visible1: boolean = false;
   visible2: boolean = false;
   visible3: boolean = false;
+  visible4: boolean = false;
   accountinfo: import("@angular/fire/firestore").DocumentData;
+  accountinfo2:any
 
   constructor( private accountformgroupservice:AccountTypeFormGroupService,private messageService: MessageService,private fb: FormBuilder ,
     private router:Router,) {
@@ -43,13 +46,16 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
       newemail: [''],
       currentemail: [''],
       currentpass: [''],
-      newpass: ['']
+      newpass: [''],
+
     });
 
     this.fg = this.accountformgroupservice.getFormGroup();
+
     const docId=localStorage.getItem('docid')
     this.accountinfo = await this.accountformgroupservice.getUserDataFromFirestore('Users', docId);
-    console.log(this.accountinfo.password)
+    this.accountinfo2 = await this.accountformgroupservice.getapplyjob('applyjob');
+
 
     this.populateForm();
   };
@@ -80,13 +86,12 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
       const currentData = (await getDoc(docRef)).data() || {};
 
       const updatedFields = {
-        type: this.fg.controls['accounttype'].value,
+        type: this.fg.controls['accounttype'].value || currentData.type,
         email: this.fg.controls['newemail'].value || currentData.email,
         password: this.fg.controls['newpass'].value || currentData.password,
+        phone: this.fg.controls['phonenb'].value || currentData.phone,
 
       };
-
-
       const updatedData = {
         ...currentData,
         ...updatedFields
@@ -101,21 +106,15 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   }
 
 
-
-
   populateForm() {
     const formValues = {
-
-      type: this.accountinfo?.type || this.fg.controls['accounttype'].value,
-      email: this.accountinfo?.email,
+      accounttype: this.accountinfo?.type || this.fg.controls['accounttype'].value,
       currentemail: this.accountinfo?.currentemail,
-
-      password: this.accountinfo?.password || this.fg.controls['currentpass'].value,
-      newpass: this.accountinfo?.newpass
-    }; console.log('Form Values before patching:', formValues);
+      currentpass: this.accountinfo?.password || this.fg.controls['currentpass'].value,
+    };
     this.fg.patchValue(formValues);
-    console.log('Form Values after patching:', this.fg.value);
   }
+
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
@@ -132,23 +131,50 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   showDialog3(){
     this.visible3=true;
   }
+  showDialog4(){
+    this.visible4=true;
+  }
   cancel(){
      this.visible1=false;
      this.visible2=false;
      this.visible3=false;
+     this.visible4=false
      this.messageService.add({ key: 'bc', severity: 'warn', summary: 'Warn', detail: 'No changes detected.' });    }
-savebutton1(){
+
+
+
+  async savebutton1(){
   this.visible1 = false;
+   this.visible4=false;
+   const userType = localStorage.getItem('userType');
+   if (userType === 'Job Seeker' && this.fg.controls['accounttype'].value === 'Company') {
+     localStorage.setItem('userType', 'Company');
+     localStorage.setItem('userRole', 'Company');
+     localStorage.removeItem('authToken')
+     const user = getAuth().currentUser;
+     const token = user.getIdToken();
+     localStorage.setItem('authToken', await token);
+     this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
+   }else if (userType === 'Company' && this.fg.controls['accounttype'].value === 'Job Seeker') {
+    localStorage.setItem('userType', 'Job Seeker');
+    localStorage.setItem('userRole', 'Job Seeker');
+    localStorage.removeItem('authToken')
+    const user = getAuth().currentUser;
+    const token = user.getIdToken();
+    localStorage.setItem('authToken', await token);
+    this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
+   }
    this.updateFormDataInFirestore(localStorage.getItem('docid'));
         this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
 }
+
      async savebutton() {
 
       this.visible2 = false;
       this.visible3 = false;
+
       const currentPassword = this.fg.controls['currentpass'].value;
       if (currentPassword === this.accountinfo?.password) {
-
         await this.updateFormDataInFirestore(localStorage.getItem('docid'));
         this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });
       } else {
@@ -171,7 +197,7 @@ savebutton1(){
         const userDoc = await getDoc(doc(db, 'Users', docId));
         const type= userDoc.data()?.type
         if(type=="Company"){
-          const companyName = userDoc.data()?.question.aboutcompany?.companyName;
+        const companyName = userDoc.data()?.question.aboutcompany?.companyName;
         const postingJobCollection = collection(db, 'postingjob');
         const q = query(postingJobCollection, where('companyname', '==', companyName));
         const querySnapshot = await getDocs(q);
@@ -183,7 +209,6 @@ savebutton1(){
         const user = getAuth().currentUser;
 
         if (user) {
-          // Delete the user's account from Firebase Authentication
           await user.delete();}
         }
         else{
@@ -203,7 +228,6 @@ savebutton1(){
         const user = getAuth().currentUser;
 
         if (user) {
-          // Delete the user's account from Firebase Authentication
           await user.delete();}
 
         }

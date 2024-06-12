@@ -1,8 +1,19 @@
 import { Injectable } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { ApplyToJob } from '../models/apply.model';
 import { getFirestore, addDoc, collection, getDoc, doc } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
+
+
+export function exactLengthValidator(length: number): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (value && value.toString().length !== length) {
+      return { exactLength: { requiredLength: length, actualLength: value.toString().length } };
+    }
+    return null;
+  };
+}
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +27,7 @@ export class ApllyToJobFormGroupService {
     return new FormGroup({
       email: new FormControl(null, [Validators.required, Validators.email]),
       fullname: new FormControl(null, [Validators.required]),
-      phonenb: new FormControl(null, [Validators.required, Validators.minLength(8)]),
+      phonenb: new FormControl(null, [Validators.required, exactLengthValidator(7)]),
       prevjob: new FormControl(null),
       linkedin: new FormControl(null),
       facebook: new FormControl(null),

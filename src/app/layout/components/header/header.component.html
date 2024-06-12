@@ -30,7 +30,30 @@
             </div>
             <div class="flex justify-end items-center h-full gap-5 pr-4">
               <button mat-button><span class="material-icons menu-icons chat">chat</span></button>
-              <button mat-button><span class="material-icons menu-icons">notifications</span></button>
+                @if (role=='Job Seeker') {
+              <button mat-button [matMenuTriggerFor]="noti" class="relative" (click)="resetUnreadCount()">
+                <span class="material-icons menu-icons">notifications</span>
+
+                @if (unreadCount>0) {
+              <span  class="notification-badge bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center absolute top-0 right-0 -mt-2 -mr-2">{{ unreadCount }}</span>}
+              </button>
+              <mat-menu #noti="matMenu">
+                <button mat-menu-item class="flex">
+                  <span class="font-medium">Notifications</span>
+                </button>
+
+                @if (notifications.length > 0) {
+                  <ng-container >
+
+            @for ( notification of notifications;track notification)
+             { <button mat-menu-item class="border"><mat-divider class="w-full"></mat-divider>
+            <span class="text-xs flex gap-2  mt-3"> <img src="{{notification.userLogoUrl}}" class="w-10 h-10 rounded-full  ">{{ notification.message }}</span>
+            <span class="justify-end text-neutral-700 flex text-xxs">{{ notification?.createdAt}}</span>
+                  </button>}
+                </ng-container>}
+              </mat-menu>}
+
+
               <button mat-button [matMenuTriggerFor]="menu"><span class="material-icons menu-icons">person</span></button>
               <mat-menu #menu="matMenu">
                 @if (title == 'Resume') {
