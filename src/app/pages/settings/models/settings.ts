@@ -4,4 +4,5 @@ export interface AccountSettings{
  currentemail:string;
  currentpass:string;
  newpass:string;
+ phonenb:number
 }

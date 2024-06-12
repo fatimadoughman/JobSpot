@@ -55,7 +55,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authservice.checkAuthOnInit();
+    // this.authservice.checkAuthOnInit();
     this.fg = this.loginFormGroupService.getFormGroup();
   }
 
@@ -81,7 +81,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   }
 
   notauth() {
-    this.authservice.checkAuthOnInit();
+    // this.authservice.checkAuthOnInit();
     this.router.navigate([`${ApplicationRoutes.Empty}`]);
   }
 
@@ -160,7 +160,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
                     if (userDocId) {
                       this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
                     }
-                  
+
                   }else{
                     const q = query(collection(db, "postingjob"), where("uid", "==", user.uid));
                     const querySnapshot = await getDocs(q);

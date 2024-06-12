@@ -3,6 +3,7 @@ import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { Router } from '@angular/router';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
 
 @Component({
   selector: 'app-first-template',
@@ -14,10 +15,14 @@ import { Router } from '@angular/router';
 export class FirstTemplateComponent implements OnInit {
 
   isEditMode: boolean = false
-  
+  info: any;
+
   constructor(private router:Router,) { }
 
-  ngOnInit() {
+  async ngOnInit() {
+    const docid=localStorage.getItem('docid')
+    this.info = await this.getUserDataFromFirestore('Users',docid);
+    console.log(this.info)
   }
 
   onClickEdit() {
@@ -39,6 +44,24 @@ export class FirstTemplateComponent implements OnInit {
 
   backToChooseTemplate() {
     this.router.navigate([`${ApplicationRoutes.ChooseTemplate}`]);
+  }
+
+
+  async getUserDataFromFirestore(collection: string, docId: string) {
+    try {
+      const db = getFirestore();
+      const docRef = doc(db, collection, docId);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        return docSnap.data();
+      } else {
+        console.error(`No document found with ID: ${docId}`);
+        return null;
+      }
+    } catch (error) {
+      console.error('Error retrieving user data from Firestore:', error);
+      return null;
+    }
   }
 
 }

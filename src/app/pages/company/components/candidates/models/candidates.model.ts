@@ -1,5 +1,4 @@
 
-
 export interface Candidates {
     id: number
     fullname: string;

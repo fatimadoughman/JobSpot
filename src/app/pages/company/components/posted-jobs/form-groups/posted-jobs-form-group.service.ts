@@ -244,8 +244,6 @@ async  updateUsersWithApplyJobCounts() {
         query(collection(db, 'applyjob'), where('jobtitle', '==', jobTitle), where('companyName', '==', companyName))
       );
       const applyJobCount = postingJobQuerySnapshot.size;
-
-      // Update the current document in the 'postingjob' collection with the apply job count
       await updateDoc(userDoc.ref, { applyJobCount: applyJobCount });
 
     }

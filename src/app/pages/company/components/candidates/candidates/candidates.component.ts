@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { Candidates } from '../models/candidates.model';
-import { FormGroup, FormArray, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormArray, ReactiveFormsModule, FormsModule, FormControl, FormBuilder } from '@angular/forms';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { CandidatesFormGroupService } from '../form-groups/candidates-form-group.service';
 import { PostedJobsFormGroupService } from '../../posted-jobs/form-groups/posted-jobs-form-group.service';
@@ -11,29 +11,34 @@ import { AsyncPipe } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
+import {  doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
+import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 
 @Component({
   selector: 'app-candidates',
   templateUrl: './candidates.component.html',
   styleUrls: ['./candidates.component.scss'],
   standalone: true,
-  imports: [TableModule, ReactiveFormsModule, SelectButtonModule, DropdownModule, MatMenuModule,
+  imports: [TableModule, ReactiveFormsModule, SelectButtonModule, DropdownModule, MatMenuModule,FormsModule,
     AsyncPipe, MatProgressSpinnerModule
   ]
 })
 export class CandidatesComponent implements OnInit {
   fg: FormGroup;
+  interestedControl: FormControl = new FormControl();
   jobTitles: { name: string }[] = [];
   interestedOptions: any[] = [
     { icon: 'pi pi-check', value: 'accepted' },
     { icon: 'pi pi-question', value: 'pending' },
     { icon: 'pi pi-times', value: 'refused' }
   ];
+  selectedCandidateInterested: string = '';
+
   totalCount: number;
   pageSize = 5;
   pageIndex = 0;
-  selectedJobTitle: string = ''; // Add selected job title property
-  previousSelectedJobTitle: string = ''; // Add previous selected job title property
+  selectedJobTitle: string = '';
+  previousSelectedJobTitle: string = '';
   isSpinning$: Observable<boolean>;
   tableColumns: {
     displayName: string;
@@ -64,13 +69,106 @@ export class CandidatesComponent implements OnInit {
     private candidatesFormGroupService: CandidatesFormGroupService,
     private postedJobService: PostedJobsFormGroupService,
     private spinnerService: SpinnerService,
+    private fb:FormBuilder
+
   ) { }
 
   candidatesForm: FormGroup;
 
-  ngOnInit() {
+  onInterestedChange(event: any, email: string, jobTitle: string) {
+    console.log('Selected Candidate\'s Interest:', event.value);
+    this.interestedControl.setValue(event.value);
+    if (event.value === 'accepted') {
+      this.createNotification(email, jobTitle, 'accepted');
+    } else if (event.value === 'pending') {
+      this.createNotification(email, jobTitle, 'pending');
+    } else {
+      // Handle other values of event.value if needed
+      this.createNotification(email, jobTitle, 'rejected');
+    }
+  }
+
+
+
+ formatDate(date: Date): string {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+  let hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'pm' : 'am';
+  hours = hours % 12;
+  hours = hours ? hours : 12; // Handle midnight (0 hours)
+  const formattedTime = `${hours}:${minutes} ${ampm}`;
+  return `${month}/${day}/${year} ${formattedTime}`;
+}
+ currentDate = new Date();
+ formattedDateTime = this.formatDate(this.currentDate);
+
+
+
+ async createNotification(email: string, jobTitle: string, notificationType: string) {
+  const db = getFirestore();
+  const storage = getStorage();
+  const notificationId = `${email}_${jobTitle}`;
+
+  try {
+    const userDocRef = doc(db, 'Users', localStorage.getItem('docid'));
+    const userDocSnap = await getDoc(userDocRef);
+
+    if (userDocSnap.exists()) {
+      const userData = userDocSnap.data();
+      const logoRefPath = userData.question?.logoUrl;
+
+      if (logoRefPath) {
+        const logoRef = ref(storage, logoRefPath);
+        const logoUrl = await getDownloadURL(logoRef);
+
+        let message = '';
+
+        if (notificationType === 'accepted') {
+          message = `Your application for the job "${jobTitle}" has been accepted.`;
+        } else if (notificationType === 'pending') {
+          message = `Your application for the job "${jobTitle}" is pending review.`;
+        } else {
+
+          message = `Your application for the job "${jobTitle}" has been rejected`;
+        }
+
+        const notificationData = {
+          message: message,
+          createdAt: this.formattedDateTime,
+          email: email,
+          read: false,
+          notiID: notificationId,
+          userLogoUrl: logoUrl,
+          companyname: userData.question?.aboutcompany?.companyName
+        };
+
+        localStorage.setItem('notiId', notificationId);
+        const notificationRef = doc(db, 'Notifications', localStorage.getItem('notiId'));
+        await setDoc(notificationRef, notificationData);
+
+      } else {
+        console.error('Logo reference path is undefined:', userData);
+      }
+    } else {
+      console.error('User document not found:', email);
+    }
+  } catch (error) {
+    console.error('Error creating notification:', error);
+  }
+}
+
+
+
+  ngOnInit() {    this.fg = this.fb.group({
+    interested: this.interestedControl
+  });
+
     this.spinnerService.startSpinner();
     this.isSpinning$ = this.spinnerService.getSpinner();
+    this.postedJobService.getAllPostedaccounts()
     this.postedJobService.getAllPostedJobsFromFirestore('postingjob')
       .then((postedJobs: any[]) => {
         this.jobTitles = postedJobs.map(job => ({ name: job.jobtitle }));
@@ -89,11 +187,9 @@ export class CandidatesComponent implements OnInit {
   }
   filterCandidatesByJobTitle() {
     if (this.selectedJobTitle !== '') {
-      // Filter candidates only if a job title is selected
       const filteredCandidates = this.tableData.filter(candidate => candidate.jobtitle === this.selectedJobTitle);
       this.totalCount = filteredCandidates.length;
       if (this.selectedJobTitle !== this.previousSelectedJobTitle) {
-        // Filter candidates only if a different job title is selected
         const filteredCandidates = this.tableData.filter(candidate => candidate.jobtitle === this.selectedJobTitle);
         this.totalCount = filteredCandidates.length;
         this.tableData = filteredCandidates;
@@ -104,26 +200,20 @@ export class CandidatesComponent implements OnInit {
 
           this.cdr.detectChanges();
         })
-        // If the newly selected job title is the same as the previous one,
-        // display all jobs and then filter again
-
         return;
       }
 
     } else {
-      // Reset the tableData to the original dataset when no job title is selected
+
       if (!this.isFilteredData()) {
         this.loadCandidatesData();
       }
     }
-
-    // Update the previous selected job title
     this.previousSelectedJobTitle = this.selectedJobTitle;
   }
 
 
   isFilteredData(): boolean {
-    // Check if the current tableData is already filtered
     return this.tableData.length !== this.totalCount;
   }
 

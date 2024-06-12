@@ -55,7 +55,7 @@ export class ReviewJobComponent implements OnInit {
 
   async ngOnInit() {
     this.spinnerService.startSpinner();
-        this.isSpinning$ = this.spinnerService.getSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     const docIdNew = localStorage.getItem('docidnew');
     const docId = localStorage.getItem('docid');
     this.fg = this.reviewForm.getFormGroup();
@@ -216,7 +216,7 @@ export class ReviewJobComponent implements OnInit {
         this.postingInfo = await this.getUserDataFromFirestore('Users', docId);
       }
 
-      this.isDirty = false; 
+      this.isDirty = false;
     } catch (error) {
       console.error('Error updating document in Firestore:', error);
     }

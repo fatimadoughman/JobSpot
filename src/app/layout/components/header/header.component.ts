@@ -9,6 +9,8 @@ import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume
 import { MatMenuModule } from '@angular/material/menu';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { BaseComponent } from '@root/shared/components/base-component/base-component';
+import { NotificationService } from './Notification.service';
+import { MatDividerModule } from '@angular/material/divider';
 
 
 
@@ -17,26 +19,47 @@ import { BaseComponent } from '@root/shared/components/base-component/base-compo
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [MatToolbarModule, MatTabsModule, RouterModule, MatMenuModule]
+  imports: [MatToolbarModule, MatTabsModule, RouterModule, MatMenuModule,MatDividerModule]
 })
 export class HeaderComponent extends BaseComponent implements OnInit {
   auth: boolean = false;
+  notificationjob:boolean=false
   userRole$: Observable<string>;
   title: string;
   icon: string;
   firstLabel: string;
   secondLabel: string;
   goto: string;
+  unreadCount: number;
+  notification: any;
+  notif:any
+  notifications: any[] = [];
+  nn: Promise<void>;
+  role: string;
 
   constructor(private router: Router,
     // private userRoleService: UserRoleService,
     private dialog: MatDialog,
     private authService: AuthService,
     private cdr :ChangeDetectorRef,
-    public authservice:AuthService
+    public authservice:AuthService,
+    private notificationService: NotificationService
   ) { super() }
 
+
   ngOnInit(): void {
+
+  this.nn= this.notificationService.getAllPostedusers('Notifications')
+
+   .then((notifications: any[]) => {
+     this.notifications = notifications; 
+   })
+   .catch(error => {
+     console.error('Error retrieving notifications:', error);
+   });  console.log(this.nn),
+    this.notificationService.unreadCount$.subscribe(count => {
+      this.unreadCount = count;
+    });
      this.authService.checkAuthOnInit()
      localStorage.getItem('authtoken')
      const role= localStorage.getItem('userRole')
@@ -49,10 +72,21 @@ export class HeaderComponent extends BaseComponent implements OnInit {
     this.authService.authStatusChanged$.subscribe((authenticated: boolean) => {
       this.auth = authenticated;
       this.cdr.detectChanges();
+      if (role) {
+        this.role = role;
+        console.log(role)
+      }
+
     });
   };
 
 
+
+
+
+  resetUnreadCount() {
+    this.notificationService.resetUnreadCount();
+  }
 
   isOnLoginComponent():boolean{
     return this.router.url === '/find-jobs';
@@ -122,6 +156,12 @@ export class HeaderComponent extends BaseComponent implements OnInit {
 
   Onsignout() {
     this.authService.signOut();
+  }
+  formatDate(date: Date): string {
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
   }
 }
 

@@ -139,12 +139,22 @@ async onSubmitted() {
               userName: this.fg.get('fullName').value,
               createdAt: new Date().toISOString(),
               postingid: postingCustomDocId,
-              
+
             };
             await setDoc(postingDocRef, postingJobData);
             localStorage.setItem('postingid', postingCustomDocId);
           this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
         }
+        const notificationCustomDocId = this.generateCustomDocId();
+        const notifDocRef = doc(db, 'Notifications', notificationCustomDocId);
+        const postingJobData = {
+          uid: user.uid,
+          createdAt: new Date().toISOString(),
+          notifiid: notificationCustomDocId,
+
+        };
+        await setDoc(notifDocRef, postingJobData);
+        localStorage.setItem('Notifications', notificationCustomDocId);
         this.spinnerService.stopSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
       } else {

@@ -21,7 +21,7 @@
       </div>}
   </div>
   <div id="firstTemplate" class="w-[70%] flex flex-col justify-center items-start bg-[#FBFAFD] border border-t-0 border-neutral-200 px-12 pt-10 pb-20">
-    <p class="text-7xl text-firstTemplate font-extrabold tracking-wider pl-3 mb-10">Tonnie Thomsen</p>
+    <p class="text-7xl text-firstTemplate font-extrabold tracking-wider pl-3 mb-10 uppercase">{{info?.name}}</p>
     <div class="flex w-full justify-between items-start gap-10">
       <div class="w-[40%] border border-firstTemplate p-5 flex flex-col gap-6">
         <div class="flex flex-col gap-2">
@@ -32,34 +32,30 @@
           <p class="text-firstTemplate font-semibold text-xl tracking-wider">SKILLS</p>
           <div class="gap-1 flex flex-col">
             <p class="text-sm text-black">Time management</p>
-            <p class="text-sm text-black">Lesson planning</p>
-            <p class="text-sm text-black">Leadership</p>
-            <p class="text-sm text-black">Creative writing</p>
-            <p class="text-sm text-black">Swimming</p>
-            <p class="text-sm text-black">Singing</p>
+
           </div>
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-firstTemplate font-semibold text-xl tracking-wider">ADDRESS</p>
-          <p class="text-sm text-black">Nabatieh, Lebanon</p>
+          <p class="text-sm text-black">{{info.question?.location.city}}</p>
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-firstTemplate font-semibold text-xl tracking-wider">PHONE</p>
-          <p class="text-sm text-black">76773804</p>
+          <p class="text-sm text-black">{{info.phone}}</p>
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-firstTemplate font-semibold text-xl tracking-wider">EMAIL</p>
-          <p class="text-sm text-black">Thneali&#64;gmail.com</p>
+          <p class="text-sm text-black">{{info.email}}</p>
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-firstTemplate font-semibold text-xl tracking-wider">LINKS</p>
-          <p class="text-sm text-black">Throne/facebook.com</p>
+          <p class="text-sm text-black">{{info.name}}.com</p>
         </div>
         <div class="flex flex-col gap-2">
           <p class="text-firstTemplate font-semibold text-xl tracking-wider">LANGUAGE</p>
           <div lass="flex flex-col gap-0">
             <p class="text-sm text-black">English - native</p>
-            <p class="text-sm text-black">Frensh - good</p>
+       
           </div>
         </div>
       </div>
