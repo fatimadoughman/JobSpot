@@ -11,7 +11,7 @@ export class CandidatesFormGroupService {
 
   getFormGroup(item: Candidates): FormGroup {
     return new FormGroup({
-      id: new FormControl(item.id || null),
+      userId: new FormControl(item.userId || null),
       fullname: new FormControl(item.fullname || null),
       email: new FormControl(item.email || null),
       jobtitle: new FormControl(item.jobtitle || null),
@@ -23,7 +23,7 @@ export class CandidatesFormGroupService {
 
   getValueFromFormGroup(fg: FormGroup): Candidates {
     return {
-      id: fg.controls.id.value,
+      userId: fg.controls.userId.value,
       fullname: fg.controls.fullname.value,
       email: fg.controls.email.value,
       jobtitle: fg.controls.jobtitle.value,
@@ -36,12 +36,12 @@ export class CandidatesFormGroupService {
 
   createCandidateFormGroup(candidate: Candidates): FormGroup {
     const formGroup = this.fb.group({
-      id: [candidate.id || null],
+      userId: [candidate.userId || null],
       name: candidate.fullname || null,
       email: [candidate.email || null],
       jobtitle: [candidate.jobtitle || null],
       prevjob: [candidate.prevjob || null],
-      interested: [candidate.interested || null], // Make sure 'interested' is included here
+      interested: [candidate.interested || null],
       phonenb: [candidate.phonenb || null],
     });
 

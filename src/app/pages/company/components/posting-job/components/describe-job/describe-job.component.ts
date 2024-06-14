@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectorRef, Component,  OnInit } from '@angular/core';
+import { FormArray,  FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
@@ -17,7 +17,7 @@ import { SpinnerService } from '@root/shared/services/spinner.service';
   templateUrl: './describe-job.component.html',
   styleUrls: ['./describe-job.component.scss'],
   standalone:true,
-  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, MatProgressSpinnerModule],
+  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, MatProgressSpinnerModule,FormsModule],
 })
 export class DescribeJobComponent implements OnInit {
 fg:FormGroup;
@@ -33,10 +33,19 @@ constructor(private describejobformservice:DescribeFormGroupService,
   private router: Router,
   private cdr: ChangeDetectorRef,
   private authservice:AuthService,
-  private spinnerService: SpinnerService
+  private spinnerService: SpinnerService,
+
 ){}
 
+addInput() {
+  this.skills.push('');
+}
 
+removeSkill(index: number) {
+  this.skills.splice(index, 1);
+
+
+}
 
 
 radioOptions = [
@@ -83,9 +92,7 @@ async getUserDataFromFirestore(docId: string) {
   }
 }
 
-getFormControl(key: string): FormControl {
-return this.fg.controls[key] as FormControl;
-}
+
 async onClickSave() {
 if (this.fg.valid) {
 try {
@@ -111,20 +118,30 @@ this.cdr.detectChanges();
 }
 
 
-addInput() {
-  this.skills.push('');
-  if (this.skills.length > 7) {
-    this.buttonDisabled = true;
-  }
-
-}
 removeJobTitle(index: number) {
   this.skills.splice(index, 1);
   this.buttonDisabled = false;
 
 }
+addSkill(): void {
+  const skillsFormArray = this.fg.get('skills') as FormArray;
+  skillsFormArray.push(new FormControl(''));
+  this.skills.push('');
+  this.updateButtonState();
+}
+
+updateButtonState(): void {
+  this.buttonDisabled = this.skills.length >= 7;
+}
+
+getFormControl(key: string): FormControl {
+  return this.fg.controls[key] as FormControl;
+}
 
 
 }
+
+
+
 
 

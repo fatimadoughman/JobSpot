@@ -59,7 +59,7 @@ export class CandidatesComponent implements OnInit {
       key: 'phonenb',
     }, {
       displayName: 'Recent experience',
-      key: 'prevjob',
+      key: '',
     },
   ];
   tableData: Candidates[] = [];
@@ -75,16 +75,16 @@ export class CandidatesComponent implements OnInit {
 
   candidatesForm: FormGroup;
 
-  onInterestedChange(event: any, email: string, jobTitle: string) {
+  onInterestedChange(event: any, userId: string, email: string, jobTitle: string) {
     console.log('Selected Candidate\'s Interest:', event.value);
     this.interestedControl.setValue(event.value);
     if (event.value === 'accepted') {
-      this.createNotification(email, jobTitle, 'accepted');
+      this.createNotification(userId, email, jobTitle, 'accepted');
     } else if (event.value === 'pending') {
-      this.createNotification(email, jobTitle, 'pending');
+      this.createNotification(userId, email, jobTitle, 'pending');
     } else {
       // Handle other values of event.value if needed
-      this.createNotification(email, jobTitle, 'rejected');
+      this.createNotification(userId, email, jobTitle, 'rejected');
     }
   }
 
@@ -105,12 +105,10 @@ export class CandidatesComponent implements OnInit {
  currentDate = new Date();
  formattedDateTime = this.formatDate(this.currentDate);
 
-
-
- async createNotification(email: string, jobTitle: string, notificationType: string) {
+ async createNotification(userId: string, email: string, jobTitle: string, notificationType: string) {
   const db = getFirestore();
   const storage = getStorage();
-  const notificationId = `${email}_${jobTitle}`;
+  const notificationId = `${email}_${notificationType}`;
 
   try {
     const userDocRef = doc(db, 'Users', localStorage.getItem('docid'));
@@ -131,7 +129,6 @@ export class CandidatesComponent implements OnInit {
         } else if (notificationType === 'pending') {
           message = `Your application for the job "${jobTitle}" is pending review.`;
         } else {
-
           message = `Your application for the job "${jobTitle}" has been rejected`;
         }
 
@@ -140,13 +137,15 @@ export class CandidatesComponent implements OnInit {
           createdAt: this.formattedDateTime,
           email: email,
           read: false,
+          jobtitle: jobTitle,
+          uid: userId,
           notiID: notificationId,
           userLogoUrl: logoUrl,
+          role: "jobseeker",
           companyname: userData.question?.aboutcompany?.companyName
         };
 
-        localStorage.setItem('notiId', notificationId);
-        const notificationRef = doc(db, 'Notifications', localStorage.getItem('notiId'));
+        const notificationRef = doc(db, 'NotificationsJob', notificationId);
         await setDoc(notificationRef, notificationData);
 
       } else {
@@ -159,6 +158,7 @@ export class CandidatesComponent implements OnInit {
     console.error('Error creating notification:', error);
   }
 }
+
 
 
 

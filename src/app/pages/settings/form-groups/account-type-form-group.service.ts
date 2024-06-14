@@ -29,7 +29,7 @@ getFormGroup(): FormGroup {
         currentemail: new FormControl(null,[Validators.required, Validators.email]),
         currentpass: new FormControl(null,),
         newpass: new FormControl(null,),
-        phonenb: new FormControl(null,[Validators.required,exactLengthValidator(7),Validators.required])
+        phonenb: new FormControl(null,[Validators.required,exactLengthValidator(8),Validators.required])
     });
 }
 

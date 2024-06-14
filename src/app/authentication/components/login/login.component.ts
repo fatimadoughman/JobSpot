@@ -21,6 +21,7 @@ import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+// import {  NotificationjobService } from '@root/layout/components/header/Notification.service';
 
 @Component({
   selector: 'app-login',
@@ -49,13 +50,14 @@ export class LoginComponent extends BaseComponent implements OnInit {
     private userRoleService: UserRoleService,
     private messageService: MessageService,
     private authservice: AuthService,
-    private spinnerService: SpinnerService
+    private spinnerService: SpinnerService,
+    // private notificationjobService: NotificationjobService
   ) {
     super();
   }
 
   ngOnInit(): void {
-    // this.authservice.checkAuthOnInit();
+    this.authservice.checkAuthOnInit();
     this.fg = this.loginFormGroupService.getFormGroup();
   }
 
@@ -158,6 +160,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
                     const userId = user.uid;
                     const userDocId = await this.getUserDocIdFromuserid(userId);
                     if (userDocId) {
+
                       this.router.navigate([`${ApplicationRoutes.FindJobs}`]);
                     }
 
@@ -184,6 +187,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
                     const userId = user.uid;
                     const userDocId = await this.getUserDocIdFromuserid(userId);
                     if (userDocId) {
+
                       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
                     }
                   }

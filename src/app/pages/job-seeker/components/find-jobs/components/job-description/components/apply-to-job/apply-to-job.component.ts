@@ -15,6 +15,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 import { Observable } from 'rxjs';
 
+
+
 @Component({
   selector: 'app-apply-to-job',
   templateUrl: './apply-to-job.component.html',
@@ -86,8 +88,12 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
         this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);
         const userData = this.fg.value;
-        await this.applytojobgroupservice.addFormDataToFirestore(userData, this.uploadedFile, this.jobDescription.companyName,this.jobDescription.jobTitle);
+        await this.applytojobgroupservice.addFormDataToFirestore(userData, this.uploadedFile, this.jobDescription.companyName,this.jobDescription.jobTitle,this.jobDescription.logo,this.jobDescription.userId);
         console.log('User data added to Firestore successfully');
+        this.applytojobgroupservice.createNotification(localStorage.getItem('applyid'))
+        this.applytojobgroupservice.fetchNotifications(localStorage.getItem('userId'))
+        this.applytojobgroupservice.createNotification1(localStorage.getItem('applyid'))
+        this.applytojobgroupservice.fetchNotifications1(localStorage.getItem('userId'))
         const value = false;
         this.closeApply.emit(value);
         this.spinnerService.stopSpinner();
@@ -100,5 +106,6 @@ export class ApplyToJobComponent extends  BaseComponent implements OnInit  {
       this.showErrorMessage = true;
     }
   }
+
 
 }

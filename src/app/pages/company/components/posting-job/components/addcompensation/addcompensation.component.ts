@@ -75,7 +75,9 @@ isPayTypeSingle: boolean = true;
       const userData = this.fg.value;
       await this.copmenstaionformgroup.addFormDataToFirestore(userData);
       console.log('User data added to Firestore successfully');
-      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);  this.copmenstaionformgroup.createNotification()
+      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+        this.copmenstaionformgroup.createNotification()
+        this.copmenstaionformgroup.createNotification1()
       this.spinnerService.stopSpinner();
       this.isSpinning$ = this.spinnerService.getSpinner();
     } catch (error) {
@@ -101,6 +103,7 @@ async onClickFinish() {
       await this.copmenstaionformgroup.addFormDataToFirestore(userData);
       console.log('User data added to Firestore successfully');
       this.copmenstaionformgroup.createNotification()
+      this.copmenstaionformgroup.createNotification1()
       this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
       this.spinnerService.stopSpinner();
                   this.isSpinning$ = this.spinnerService.getSpinner();

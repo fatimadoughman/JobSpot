@@ -1,6 +1,7 @@
 
 export interface Candidates {
-    id: number
+
+    userId: number
     fullname: string;
     email: string;
     phonenb:String

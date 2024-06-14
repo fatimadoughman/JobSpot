@@ -78,8 +78,30 @@
     padding: 0 8px;
     font-size: 12px;
     position: absolute;
-    top: 5px;
+    top: 2px;
     right: 5px;
   }
+  .notification-menu {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .notification-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+  }
+
+  .notification-menu button.mat-menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 5px 10px;
+  }
+
+  .notification-menu mat-divider {
+    margin: 2px 0;
+  }
+
 
 }
