@@ -3,16 +3,32 @@
     <span class="material-icons text-neutral-700">stars</span>
     <div class="flex flex-col">
       <p class=" font-medium text-lg">Skills</p>
-      <p class=" text-sm"> drawing</p>
+      @if (skillsInfo?.profile?.qualifications?.skills?.skill1) {
+        <p class="text-sm">
+          @if (skillsInfo.profile.qualifications.skills?.year) {
+            {{skillsInfo.profile.qualifications.skills?.year}} years of experience in }
+          {{skillsInfo.profile.qualifications.skills?.skill1}}
+          @if (skillsInfo.profile.qualifications.skills?.skill2) {
+             - {{skillsInfo.profile.qualifications.skills?.skill2}} }
+          @if (skillsInfo.profile.qualifications.skills?.skill3) {
+           - {{skillsInfo.profile.qualifications.skills?.skill3}} }
+        </p>}     
     </div>
   </div>
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="Add skill" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false" [closable]="false">
+    @if((isSpinning$|async)){
+      <div class="spinner h-52">
+          <mat-spinner color="accent"></mat-spinner>
+      </div>
+      }
     <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
       <div class="flex flex-col gap-1">
-        <p class="font-medium">Skill<span class="text-accent">*</span></p>
-        <app-text-input [title]="''"  [control]="getFormControl('skill')"  class="rounded-lg w-full border"></app-text-input>
+        <p class="font-medium">Skills</p>
+        <app-text-input [title]="'1'" [showTitleAbove]="false"  [control]="getFormControl('skill1')"  class="rounded-lg w-full border"></app-text-input>
+        <app-text-input [title]="'2'" [showTitleAbove]="false"  [control]="getFormControl('skill2')"  class="rounded-lg w-full border"></app-text-input>
+        <app-text-input [title]="'3'" [showTitleAbove]="false"  [control]="getFormControl('skill3')"  class="rounded-lg w-full border"></app-text-input>
       </div>
       <div class="flex flex-col gap-1">
         <p class="font-medium">Years of experience</p>
@@ -21,7 +37,7 @@
       <mat-divider class="my-3"></mat-divider>
       <div class="flex gap-3 justify-end">
             <button class="cancelbtn" (click)="cancel()"> Cancel</button>
-            <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button>
+            <!-- <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button> -->
             <button  class="savebtn" (click)="save()"> Save</button>
       </div>
     </form>

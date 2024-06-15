@@ -55,7 +55,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.authservice.checkAuthOnInit();
+    this.authservice.checkAuthOnInit();
     this.fg = this.loginFormGroupService.getFormGroup();
   }
 

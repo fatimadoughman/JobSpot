@@ -3,25 +3,50 @@
     <span class="material-icons text-neutral-700">language</span>
     <div class="flex flex-col">
       <p class=" font-medium text-lg">Language</p>
-      <p class=" text-sm">English</p>
+      @if (languageInfo?.profile?.qualifications?.language?.language1) {
+        <p class="text-sm">
+          {{languageInfo.profile.qualifications.language?.proficiency1}}
+            in {{languageInfo.profile.qualifications.language?.language1}}
+          @if (languageInfo.profile.qualifications.language?.language2) {
+            - {{languageInfo.profile.qualifications.language?.proficiency2}}
+              in {{languageInfo.profile.qualifications.language?.language2}}
+          }
+        </p>}
     </div>
   </div>
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="Add language" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }"[closable]="false" [draggable]="false" [resizable]="false">
-    <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
-      <div class="flex flex-col gap-1">
-        <p class="font-medium">Language<span class="text-accent">*</span></p>
-        <app-text-input [title]="''"  [control]="getFormControl('language')"  class="rounded-lg w-full border"></app-text-input>
+    @if((isSpinning$|async)){
+      <div class="spinner h-52">
+          <mat-spinner color="accent"></mat-spinner>
       </div>
-      <div class="flex flex-col gap-1">
-        <p class="font-medium">Proficiency <span class="text-accent">*</span></p>
-        <app-text-input [title]="''"  [control]="getFormControl('proficiency')" class="rounded-lg w-full border" ></app-text-input>
+      }
+    <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
+      <div class="flex justify-between">
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Language<span class="text-accent">*</span></p>
+          <app-text-input [title]="''"  [control]="getFormControl('language1')"  class="rounded-lg w-full border"></app-text-input>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Proficiency <span class="text-accent">*</span></p>
+          <app-text-input [title]="''"  [control]="getFormControl('proficiency1')" class="rounded-lg w-full border" ></app-text-input>
+        </div>
+      </div>
+      <div class="flex justify-between">
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Language</p>
+          <app-text-input [title]="''"  [control]="getFormControl('language2')"  class="rounded-lg w-full border"></app-text-input>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Proficiency </p>
+          <app-text-input [title]="''"  [control]="getFormControl('proficiency2')" class="rounded-lg w-full border" ></app-text-input>
+        </div>
       </div>
       <mat-divider class="my-3"></mat-divider>
       <div class="flex gap-3 justify-end">
             <button class="cancelbtn" (click)="cancel()"> Cancel</button>
-            <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button>
+            <!-- <button class="cancelbtn " (click)="saveandopenagain()"> Save and add another</button> -->
             <button  class="savebtn" (click)="save()"> Save</button>
       </div>
     </form>

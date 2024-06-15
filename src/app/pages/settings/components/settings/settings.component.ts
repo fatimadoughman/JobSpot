@@ -1,3 +1,4 @@
+import { NgClass } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { AccountSettingsComponent } from '../account-settings/account-settings.component';
 import { PrivateSettingsComponent } from '../private-settings/private-settings.component';
@@ -9,7 +10,7 @@ import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.scss'],
   standalone:true,
-  imports:[AccountSettingsComponent,PrivateSettingsComponent,RouterOutlet]
+  imports:[AccountSettingsComponent,PrivateSettingsComponent,RouterOutlet, NgClass]
 })
 export class SettingsComponent implements OnInit {
   activeSection: string;

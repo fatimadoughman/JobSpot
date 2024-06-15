@@ -5,12 +5,16 @@ import { MatDividerModule } from '@angular/material/divider';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { PostedJobsFormGroupService } from '@root/pages/company/components/posted-jobs/form-groups/posted-jobs-form-group.service';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 
 @Component({
   selector: 'app-all-jobs',
   standalone: true,
-  imports: [TableModule, ButtonModule, MatDividerModule],
+  imports: [TableModule, ButtonModule, MatDividerModule, AsyncPipe, MatProgressSpinnerModule],
   templateUrl: './all-jobs.component.html',
   styleUrl: './all-jobs.component.scss'
 })
@@ -20,15 +24,21 @@ export class AllJobsComponent implements OnInit {
   totalCount: number;
   pageSize = 5;
   pageIndex = 0;
+  isSpinning$: Observable<boolean>;
 
   constructor(
     private router: Router,
     private postedJobsFormGroupService: PostedJobsFormGroupService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private spinnerService: SpinnerService
   ) {}
 
   ngOnInit(): void {
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     this.fetchJobs();
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
 
   async fetchJobs() {

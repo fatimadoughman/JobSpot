@@ -1,26 +1,38 @@
-.savebtn{
-  @apply text-base font-medium px-3 py-2;
-  background-color:var(--accent-color)!important;
-  border: 1.5px solid var(--accent-color) !important;
-  color:  white!important;
-  border-radius: 10px;
-}
+::ng-deep{
+  .savebtn{
+    @apply text-base font-medium px-3 py-2;
+    background-color:var(--accent-color)!important;
+    border: 1.5px solid var(--accent-color) !important;
+    color:  white!important;
+    border-radius: 10px;
+  }
+  
+  .savebtn:hover {
+    background-color:white  !important;
+    color: var(--accent-color) !important;
+  }
+  
+  .cancelbtn{
+    @apply text-base font-medium px-3 py-2;
+    background-color:white!important;
+    border: 1.5px solid rgb(222, 221, 221) !important;
+    color:  var(--accent-color)!important;
+    border-radius: 10px !important;
+  
+  }
+  
+  .cancelbtn:hover {
+    background-color:rgb(224, 215, 255)  !important;
+    color: var(--accent-color) !important;
+  }
 
-.savebtn:hover {
-  background-color:white  !important;
-  color: var(--accent-color) !important;
-}
+  .w-field {
+    width: 90% !important;
+  }
 
-.cancelbtn{
-  @apply text-base font-medium px-3 py-2;
-  background-color:white!important;
-  border: 1.5px solid rgb(222, 221, 221) !important;
-  color:  var(--accent-color)!important;
-  border-radius: 10px !important;
-
-}
-
-.cancelbtn:hover {
-  background-color:rgb(224, 215, 255)  !important;
-  color: var(--accent-color) !important;
+  mat-label {
+    display: flex !important;
+    justify-content: center !important;
+    width: 10% !important;
+  }
 }

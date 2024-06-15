@@ -13,6 +13,10 @@ export class PrivateSettingsComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    const targetElement = document.getElementById('private-settings')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
   }
 
 }

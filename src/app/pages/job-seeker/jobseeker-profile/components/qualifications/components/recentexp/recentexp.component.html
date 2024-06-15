@@ -3,24 +3,51 @@
     <span class="material-icons text-neutral-700">work</span>
     <div class="flex flex-col">
       <p class=" font-medium text-lg">More recent work experience</p>
-      <p class=" text-sm">High school diploma or GED</p>
+      @if (recentInfo?.profile?.qualifications?.recent?.jobtitle1) {
+        <p class="text-sm">
+          {{recentInfo.profile.qualifications.recent?.jobtitle1}}
+          <!-- @if (recentInfo.profile.qualifications.recent?.company1) { -->
+            at {{recentInfo.profile.qualifications.recent?.company1}}
+          @if (recentInfo.profile.qualifications.recent?.jobtitle2) {
+            - {{recentInfo.profile.qualifications.recent?.jobtitle2}}
+            <!-- @if (recentInfo.profile.qualifications.recent?.company2) { -->
+              at {{recentInfo.profile.qualifications.recent?.company2}}
+          }
+        </p>}
     </div>
   </div>
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="More recent work experience" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false" [closable]="false">
-    <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
-      <div class="flex flex-col gap-1">
-        <p class="font-medium">Job title<span class="text-accent">*</span></p>
-        <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-full border"></app-text-input>
+    @if((isSpinning$|async)){
+      <div class="spinner h-52">
+          <mat-spinner color="accent"></mat-spinner>
       </div>
-      <div class="flex flex-col gap-1">
-        <p class="font-medium">Company</p>
-        <app-text-input [title]="''"  [control]="getFormControl('company')" class="rounded-lg w-full border" ></app-text-input>
+      }
+    <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
+      <div class="flex justify-between">
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Job title<span class="text-accent">*</span></p>
+          <app-text-input [title]="''"  [control]="getFormControl('jobtitle1')"  class="rounded-lg w-full border"></app-text-input>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Company<span class="text-accent">*</span></p>
+          <app-text-input [title]="''"  [control]="getFormControl('company1')" class="rounded-lg w-full border" ></app-text-input>
+        </div>
+      </div>
+      <div class="flex justify-between">
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Job title</p>
+          <app-text-input [title]="''"  [control]="getFormControl('jobtitle2')"  class="rounded-lg w-full border"></app-text-input>
+        </div>
+        <div class="flex flex-col gap-1">
+          <p class="font-medium">Company</p>
+          <app-text-input [title]="''"  [control]="getFormControl('company2')" class="rounded-lg w-full border" ></app-text-input>
+        </div>
       </div>
       <mat-divider class="my-3"></mat-divider>
       <div class="flex gap-3 justify-end">
-             <button class="deletebtn " (click)="delete()"> Delete</button>
+             <!-- <button class="deletebtn " (click)="delete()"> Delete</button> -->
              <button class="cancelbtn" (click)="cancel()"> Cancel</button>
             <button  class="savebtn" (click)="save()"> Save</button>
       </div>

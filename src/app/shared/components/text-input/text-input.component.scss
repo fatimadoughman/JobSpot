@@ -1,4 +1,8 @@
 :host ::ng-deep {
+    .w-field {
+        width: 70%;
+    }
+
     .mat-mdc-form-field-wrapper {
         padding-bottom: 1em !important;
     }

@@ -4,7 +4,7 @@
         {{title}}
     </mat-label>
     }
-    <div [ngClass]="{'w-[70%]': title&&!showTitleAbove,'w-full': !title||(title&&showTitleAbove)}">
+    <div [ngClass]="{'w-field': title&&!showTitleAbove,'w-full': !title||(title&&showTitleAbove)}">
         <mat-form-field color="accent" floatLabel="always" class="text-xs w-full">
             @if(title&&showTitleAbove){
             <mat-label class="font-medium text-lg mt-5 text-neutral-800">
