@@ -91,6 +91,10 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   resetUnreadCount() {
     this.notificationjobservice.resetUnreadCount();
   }
+  gotomessages()
+  {
+    this.router.navigate([`${ApplicationRoutes.chat}`]);
+  }
 
 
 

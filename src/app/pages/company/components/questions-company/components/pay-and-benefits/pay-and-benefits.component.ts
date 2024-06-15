@@ -44,7 +44,7 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   ];
 
 
-  selectedBenefits: boolean[] = [false, false, false, false]; // Initialize with false for each checkbox
+  selectedBenefits: boolean[] = [false, false, false, false];
 
 
   toggleCheckbox(index: number): void {

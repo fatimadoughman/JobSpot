@@ -26,6 +26,27 @@ export const routes: Routes = [
                 ).then(mod => mod.LandingComponent)
             },
             {
+              path: ApplicationRoutes.message,
+              loadComponent: () => import('./pages/communication/Chatting/Chatting.component'
+              ).then(mod => mod.ChattingComponent)
+          },
+          {
+            path: ApplicationRoutes.sendmessage,
+            loadComponent: () => import('./pages/communication/messagebox/messagebox.component'
+            ).then(mod => mod.MessageboxComponent)
+        },
+        {
+          path: ApplicationRoutes.chat,
+          loadComponent: () => import('./pages/communication/Chat/Chat.component'
+          ).then(mod => mod.ChatComponent)
+      },
+        {
+          path: ApplicationRoutes.empty,
+          loadComponent: () => import('./pages/communication/Empty/Empty.component'
+          ).then(mod => mod.EmptyComponent)
+      },
+ 
+            {
                 path: ApplicationRoutes.FindJobs,
                 loadComponent: () => import('./pages/job-seeker/components/find-jobs/components/find-jobs/find-jobs.component'
                 ).then(mod => mod.FindJobsComponent),

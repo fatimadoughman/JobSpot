@@ -91,6 +91,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
   generateCustomDocId2() {
     return 'job_' + Date.now();
 }
+
 async onSubmitted() {
   if (this.fg.valid) {
     try {
@@ -133,10 +134,6 @@ async onSubmitted() {
           };
           await setDoc(applyDocRef, applyJobData);
           localStorage.setItem('applyid', applyCustomDocId);
-
-
-
-
           this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
         } else if (this.role === 'Company') {
           const postingCustomDocId = this.generateCustomDocId();
@@ -154,6 +151,7 @@ async onSubmitted() {
 
           this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
         }
+
         const notificationCustomDocId = this.generateCustomDocId();
         const notifDocRef = doc(db, 'NotificationsJob', notificationCustomDocId);
         const postingJobData = {
@@ -164,6 +162,7 @@ async onSubmitted() {
         };
         await setDoc(notifDocRef, postingJobData);
         localStorage.setItem('NotificationsJob', notificationCustomDocId);
+
         const notificationCustomDwocId = this.generateCustomDocId();
         const notifDocRwef = doc(db, 'NotificationsComp', notificationCustomDwocId);
         const notiJobData = {
@@ -174,6 +173,27 @@ async onSubmitted() {
         };
         await setDoc(notifDocRwef, notiJobData);
         localStorage.setItem('NotificationsComp', notificationCustomDocId);
+
+
+
+        const messageCustomDwocId = this.generateCustomDocId();
+        const messageDocRwef = doc(db, 'Messages', messageCustomDwocId);
+        const messageData = {
+          Senderid: user.uid,
+          createdAt: new Date().toLocaleString('en-US', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        }),
+          MessageId: messageCustomDwocId,
+
+        };
+        await setDoc(messageDocRwef, messageData);
+        localStorage.setItem('Messages', messageCustomDwocId);
+
         this.spinnerService.stopSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
       } else {
