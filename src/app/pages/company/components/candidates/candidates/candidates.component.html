@@ -29,7 +29,7 @@
             </td> }
             <td class="cursor-pointer">
               <div  class="flex gap-2 justify-center items-center">
-      <p-selectButton [options]="interestedOptions"[(ngModel)]="item.interested"(onChange)="onInterestedChange($event, item.email, item.jobtitle)">
+      <p-selectButton [options]="interestedOptions"[(ngModel)]="item.interested"(onChange)="onInterestedChange($event,item.userId ,item.email, item.jobtitle)">
          <ng-template let-item pTemplate>
           <i class="text-sm" [class]="item.icon"></i>
              </ng-template>

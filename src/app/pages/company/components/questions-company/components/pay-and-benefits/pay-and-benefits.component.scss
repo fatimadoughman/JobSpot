@@ -87,3 +87,14 @@
     }
 
 }
+.checkbox {
+  /* Adjust width and height of the checkbox */
+  width: 20px !important;
+  height: 20px;
+  /* Optional: Add more styles to customize appearance */
+}
+
+.p-checkbox {
+  /* Optional: Adjust margin or padding between checkbox and label */
+  margin-left: 10px; /* Example margin */
+}

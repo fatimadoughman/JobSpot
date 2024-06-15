@@ -1,6 +1,6 @@
 import { PayAndBenefitsFormGroupService } from '../../form-groups/pay-and-benefits-form-group.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, FormControl, ReactiveFormsModule, FormArray, FormsModule, } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { Router } from '@angular/router';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
@@ -14,10 +14,11 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 
+
 @Component({
   selector: 'app-pay-and-benefits',
   standalone: true,
-  imports: [MatDividerModule, TextInputComponent, ReactiveFormsModule, CheckboxModule, DropdownModule,
+  imports: [MatDividerModule, TextInputComponent, ReactiveFormsModule, CheckboxModule, DropdownModule,FormsModule,
     AsyncPipe, MatProgressBarModule, AsyncPipe],
   templateUrl: './pay-and-benefits.component.html',
   styleUrl: './pay-and-benefits.component.scss'
@@ -35,12 +36,21 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
     { name: 'per day' },
     { name: 'per hour' }
   ];
-  benefitOptions: {label: string, value: string}[] = [
-    { label: 'Health insurance', value: 'Health insurance' },
-    { label: 'Team summits', value: 'Team summits' },
-    { label: 'Commuter benefits', value: 'Commuter benefits' },
-    { label: 'Performance bonus', value: 'Performance bonus' }
+  benefitOptions: string[] = [
+    'Health insurance',
+    'Team summits',
+    'Commuter benefits',
+    'Performance bonus'
   ];
+
+
+  selectedBenefits: boolean[] = [false, false, false, false]; // Initialize with false for each checkbox
+
+
+  toggleCheckbox(index: number): void {
+    this.selectedBenefits[index] = !this.selectedBenefits[index];
+    console.log('Selected Benefits:', this.selectedBenefits);
+  }
 
   constructor(private router: Router,
     private payAndBenefitsFormGroupService: PayAndBenefitsFormGroupService,
@@ -48,27 +58,45 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private spinnerService: SpinnerService) {
       super();
+
     }
+
 
   ngOnInit(): void {
     this.companyName$ = this.companyNameService.getCompanyNameObservable();
     this.fg = this.payAndBenefitsFormGroupService.getFormGroup();
+    this.fg.addControl('others', new FormControl(false));
   }
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;
   }
 
-  handleCheckboxChange(event: any) {
-    this.isOthers = event.checked.length;
+  handleCheckboxChange(event: any, index?: number) {
+    const control = this.fg.controls.benefits as FormArray;
+    if (index !== undefined) {
+      control.at(index).setValue(event.checked);
+    } else {
+      this.fg.controls.others.setValue(event.checked);
+    }
   }
+
+
 
   async onClickNext() {
     if (this.fg.valid) {
       try {
+
         this.spinnerService.startSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
-        const userData = this.fg.value;
+        const { minPay, paymentUnit } = this.fg.value;
+        const selectedValues = this.benefitOptions.filter((_, index) => this.selectedBenefits[index]);
+
+        const userData = {
+          minPay,
+          paymentUnit,
+          benefits: selectedValues
+        };
         await this.payAndBenefitsFormGroupService.addFormDataToFirestore(userData);
         this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
         this.spinnerService.stopSpinner();
@@ -87,5 +115,6 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   onClickBack(){
     this.router.navigate([`${ApplicationRoutes.OnlinePresence}`]);
   }
+
 
 }

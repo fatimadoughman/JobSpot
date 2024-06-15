@@ -5,8 +5,6 @@ import { collection, doc, getDoc, getDocs, getFirestore, query, setDoc, where} f
 import { minLessThanMaxValidator } from '@root/shared/automatic-form-validation/validators';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 
-
-
 @Injectable({
   providedIn: 'root'
 })
@@ -21,8 +19,7 @@ export class CompensationFormGroupService {
              min: new FormControl(null),
              max: new FormControl(null),
              rate: new FormControl(null),
-             single: new FormControl(null),
-        }, { validators: minLessThanMaxValidator('min', 'max') });
+             single: new FormControl(null),}, { validators: minLessThanMaxValidator('min', 'max') });
 
     return this.compensationForm;
     }
@@ -48,6 +45,10 @@ export class CompensationFormGroupService {
         console.error("Error adding data to postingjob document:", error);
       }
     }
+
+
+
+
 
     async createNotification() {
       const db = getFirestore();
@@ -78,16 +79,26 @@ export class CompensationFormGroupService {
             const email = userData.email;
             const notificationId = `${email}_${jobtitle}`;
             const notificationData = {
-              message: `There is a job posting that matches your job title: ${jobtitle}`,
-              createdAt: this.formatDate,
+              message: `There is a job posting that matches your job title: ${jobtitle} `,
+              createdAt: new Date().toLocaleString('en-US', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+              }),
               email: email,
               read: false,
               notiID: notificationId,
               userLogoUrl: logoUrl,
+              role:"jobseeker",
+              jobtitle:jobtitle,
+              uid:userData.uid,
               companyname: postingData.companyname
             };
 
-            const notificationRef = doc(db, 'Notifications', notificationId);
+            const notificationRef = doc(db, 'NotificationsJob', notificationId);
             await setDoc(notificationRef, notificationData);
           });
         } else {
@@ -104,21 +115,66 @@ export class CompensationFormGroupService {
 
 
 
-   formatDate(date: Date): string {
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-    let hours = date.getHours();
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'pm' : 'am';
-    hours = hours % 12;
-    hours = hours ? hours : 12; // Handle midnight (0 hours)
-    const formattedTime = `${hours}:${minutes} ${ampm}`;
-    return `${month}/${day}/${year} ${formattedTime}`;
-  }
-   currentDate = new Date();
-   formattedDateTime = this.formatDate(this.currentDate);
 
+   async createNotification1() {
+    const db = getFirestore();
+    const storage = getStorage();
+    const postingId = localStorage.getItem('docidnew');
+
+    try {
+      const postingDocRef = doc(db, 'postingjob', postingId);
+      const postingDocSnap = await getDoc(postingDocRef);
+
+      if (postingDocSnap.exists()) {
+        const postingData = postingDocSnap.data();
+        const logoRefPath = postingData.logoUrl;
+        const jobtitle=postingData.jobtitle
+        const companyname=postingData.companyname
+        console.log(postingData)
+
+        let logoUrl = '';
+        if (logoRefPath) {
+          const logoRef = ref(storage, logoRefPath);
+          logoUrl = await getDownloadURL(logoRef);
+        }
+
+        const usersQuery = query(collection(db, 'applyjob'), where('companyName', '==', companyname));
+        const usersQuerySnapshot = await getDocs(usersQuery);
+
+        usersQuerySnapshot.forEach(async (userDoc) => {
+          const userData = userDoc.data();
+          const email = userData.email;
+          const notificationId = `${email}_${jobtitle}`;
+          const notificationData = {
+            message: `The company that you have applied to it once have added a posting job. `,
+            createdAt: new Date().toLocaleString('en-US', {
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: true
+            }),
+            email: email,
+            read: false,
+            notiID: notificationId,
+            userLogoUrl: logoUrl,
+            role:"jobseeker",
+            jobtitle:jobtitle,
+            uid:userData.userId,
+            companyname: postingData.companyname
+          };
+
+          const notificationRef = doc(db, 'NotificationsJob', notificationId);
+          await setDoc(notificationRef, notificationData);
+        });
+      } else {
+        console.error('Posting document not found:', postingId);
+      }
+    } catch (error) {
+      console.error('Error creating notifications:', error);
+    }
+  }
 
 }
 

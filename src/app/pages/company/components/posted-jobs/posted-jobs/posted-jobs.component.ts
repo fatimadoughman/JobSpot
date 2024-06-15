@@ -153,7 +153,7 @@ isSpinning$: Observable<boolean>;
     } else if (filterValue === 'Closed') {
       this.filteredData = this.tableData.filter(job => job.status === 'closed');
     } else {
-      this.filteredData = [...this.tableData]; // Reset to show all data if no filter is selected
+      this.filteredData = [...this.tableData];
     }
     this.totalCount = this.filteredData.length;
   }

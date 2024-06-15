@@ -18,6 +18,8 @@ import {    doc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { Observable } from 'rxjs';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+// import { NotificationjobService } from '@root/authentication/services/Notificationjob.service';
+
 
 @Component({
   selector: 'app-sign-up',
@@ -45,7 +47,8 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     private userRoleService: UserRoleService,
     private authService: AuthService,
-    private spinnerService: SpinnerService
+    private spinnerService: SpinnerService,
+    // private notificationService: NotificationjobService
   ) {
     super();
   }
@@ -130,6 +133,10 @@ async onSubmitted() {
           };
           await setDoc(applyDocRef, applyJobData);
           localStorage.setItem('applyid', applyCustomDocId);
+
+
+
+
           this.router.navigate([`${ApplicationRoutes.LocationJobSeeker}`]);
         } else if (this.role === 'Company') {
           const postingCustomDocId = this.generateCustomDocId();
@@ -143,10 +150,12 @@ async onSubmitted() {
             };
             await setDoc(postingDocRef, postingJobData);
             localStorage.setItem('postingid', postingCustomDocId);
+
+
           this.router.navigate([`${ApplicationRoutes.AboutCompany}`]);
         }
         const notificationCustomDocId = this.generateCustomDocId();
-        const notifDocRef = doc(db, 'Notifications', notificationCustomDocId);
+        const notifDocRef = doc(db, 'NotificationsJob', notificationCustomDocId);
         const postingJobData = {
           uid: user.uid,
           createdAt: new Date().toISOString(),
@@ -154,7 +163,17 @@ async onSubmitted() {
 
         };
         await setDoc(notifDocRef, postingJobData);
-        localStorage.setItem('Notifications', notificationCustomDocId);
+        localStorage.setItem('NotificationsJob', notificationCustomDocId);
+        const notificationCustomDwocId = this.generateCustomDocId();
+        const notifDocRwef = doc(db, 'NotificationsComp', notificationCustomDwocId);
+        const notiJobData = {
+          uid: user.uid,
+          createdAt: new Date().toISOString(),
+          notifiid: notificationCustomDocId,
+
+        };
+        await setDoc(notifDocRwef, notiJobData);
+        localStorage.setItem('NotificationsComp', notificationCustomDocId);
         this.spinnerService.stopSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
       } else {
