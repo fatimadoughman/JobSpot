@@ -1,16 +1,19 @@
-import { NgClass } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { ChangeDetectorRef, Component } from '@angular/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {   Router } from '@angular/router';
 import { CardfeatureComponent } from '@root/landing/featured jobs/cardfeature/cardfeature.component';
 import { FeaturedJobsComponent } from '@root/landing/featured jobs/featured-jobs/featured-jobs.component';
 import { PostedJobsFormGroupService } from '@root/pages/company/components/posted-jobs/form-groups/posted-jobs-form-group.service';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 import { ref, getStorage, getDownloadURL } from 'firebase/storage';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-recommended-companies',
   standalone: true,
-  imports: [CardfeatureComponent ,FeaturedJobsComponent, NgClass],
+  imports: [CardfeatureComponent ,FeaturedJobsComponent, NgClass, AsyncPipe, MatProgressSpinnerModule],
   templateUrl: './recommended-companies.component.html',
   styleUrls: ['./recommended-companies.component.scss']
 })
@@ -22,6 +25,7 @@ export class RecommendedCompaniesComponent {
   filteredData: any[] = [];
   totalCount: number = 0;
   jobDescription: any;
+  isSpinning$: Observable<boolean>;
 
   get isNextButtonDisabled() {
     return !(this.currentIndex + this.slotsToShow < this.filteredCompanies.length);
@@ -43,13 +47,16 @@ export class RecommendedCompaniesComponent {
     private router: Router,
     private postedJobsFormGroupService: PostedJobsFormGroupService,
     private cdr: ChangeDetectorRef,
+    private spinnerService: SpinnerService
 
   ) {}
 
   async ngOnInit(): Promise<void> {
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     await this.fetchJobs();
-
-
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
   async fetchJobs() {
     try {

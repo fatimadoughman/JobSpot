@@ -53,6 +53,10 @@ export class BasicInfoComponent implements OnInit {
   ) { }
 
   async ngOnInit(): Promise<void> {
+    const targetElement = document.getElementById('basic-info')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
     this.authservice.authStatusChanged$.subscribe(isAuthenticated => {
       if (!isAuthenticated) {
         this.router.navigate([ApplicationRoutes.Login]);
@@ -100,8 +104,6 @@ export class BasicInfoComponent implements OnInit {
   async onClickSave() {
     if (this.fg.valid) {
       try {
-
-
         this.spinnerService.startSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
         this.authservice.setAuthStatus(true);

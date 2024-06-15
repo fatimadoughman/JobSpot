@@ -3,10 +3,14 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
-import { NgStyle } from '@angular/common';
+import { AsyncPipe, NgStyle } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ResumeComponent } from '@root/pages/job-seeker/components/resume/resume.component';
 import { JobSeekerProfilePhotoFormGroupService } from '../form-groups/job-seeker-profile-photo-form-group.service';
+import { getStorage } from 'firebase/storage';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 @Component({
@@ -14,15 +18,20 @@ import { JobSeekerProfilePhotoFormGroupService } from '../form-groups/job-seeker
   templateUrl: './jobseeker-profile.component.html',
   styleUrls: ['./jobseeker-profile.component.scss'],
   standalone:true,
- imports:[MatDividerModule, MatIcon, NgStyle, ReactiveFormsModule, ResumeComponent]
+ imports:[MatDividerModule, MatIcon, NgStyle, ReactiveFormsModule, ResumeComponent,
+  AsyncPipe, MatProgressSpinnerModule]
 })
 export class jobseekerProfileComponent implements OnInit {
+  storage = getStorage();
   fg: FormGroup;
   uploadedImage: any;
   uploadedProfile: any;
   uploadedFile: any;
   imageLink: string;
   profileLink: string;
+  isSpinning$: Observable<boolean>;
+  jobSeekerInfo: any;
+  profileUrl: string;
 
    cardimprove: {title: string, desc: string, path: string}[] = [
     {
@@ -50,19 +59,32 @@ export class jobseekerProfileComponent implements OnInit {
   constructor(private router:Router,
     private cdr: ChangeDetectorRef,
     private jobSeekerProfilePhotoFormGroupService: JobSeekerProfilePhotoFormGroupService,
+    private spinnerService: SpinnerService,
   ) { }
 
   get imageExtensions() {
     return ['.jpeg', '.png', '.svg', '.jpg', '.webp'].join(', ');
   }
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     const targetElement = document.getElementById('profile')
       if (targetElement) {
         targetElement.scrollIntoView({ block: "end" });
       }
-    this.fg = this.jobSeekerProfilePhotoFormGroupService.getFormGroup();
+      this.spinnerService.startSpinner();
+      this.isSpinning$ = this.spinnerService.getSpinner();
+      this.fg = this.jobSeekerProfilePhotoFormGroupService.getFormGroup();
+    const userId = localStorage.getItem('docid');
+    if (userId) {
+        this.jobSeekerInfo = await this.jobSeekerProfilePhotoFormGroupService.getUserDataFromFirestore('Users', userId);
+        // this.profileUrl = await this.jobSeekerProfilePhotoFormGroupService.getProfileUrl(this.jobSeekerInfo.question.logoUrl);
+      }
+    // this.patchForm();
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
+
+
 
   getFormControl(key: string): FormControl {
     return this.fg.controls[key] as FormControl;

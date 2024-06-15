@@ -41,6 +41,10 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
     super();}
 
   async ngOnInit(): Promise<void> {
+    const targetElement = document.getElementById('account-settings')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
     this.fg = this.fb.group({
       accounttype: [''],
       newemail: [''],

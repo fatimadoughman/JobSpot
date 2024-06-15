@@ -16,21 +16,16 @@ getFormGroup(): FormGroup {
     phone: new FormControl(null, [Validators.required]),
     lastname: new FormControl(null,),
     location: new FormControl(null),
-
-
-
-
   });
 }
 
 getValueFromFormGroup(fg: FormGroup):JobseekerEditProfile{
   return {
-    email: fg.controls.email.value,
-    firstname:fg.controls.fullname.value,
-    phone:fg.controls.fullname.value,
-    location:fg.controls.location.value,
+    firstname:fg.controls.firstname.value,
     lastname:fg.controls.lastname.value,
-
+    phone:fg.controls.phone.value,
+    email: fg.controls.email.value,
+    location:fg.controls.location.value,
   };
 }
 

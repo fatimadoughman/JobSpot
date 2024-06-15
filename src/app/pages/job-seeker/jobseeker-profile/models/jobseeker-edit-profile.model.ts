@@ -5,7 +5,11 @@ phone:string;
 email:string;
 location:string;
   }
-export interface JobSeekerProfilePhoto{
+export interface JobSeekerProfile{
+  name: string;
+  email: string;
+  phone: number;
+  location: string;
   profilePhoto: File;
 }
 export interface ReadyToWork{
@@ -17,19 +21,27 @@ export interface Education{
    field:string;
 }
 export interface Skills{
-  skill:string;
+  skill1:string;
+  skill2:string;
+  skill3:string;
   year:number;
 }
 export interface Certificate{
-  name:string,
+  certificate1:string,
+  certificate2:string,
+  certificate3:string,
 }
  export interface Recent{
-  jobtitle:string;
-  company:string;
+  jobtitle1:string;
+  company1:string;
+  jobtitle2:string;
+  company2:string;
  }
  export interface Language{
-language:string;
-proficiency :string
+language1: string;
+proficiency1: string
+language2: string;
+proficiency2: string
  }
 export interface JobTypes{
   jobtype:string;
