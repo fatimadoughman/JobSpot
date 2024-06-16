@@ -3,28 +3,40 @@
           <span class="material-icons text-neutral-700">business_center</span>
           <div class="flex flex-col">
             <p class=" font-medium text-lg">Job titles</p>
-            <p class=" text-sm">doctor</p>
+            @if (jobtitlesInfo?.profile?.jobPreferences?.jobTitles?.jobtitle0) {
+              <p class="text-sm">
+                {{jobtitlesInfo.profile.jobPreferences.jobTitles?.jobtitle0}}
+                @if (jobtitlesInfo.profile.jobPreferences.jobTitles?.jobtitle1) {
+                   - {{jobtitlesInfo.profile.jobPreferences.jobTitles?.jobtitle1}} }
+                @if (jobtitlesInfo.profile.jobPreferences.jobTitles?.jobtitle2) {
+                 - {{jobtitlesInfo.profile.jobPreferences.jobTitles?.jobtitle2}} }
+              </p>}
           </div>
         </div>
         <div class="flex">
         <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
         <p-dialog header="Job titles" [closable]="false" [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+          @if((isSpinning$|async)){
+            <div class="spinner h-52">
+                <mat-spinner color="accent"></mat-spinner>
+            </div>
+            }
           <form class="w-full flex flex-col gap-3" [formGroup]="fg" >
             <p class="font-semibold text-neutral-800">What are your desired job types?</p>
             <div class="flex flex-col gap-2">
-            <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-[90%] border"></app-text-input>
+            <!-- <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-[90%] border"></app-text-input> -->
 
-            @for (title of jobTitles; track title) {
+            @for (title of jobTitles; track title; let i=$index) {
               <div class="flex items-center gap-2">
-                <app-text-input [title]="''"  [control]="getFormControl('jobtitle')"  class="rounded-lg w-[90%] border " ></app-text-input>
-                @if (jobTitles) {<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(null)">close </span>}
+                <app-text-input [title]="''"  [control]="getFormControl('jobtitle'+i)"  class="rounded-lg w-[90%] border " ></app-text-input>
+                @if (jobTitles.length>1) {<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(i)">close </span>}
                 </div>
             }
-            <button class="cancelbtn w-[35%]" (click)="addInput()" [disabled]="buttonDisabled"> + Add another</button>
+            <button class="w-[35%]" (click)="addInput()" [disabled]="isAddButtonDisabled"
+            [ngClass]="{'addbtndisabled' : isAddButtonDisabled, 'cancelbtn': !isAddButtonDisabled}"> + Add another</button>
           </div>
             <mat-divider></mat-divider>
             <div class="flex gap-3 justify-end">
-              <button class="deletebtn " (click)="delete()"> Delete</button>
               <button class="cancelbtn" (click)="cancel()"> Cancel</button>
              <button  class="savebtn" (click)="save()"> Save</button>
        </div>
@@ -32,4 +44,3 @@
         </p-dialog>
         </div>
       </div>
-      <p-toast position="bottom-center" key="bc"></p-toast>

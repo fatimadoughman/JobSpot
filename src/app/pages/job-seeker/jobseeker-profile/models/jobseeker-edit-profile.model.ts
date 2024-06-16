@@ -44,15 +44,37 @@ language2: string;
 proficiency2: string
  }
 export interface JobTypes{
-  jobtype:string;
+  fullTime:boolean;
+  partTime:boolean;
+  internship:boolean;
+  contract:boolean;
 }
 export interface Jobtitles{
-  jobtitle:string;
+  jobtitle0:string;
+  jobtitle1:string;
+  jobtitle2:string;
 }
 export interface Schedule{
-  days:string;
-  shift:string;
-  schedule:string;
+  mondayToFriday: boolean;
+  weekendsAsNeeded: boolean;
+  weekendsOnly: boolean;
+  noWeekends: boolean;
+  holidays: boolean;
+
+  onCall: boolean;
+  chooseYourOwnHours: boolean;
+  overtime: boolean;
+  
+  fourHourShift: boolean;
+  eightHourShift: boolean;
+  tenHourShift: boolean;
+  twelveHourShift: boolean;
+  dayShift: boolean;
+  nightShift: boolean;
+  eveningShift: boolean;
+  noNights: boolean;
+  overnightShift: boolean;
+  afterSchool: boolean;
 }
 export interface MinimumPayment{
   base:number;

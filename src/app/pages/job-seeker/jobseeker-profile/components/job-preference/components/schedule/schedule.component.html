@@ -3,38 +3,102 @@
     <span class="material-icons text-neutral-700">schedule</span>
     <div class="flex flex-col">
       <p class=" font-medium text-lg">Add work schedule</p>
-      <p class=" text-sm">Monday to Friday</p>
+      <p class=" text-sm">
+        {{ getSelectedDays() }}
+      </p>
     </div>
   </div>
   <div class="flex">
   <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
   <p-dialog header="Add work schedule" [closable]="false"  [(visible)]="visible" [modal]="true" [style]="{ width: '40vw' }" [draggable]="false" [resizable]="false">
+    @if((isSpinning$|async)){
+      <div class="spinner h-52">
+          <mat-spinner color="accent"></mat-spinner>
+      </div>
+      }
     <form class="w-full flex flex-col gap-2" [formGroup]="fg" >
      <p class="font-semibold text-neutral-800">What are your desired schedules?</p>
      <div class="flex flex-col gap-4 ">
        <div class="flex flex-col gap-1">
-       <p class="font-bold mb-1">Days</p>
-       @for (day of dayOption; track day) {
-        <div class="flex items-center gap-3">
-            <p-checkbox formControlName="days" value="{{day.value}}" inputId="day"></p-checkbox>
-            <label for="jobtype" class="text-base text-neutral-800 ">{{ day.label }}</label>
-        </div>}
+        <p class="font-bold mb-1">Days</p>
+        <div class="flex items-center">
+          <p-checkbox formControlName="mondayToFriday" value="Monday to Friday" inputId="mf" />
+          <label for="mf">Monday to Friday</label>
+        </div>
+        <div class="flex items-center">
+          <p-checkbox formControlName="weekendsAsNeeded" value="Weekends as needed" inputId="wn" />
+          <label for="wn">Weekends as needed</label>
+        </div>
+        <div class="flex items-center">
+          <p-checkbox formControlName="weekendsOnly" value="Weekends only" inputId="wo" />
+          <label for="wo">Weekends only</label>
+        </div>
+        <div class="flex items-center">
+          <p-checkbox formControlName="noWeekends" value="No weekends" inputId="nw" />
+          <label for="nw">No weekends</label>
+        </div>
+        <div class="flex items-center">
+          <p-checkbox formControlName="holidays" value="Holidays" inputId="h" />
+          <label for="h">Holidays</label>
+        </div>
      </div>
      <div class="flex flex-col gap-1">
        <p class="font-bold mb-1">Schedule</p>
-      @for ( schedule of scheduleOption; track schedule) {
-        <div class="flex items-center gap-3">
-            <p-checkbox formControlName="schedule" value="{{schedule.value}}" inputId="day"></p-checkbox>
-            <label for="jobtype" class="text-base text-neutral-800 ">{{ schedule.label }}</label>
-        </div>}
+       <div class="flex items-center">
+        <p-checkbox formControlName="onCall" value="On call" inputId="oc" />
+        <label for="oc">On call</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="chooseYourOwnHours" value="Choose your own hours" inputId="cy" />
+        <label for="cy">Choose your own hours</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="overtime" value="Over time" inputId="ot" />
+        <label for="ot">Over time</label>
+      </div>
      </div>
      <div class="flex flex-col gap-1">
        <p class="font-bold mb-1">Shift</p>
-         @for (shift of shiftOption; track shift) {
-        <div class="flex items-center gap-3">
-            <p-checkbox formControlName="shift" value="{{shift.value}}" inputId="day"></p-checkbox>
-            <label for="jobtype" class="text-base text-neutral-800 ">{{shift.label }}</label>
-        </div> }
+       <div class="flex items-center">
+        <p-checkbox formControlName="fourHourShift" value="4 hour shift" inputId="4" />
+        <label for="4">4 hour shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="eightHourShift" value="8 hour shift" inputId="8" />
+        <label for="8">8 hour shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="tenHourShift" value="10 hour shift" inputId="10" />
+        <label for="10">10 hour shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="twelveHourShift" value="12 hour shift" inputId="12" />
+        <label for="12">12 hour shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="dayShift" value="Day shift" inputId="ds" />
+        <label for="ds">Day shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="nightShift" value="Night shift" inputId="ns" />
+        <label for="ns">Night shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="eveningShift" value="Evening shift" inputId="es" />
+        <label for="es">Evening shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="noNights" value="No nights" inputId="nn" />
+        <label for="nn">No nights</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="overnightShift" value="Overnight shift" inputId="os" />
+        <label for="os">Overnight shift</label>
+      </div>
+      <div class="flex items-center">
+        <p-checkbox formControlName="afterSchool" value="After school" inputId="as" />
+        <label for="as">After school</label>
+      </div>
      </div>
      <mat-divider></mat-divider>
            <div class="flex gap-3 justify-end">

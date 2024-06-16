@@ -4,13 +4,25 @@
       <span class="material-icons text-neutral-700">payment</span>
       <div class="flex flex-col">
         <p class="font-medium text-lg">Minimum base pay</p>
-        <p class="text-sm">60$</p>
+        <p class="text-sm">
+          @if (minPayInfo?.profile?.jobPreferences?.minPay?.base) {
+            {{ minPayInfo.profile.jobPreferences.minPay?.base }}$ 
+          }
+          @if (minPayInfo?.profile?.jobPreferences?.minPay?.period) {
+            {{ minPayInfo.profile.jobPreferences.minPay?.period }}
+          }
+        </p>
       </div>
     </div>
     <div class="flex flex-col">
       <p-button (click)="showDialog()" icon=""><span class="material-icons">add</span></p-button>
       <div class="dialog">
         <p-dialog mindialog header="Edit pay" [closable]="false" [(visible)]="visible" [modal]="true" [style]="{ width: '35vw' }" [draggable]="false" [resizable]="false">
+          @if((isSpinning$|async)){
+            <div class="spinner h-52">
+                <mat-spinner color="accent"></mat-spinner>
+            </div>
+            }
           <div class="flex gap-4 flex-col">
             <p class="font-semibold text-neutral-800">What is the minimum pay you'll consider in your search?</p>
             <div class="w-full p-4 flex items-center gap-2 border border-neutral-500 rounded-lg bg-[#f0f0ff]">
@@ -18,11 +30,11 @@
               <p class="text-sm text-neutral-800 font-light">Employers can't see this.</p>
             </div>
             <div class="flex flex-col gap-1">
-              <p class="text-neutral-800 font-semibold">Minimum base pay</p>
-              <app-text-input title="" [control]="getFormControl('base')" class="rounded-lg w-full border" [icon]="'&#36;'" ></app-text-input>
+              <p class="text-neutral-800 font-semibold">Minimum base pay <span class="text-accent">*</span></p>
+              <app-text-input title="" [type]="'number'" [control]="getFormControl('base')" class="rounded-lg w-full border" [icon]="'&#36;'" ></app-text-input>
             </div>
             <div class="flex flex-col">
-              <p class="text-neutral-800 font-semibold mb-1">Pay period</p>
+              <p class="text-neutral-800 font-semibold mb-1">Pay period <span class="text-accent">*</span></p>
               <form class="w-full flex flex-col gap-1 " [formGroup]="fg">
                 @for (period of paymentUnit; track period){
                   <div class="flex items-center gap-4">
@@ -33,7 +45,6 @@
             </div>
             <mat-divider></mat-divider>
             <div class="flex gap-3 justify-end">
-              <button class="deletebtn" (click)="delete()">Delete</button>
               <button class="cancelbtn" (click)="cancel()">Cancel</button>
               <button class="savebtn" (click)="save()">Save</button>
             </div>
@@ -43,4 +54,3 @@
     </div>
   </div>
 </div>
-<p-toast position="bottom-center" key="bc"></p-toast>
