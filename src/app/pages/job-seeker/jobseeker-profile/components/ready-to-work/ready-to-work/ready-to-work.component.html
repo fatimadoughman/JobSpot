@@ -1,4 +1,9 @@
 <div class="w-full justify-center flex" [class.h-[110vh]]="fg.get('readytowork')?.value === 'No'">
+  @if((isSpinning$|async)){
+    <div class="spinner h-52">
+        <mat-spinner color="accent"></mat-spinner>
+    </div>
+    }
   <div class="w-[40%] h-full p-2 flex flex-col gap-3">
     <button (click)="returntoprofile()" class="profilebtn flex items-center gap-2"><mat-icon>arrow_back</mat-icon> Profile</button>
     <p class="text-[27px] font-medium tracking-wide">Ready to Work</p>

@@ -13,13 +13,13 @@ import { AsyncPipe } from '@angular/common';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
-
+import {MatCheckboxModule} from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-pay-and-benefits',
   standalone: true,
   imports: [MatDividerModule, TextInputComponent, ReactiveFormsModule, CheckboxModule, DropdownModule,FormsModule,
-    AsyncPipe, MatProgressBarModule, AsyncPipe],
+    AsyncPipe, MatProgressBarModule, MatCheckboxModule],
   templateUrl: './pay-and-benefits.component.html',
   styleUrl: './pay-and-benefits.component.scss'
 })

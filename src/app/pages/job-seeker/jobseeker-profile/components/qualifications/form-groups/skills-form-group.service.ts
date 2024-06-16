@@ -16,7 +16,7 @@ export class SkillsFormGroupService {
       skill1: new FormControl(null,[Validators.required]),
       skill2: new FormControl(null),
       skill3: new FormControl(null),
-      year: new FormControl(null),
+      year: new FormControl(null, Validators.min(0)),
     });
   }
 
