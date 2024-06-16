@@ -1,0 +1,22 @@
+@if (selectedUser) {<div class="w-full h-full chat" >
+  <div class="header-chat flex">
+    <img [src]="selectedUser.logoUrl" alt="" class="w-12 h-13 m-5 rounded-full">
+    <p class="name">{{ selectedUser.name }}</p>
+    <i class="icon clickable fa fa-ellipsis-h right" aria-hidden="true"></i>
+  </div>
+
+  <div class="messages-chat">
+  @for (message of messages; track $index) {<div  class="message" class="message" [ngClass]="{'sent': message.senderId === userid, 'received': message.received !== userid}">
+    <div class="photo" [style.backgroundImage]="'url(' + (message.senderId === selectedUser.uid ? selectedUser.logoUrl : 'assets/images/profile-avatar.jpeg') + ')'">
+      <div class="online"></div>
+    </div>
+    <p class="text">{{ message.text }}</p>
+    <p class="time">{{ message.createdAt }}</p>
+  </div>}
+</div>
+
+<div class="footer-chat w-[70%]">
+  <input type="text" class="write-message w-[90%]" placeholder="Type your message here" #messageInput (keydown.enter)="addMessage(messageInput.value)">
+  <i class="fas fa-paper-plane text-accent clickable" (click)="addMessage(messageInput.value)"></i>
+</div>
+</div>}

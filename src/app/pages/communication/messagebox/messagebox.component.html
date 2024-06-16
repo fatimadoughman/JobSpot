@@ -1,0 +1,38 @@
+<div class="w-full h-full box ">
+  <div class="flex flex-col discussions h-full">
+
+         <p class=" text-2xl font-medium mt-3 ml-4">Chats</p>
+    <div class="search w-full">
+      <div class="searchbar w-full mx-4 mt-4">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Search..." >
+      </div>
+    </div>
+
+
+    <div class="tabs">
+      <button [class.active]="activeTab === 'all'" (click)="setActiveTab('all')">All</button>
+      <button [class.active]="activeTab === 'myMessages'" (click)="setActiveTab('myMessages')">My Messages</button>
+    </div>
+
+@if (activeTab === 'all') {
+@for (item of users; track item;let i=$index) {
+   <div class="discussion py-3" [class.message-active]="i === activeIndex" (click)="setActive(i)">
+@if (item.logoUrl) {
+  <div class="photo" [style.backgroundImage]="'url(' + (item.logoUrl || 'assets/images/profile-avatar.jpeg') + ')'">
+    <div class="online"></div>
+  </div>
+
+    }@else {
+        <div class="photo" [style.backgroundImage]="'url(' + ( 'assets/images/profile-avatar.jpeg') + ')'">
+          <div class="online"></div>
+        </div>
+      }
+       <div class="desc-contact">
+        <p class="name">{{item.name}}</p>
+      </div>
+    </div>}}
+
+  </div>
+
+</div>

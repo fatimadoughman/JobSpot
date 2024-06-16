@@ -1,0 +1,151 @@
+
+
+.discussions {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-right: 5px;
+  transition:  0.2s ease;
+  border-right:2px rgba(0,0,0,0.100) solid;
+
+
+}
+
+.discussion-container {
+  padding: 15px 0;
+}
+
+
+
+.discussions .search .searchbar {
+  height: 40px;
+  background-color: #ffffff;
+  width: 90%;
+  padding: 0 20px;
+  border-top-right-radius: 5px;
+  border-top-left-radius: 5px;
+  border: 1px solid #eee;
+  border-bottom: 1px var(--accent-color) solid;
+  display: flex;
+  align-items: center;
+}
+
+.discussions .search .searchbar input {
+  flex: 1;
+  margin-left: 15px;
+  height: 100%;
+  border: none;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  color: gray;
+}
+
+.discussions .search .searchbar i {
+  font-size: 18px;
+  color: #ccc;
+}
+
+
+.discussions .discussion {
+  display: flex;
+  align-items: center;
+  height: 90px;
+  background-color: #ffffff;
+  border-bottom: solid 1px #e0e0e0;
+  cursor: pointer;
+
+}
+
+.discussions .discussion:hover {
+  background-color: #f0f0f0;
+}
+
+.discussions .discussion .photo {
+  margin-left: 20px;
+  width: 45px;
+  height: 45px;
+  background: #e6e7ed;
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* .online {
+  position: relative;
+  top: 30px;
+  left: 35px;
+  width: 13px;
+  height: 13px;
+  background-color: #8bc34a;
+  border-radius: 50%;
+  border: 3px solid #fafafa;
+} */
+
+.desc-contact {
+  width: 80%;
+  white-space: nowrap;
+  /* overflow: hidden; */
+  text-overflow: ellipsis;
+  margin-left: 10px;
+}
+
+.discussions .discussion .name {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #000;
+}
+
+.discussions .discussion .message {
+  margin: 6px 0 0 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  color: #515151;
+}
+
+.timer {
+  margin-left: auto;
+  padding: 3px 8px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 11px;
+  color: #bbb;
+  background-color: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 15px;
+}
+
+
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin: 10px 0;
+}
+
+.tabs button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  transition:  0.3s;
+}
+
+.tabs button.active {
+  border-bottom: 2px solid var(--accent-color);
+}
+.text-2xl {
+  font-family: 'Roboto', sans-serif;
+  font-size: 2xl;
+  font-weight: 500; /* You can adjust the weight as needed */
+}
+.box {
+  border-bottom: solid 1px #E0E0E0;
+  box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.20);
+  height: 100%; /* Adjust height as needed */
+  overflow: hidden; /* Hide overflow from discussions container */
+  display: flex;
+  flex-direction: column;
+}
