@@ -12,11 +12,11 @@ import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSna
 export class ChattingComponent implements OnInit {
   @Input() selectedUser: any;
   messages: any[] = [];
-
   private unsubscribe: any;
+  userid = localStorage.getItem('userId');
 
   constructor() {}
-userid=localStorage.getItem('userId')
+
   ngOnChanges(changes: SimpleChanges) {
     if (changes.selectedUser && !changes.selectedUser.firstChange) {
       this.loadMessages();
@@ -34,11 +34,10 @@ userid=localStorage.getItem('userId')
     try {
       const db = getFirestore();
       const messagesRef = collection(db, 'Messages');
-
       const q = query(
         messagesRef,
-        where('senderId', 'in', [localStorage.getItem('userId'), this.selectedUser.uid]),
-        where('receiverId', 'in', [localStorage.getItem('userId'), this.selectedUser.uid]),
+        where('senderId', 'in', [this.userid, this.selectedUser.uid]),
+        where('receiverId', 'in', [this.userid, this.selectedUser.uid]),
         orderBy('createdAt', 'asc')
       );
 
@@ -47,11 +46,11 @@ userid=localStorage.getItem('userId')
           const messageData = { id: change.doc.id, ...change.doc.data() };
           const existingMessageIndex = this.messages.findIndex(msg => msg.id === messageData.id);
 
-          if (change.type === 'added') {
+          if (change.type === 'added' && this.isValidMessage(messageData)) {
             if (existingMessageIndex === -1) {
               this.messages.push(messageData);
             }
-          } else if (change.type === 'modified') {
+          } else if (change.type === 'modified' && this.isValidMessage(messageData)) {
             if (existingMessageIndex !== -1) {
               this.messages[existingMessageIndex] = messageData;
             }
@@ -83,17 +82,18 @@ userid=localStorage.getItem('userId')
     try {
       const db = getFirestore();
       const messagesRef = collection(db, 'Messages');
-
       const q = query(
         messagesRef,
-        where('senderId', 'in', [localStorage.getItem('userId'), this.selectedUser.uid]),
-        where('receiverId', 'in', [localStorage.getItem('userId'), this.selectedUser.uid]),
+        where('senderId', 'in', [this.userid, this.selectedUser.uid]),
+        where('receiverId', 'in', [this.userid, this.selectedUser.uid]),
         orderBy('createdAt', 'asc')
       );
 
       const querySnapshot = await getDocs(q);
-
-      this.messages = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      this.messages = querySnapshot.docs.map(doc => {
+        const data = doc.data();
+        return this.isValidMessage(data) ? { id: doc.id, ...data } : null;
+      }).filter(message => message !== null);
 
       console.log('Messages loaded successfully:', this.messages);
     } catch (error) {
@@ -110,26 +110,28 @@ userid=localStorage.getItem('userId')
 
       const db = getFirestore();
       const messagesRef = collection(db, 'Messages');
-
       const newMessage = {
-        senderId: localStorage.getItem('userId'),
+        senderId: this.userid,
         receiverId: this.selectedUser.uid,
         text: messageText,
         createdAt: new Date().toLocaleString('en-US', {
-          year: 'numeric',
-          month: '2-digit',
-          day: '2-digit',
           hour: '2-digit',
           minute: '2-digit',
           hour12: true
-      }),
+        })
       };
 
       const docRef = await addDoc(messagesRef, newMessage);
-
       console.log('Message added successfully with ID:', docRef.id);
+
+      this.messages.push({ id: docRef.id, ...newMessage });
+
     } catch (error) {
       console.error('Error adding message:', error);
     }
+  }
+
+  private isValidMessage(message: any): boolean {
+    return message && message.text && message.senderId && message.receiverId && message.createdAt;
   }
 }
