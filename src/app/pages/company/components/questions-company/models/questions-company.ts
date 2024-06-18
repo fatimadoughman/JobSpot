@@ -8,7 +8,10 @@ export interface AboutCompany {
 export interface PayAndBenefits {
     minPay: string;
     paymentUnit: string;
-    benefits: string[];
+    healthInsurance: boolean;
+    teamSummits: boolean;
+    commuterBenefits: boolean;
+    performanceBonus: boolean;
 }
 
 export interface OnlinePresence {

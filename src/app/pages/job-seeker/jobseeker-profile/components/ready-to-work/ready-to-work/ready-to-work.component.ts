@@ -99,7 +99,7 @@ export class ReadyToWorkComponent extends BaseComponent implements OnInit  {
         this.isSpinning$ = this.spinnerService.getSpinner();
         const userData = {
           readytowork: this.fg.get('readytowork').value,
-          dateofbeingready: this.formatDate(this.fg.get('dateofbeingready').value),
+          dateofbeingready: this.formatDate(new Date(this.fg.get('dateofbeingready').value)),
         };
         await this.readytowork.addFormDataToFirestore(userData);
         this.messageService.add({ key: 'bc', severity: 'success', summary: 'Success', detail: 'Changes Saved successfully!' });

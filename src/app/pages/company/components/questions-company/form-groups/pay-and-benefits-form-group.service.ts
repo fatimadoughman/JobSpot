@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { PayAndBenefits } from '../models/questions-company';
-import { FormBuilder, FormGroup,  Validators, } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup,  Validators, } from '@angular/forms';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { getFirestore, doc, setDoc, getDoc } from 'firebase/firestore';
 
@@ -12,19 +12,24 @@ export class PayAndBenefitsFormGroupService {
   constructor(public fb: FormBuilder, private authservice:AuthService) { }
 
   getFormGroup(): FormGroup {
-    const form = this.fb.group({
-        minPay: [null, [Validators.required, Validators.min(0)]],
-        paymentUnit: [null, [Validators.required]],
-
+    return new FormGroup({
+      minPay: new FormControl(null, [Validators.required, Validators.min(0)]),
+      paymentUnit: new FormControl(null, [Validators.required]),
+      healthInsurance: new FormControl(null),
+      teamSummits: new FormControl(null),
+      commuterBenefits: new FormControl(null),
+      performanceBonus: new FormControl(null),
     });
-    return form;
 }
 
 getValueFromFormGroup(fg: FormGroup): PayAndBenefits {
     return {
         minPay: fg.controls.minPay.value,
         paymentUnit: fg.controls.paymentUnit.value,
-        benefits: fg.controls.benefits.value,
+        healthInsurance: fg.controls.healthInsurance.value,
+        teamSummits: fg.controls.teamSummits.value,
+        commuterBenefits: fg.controls.commuterBenefits.value,
+        performanceBonus: fg.controls.performanceBonus.value,
     };
 }
 

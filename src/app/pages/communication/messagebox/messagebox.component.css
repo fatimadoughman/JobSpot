@@ -3,7 +3,6 @@
 .discussions {
   display: flex;
   flex-direction: column;
-  height: 100%;
   padding-right: 5px;
   transition:  0.2s ease;
   border-right:2px rgba(0,0,0,0.100) solid;
@@ -15,7 +14,14 @@
   padding: 15px 0;
 }
 
-
+.header {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+  padding-bottom: 10px; /* Add some padding to create spacing */
+  box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.10);
+}
 
 .discussions .search .searchbar {
   height: 40px;
@@ -33,7 +39,6 @@
 .discussions .search .searchbar input {
   flex: 1;
   margin-left: 15px;
-  height: 100%;
   border: none;
   outline: none;
   font-family: 'Montserrat', sans-serif;
@@ -49,7 +54,6 @@
 .discussions .discussion {
   display: flex;
   align-items: center;
-  height: 90px;
   background-color: #ffffff;
   border-bottom: solid 1px #e0e0e0;
   cursor: pointer;
@@ -144,7 +148,8 @@
 .box {
   border-bottom: solid 1px #E0E0E0;
   box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.20);
-  height: 100%; /* Adjust height as needed */
+ /* Adjust height as needed */
+
   overflow: hidden; /* Hide overflow from discussions container */
   display: flex;
   flex-direction: column;
