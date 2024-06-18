@@ -20,30 +20,34 @@
                 }
             <mat-divider class="w-full"></mat-divider>
         </div>
-        <div class="w-full h-[58%] flex flex-col items-start justify-start gap-5 pl-10">
+        <div class="w-full h-[58%] flex flex-col items-start justify-start gap-10 pt-5 pl-10">
             <div class="flex gap-3 w-full">
                 <app-text-input [title]="'Typical hiring budget at ' + (companyName$ | async) + '?'" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('minPay')" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
                 <form [formGroup]="fg" class=" h-9">
                     <p-dropdown formControlName="paymentUnit" [options]="paymentUnit" optionLabel="name" placeholder="Select a duration"></p-dropdown>
                 </form>'
             </div>
-            <div class="h-[30%] w-full flex flex-col items-start justify-start gap-2">
+            <div class="h-[30%] w-full flex flex-col items-start justify-start gap-3">
                 <p class="text-sm text-neutral-800 font-medium">
                     What benefits does {{ companyName$ | async }} afford to its employees? <span class="text-sm text-neutral-700">*</span>
                 </p>
-                <form [formGroup]="fg" class="flex flex-col justify-start items-start h-full w-[70%]">
-
-                      @for (benefit of benefitOptions; track benefit;let i=$index) {
-                          <mat-checkbox [color]="'accent'" [checked]="selectedBenefits[i]" (change)="toggleCheckbox(i)">{{ benefit }}</mat-checkbox>
-                    }
-
-                    <!-- <div class="flex items-center gap-1">
-                        <p-checkbox (onChange)="handleCheckboxChange($event)" value="Others" inputId="benefit"></p-checkbox>
-                        <label for="benefit" class="text-sm text-neutral-700 font-light">Others</label>
-                    </div>
-                    @if (isOthers){
-                        <app-text-input [title]="" [control]="getFormControl('benefits')" [showTitleAbove]="false" class="border border-neutral-500 rounded-lg w-[50%]"></app-text-input>
-                    } -->
+                <form [formGroup]="fg" class="flex flex-col gap-2 justify-start items-start h-full w-[70%]">
+                    <div class="flex items-center">
+                        <p-checkbox formControlName="healthInsurance" value="Health insurance" inputId="hi" />
+                        <label for="hi">Health insurance</label>
+                      </div>
+                      <div class="flex items-center">
+                        <p-checkbox formControlName="teamSummits" value="Team summits" inputId="ts" />
+                        <label for="ts">Team summits</label>
+                      </div>
+                      <div class="flex items-center">
+                        <p-checkbox formControlName="commuterBenefits" value="Commuter benefits" inputId="cb" />
+                        <label for="cb">Commuter benefits</label>
+                      </div>
+                      <div class="flex items-center">
+                        <p-checkbox formControlName="performanceBonus" value="Performance bonus" inputId="pb" />
+                        <label for="pb">Performance bonus</label>
+                      </div>
                 </form>
             </div>
         </div>

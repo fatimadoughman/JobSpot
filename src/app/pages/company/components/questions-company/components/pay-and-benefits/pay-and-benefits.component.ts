@@ -13,13 +13,14 @@ import { AsyncPipe } from '@angular/common';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
-import {MatCheckboxModule} from '@angular/material/checkbox';
+import { AuthService } from '@root/authentication/services/auth.service';
+import { getFirestore, doc, getDoc } from 'firebase/firestore';
 
 @Component({
   selector: 'app-pay-and-benefits',
   standalone: true,
   imports: [MatDividerModule, TextInputComponent, ReactiveFormsModule, CheckboxModule, DropdownModule,FormsModule,
-    AsyncPipe, MatProgressBarModule, MatCheckboxModule],
+    AsyncPipe, MatProgressBarModule],
   templateUrl: './pay-and-benefits.component.html',
   styleUrl: './pay-and-benefits.component.scss'
 })
@@ -27,8 +28,9 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
   isSpinning$: Observable<boolean>;
   fg: FormGroup;
   companyName$: Observable<string>;
-  isOthers: boolean;
   showErrorMessage = false;
+  userId : string;
+  payandBenefitsInfo: any;
   paymentUnit: {name: string}[] = [
     { name: 'per year' },
     { name: 'per month'},
@@ -36,36 +38,91 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
     { name: 'per day' },
     { name: 'per hour' }
   ];
-  benefitOptions: string[] = [
-    'Health insurance',
-    'Team summits',
-    'Commuter benefits',
-    'Performance bonus'
-  ];
-
-
-  selectedBenefits: boolean[] = [false, false, false, false];
-
-
-  toggleCheckbox(index: number): void {
-    this.selectedBenefits[index] = !this.selectedBenefits[index];
-    console.log('Selected Benefits:', this.selectedBenefits);
-  }
-
+  
   constructor(private router: Router,
     private payAndBenefitsFormGroupService: PayAndBenefitsFormGroupService,
     private companyNameService: CompanyNameService,
     private cdr: ChangeDetectorRef,
-    private spinnerService: SpinnerService) {
-      super();
-
-    }
-
-
+    private authservice:AuthService,
+    private spinnerService: SpinnerService) { super(); }
+      
   ngOnInit(): void {
+    
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
+    this.authservice.checkAuthOnInit();
     this.companyName$ = this.companyNameService.getCompanyNameObservable();
     this.fg = this.payAndBenefitsFormGroupService.getFormGroup();
-    this.fg.addControl('others', new FormControl(false));
+    this.userId = this.authservice.getUserId();
+    const userId = localStorage.getItem('docid');
+    if (userId) {
+      this.getUserDataFromFirestore('Users', userId).then((data) => {
+        this.payandBenefitsInfo = data;
+        // this.patchForm();
+        this.spinnerService.stopSpinner();
+      }).catch((error) => {
+        console.error(error);
+        this.spinnerService.stopSpinner();
+      });
+    }
+  }
+
+  async getUserDataFromFirestore(collection: string, docId: string) {
+    try {
+      const db = getFirestore();
+      const docRef = doc(db, collection, docId);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        return docSnap.data();
+      } else {
+        console.error(`No document found with ID: ${docId}`);
+        return null;
+      }
+    } catch (error) {
+      console.error('Error retrieving user data from Firestore:', error);
+      return null;
+    }
+  }
+
+  // patchForm() {
+  //   if (this.payandBenefitsInfo) {
+  //     const formValues = {
+  //       fullTime: this.payandBenefitsInfo.profile.jobPreferences.jobTypes?.fullTime || this.fg.controls['fullTime'].value || '',
+  //       partTime: this.payandBenefitsInfo.profile.jobPreferences.jobTypes?.partTime || this.fg.controls['partTime'].value || '',
+  //       internship: this.payandBenefitsInfo.profile.jobPreferences.jobTypes?.internship || this.fg.controls['internship'].value || '',
+  //       contract: this.payandBenefitsInfo.profile.jobPreferences.jobTypes?.contract || this.fg.controls['contract'].value || '',
+  //     };
+  //     this.fg.patchValue(formValues);
+  //   }
+  // }
+
+  async onClickNext() {
+    if (this.fg.valid) {
+      try {
+        this.spinnerService.startSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
+        const userData = this.fg.value;
+        await this.payAndBenefitsFormGroupService.addFormDataToFirestore(userData);
+        const userId = localStorage.getItem('docid');
+        if (userId) {
+          this.getUserDataFromFirestore('Users', userId).then((data) => {
+            this.payandBenefitsInfo = data;
+            // this.patchForm();
+            this.spinnerService.stopSpinner();
+          }).catch((error) => {
+            console.error(error);
+            this.spinnerService.stopSpinner();
+          });
+        }
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
+      } catch (error) {
+        console.error('Error adding document to Firestore:', error);
+        this.cdr.detectChanges();
+      }
+    } else {
+      this.cdr.detectChanges();
+    }
   }
 
   getFormControl(key: string): FormControl {
@@ -78,37 +135,6 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
       control.at(index).setValue(event.checked);
     } else {
       this.fg.controls.others.setValue(event.checked);
-    }
-  }
-
-
-
-  async onClickNext() {
-    if (this.fg.valid) {
-      try {
-
-        this.spinnerService.startSpinner();
-        this.isSpinning$ = this.spinnerService.getSpinner();
-        const { minPay, paymentUnit } = this.fg.value;
-        const selectedValues = this.benefitOptions.filter((_, index) => this.selectedBenefits[index]);
-
-        const userData = {
-          minPay,
-          paymentUnit,
-          benefits: selectedValues
-        };
-        await this.payAndBenefitsFormGroupService.addFormDataToFirestore(userData);
-        this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
-        this.spinnerService.stopSpinner();
-        this.isSpinning$ = this.spinnerService.getSpinner();
-      } catch (error) {
-        console.error('Error adding document to Firestore:', error);
-        this.showErrorMessage = true;
-        this.cdr.detectChanges();
-      }
-    } else {
-      this.showErrorMessage = true;
-      this.cdr.detectChanges();
     }
   }
 

@@ -27,7 +27,8 @@
   flex: 5px;
   overflow-y: auto;
   padding: 10px;
-  background-color: #e5e5e5;
+  padding-left: 30px;
+  background-color: #F7F7F7;
 }
 
 .message-container {
@@ -46,7 +47,7 @@
 .message-content {
   max-width: 60%; /* Ensure messages do not exceed 60% of the chat width */
   /* padding: 10px; */
-  border-radius: 12px;
+  border-radius: 7px;
   word-wrap: break-word;
   position: relative;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -56,22 +57,23 @@
 .received .message-content {
   background: linear-gradient(135deg, #9d50bb 0%, #6e48aa 100%);
   color: #ffffff;
-  border-top-left-radius: 5px;
+  /* border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
+  border-bottom-right-radius: 5px; */
 }
 
 .sent .message-content {
   background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%);
   color: #ffffff;
-  border-top-right-radius: 5px;
+  /* border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
-  border-bottom-left-radius: 5px;
+  border-bottom-left-radius: 5px; */
 
 }
 
 .time {
-  font-size: 12px;
+  font-size: 0.65rem;
+    line-height: 1rem;
   color: #ffffff;
   text-align: right;
   margin-top: 5px;
