@@ -1,22 +1,41 @@
-@if (selectedUser) {<div class="w-full h-full chat" >
-  <div class="header-chat flex">
-    <img [src]="selectedUser.logoUrl" alt="" class="w-12 h-13 m-5 rounded-full">
-    <p class="name">{{ selectedUser.name }}</p>
-    <i class="icon clickable fa fa-ellipsis-h right" aria-hidden="true"></i>
-  </div>
-
-  <div class="messages-chat">
-  @for (message of messages; track $index) {<div  class="message" class="message" [ngClass]="{'sent': message.senderId === userid, 'received': message.received !== userid}">
-    <div class="photo" [style.backgroundImage]="'url(' + (message.senderId === selectedUser.uid ? selectedUser.logoUrl : 'assets/images/profile-avatar.jpeg') + ')'">
-      <div class="online"></div>
+@if (selectedUser) {
+  <div class="w-full h-full chat">
+    <div class="header-chat flex">
+      <img [src]="selectedUser.logoUrl" alt="" class="w-12 h-13 m-5 rounded-full">
+      <p class="name">{{ selectedUser.name }}</p>
+      <i class="icon clickable fa fa-ellipsis-h right" aria-hidden="true"></i>
     </div>
-    <p class="text">{{ message.text }}</p>
-    <p class="time">{{ message.createdAt }}</p>
-  </div>}
-</div>
 
-<div class="footer-chat w-[70%]">
-  <input type="text" class="write-message w-[90%]" placeholder="Type your message here" #messageInput (keydown.enter)="addMessage(messageInput.value)">
-  <i class="fas fa-paper-plane text-accent clickable" (click)="addMessage(messageInput.value)"></i>
-</div>
-</div>}
+    <div class="messages-chat">
+
+@for ( message of messages;track message; let i = $index) {
+  @if(message.senderId === userid && message.text) {
+    <div class="message sent justify-end flex m-3">
+      <!-- <img [src]="selectedUser.logoUrl" alt="" class="w-8 h-8 m-5 rounded-full"> -->
+      <div class="message-content flex py-3 px-2 gap-2 items-start">
+        <p class="text">{{ message.text }}</p>
+        <p class="time">{{ message.createdAt }}</p>
+      </div>
+    </div>
+  } @else if (message.text) {
+    <div class="message received flex m-3">
+      <img [src]="selectedUser.logoUrl" alt="" class="w-8 h-8 m-5 rounded-full">
+      <div class="message-content flex py-3 px-2 gap-2 items-start justify-start">
+        <p class="text">{{ message.text }}</p>
+        <p class="time">{{ message.createdAt }}</p>
+      </div>
+    </div>
+  }
+}
+
+    </div>
+
+    <div class="footer-chat w-full flex items-center">
+      <input type="text" class="write-message flex-1 p-2 border rounded-l-lg outline-none" placeholder="Type your message here" #messageInput (keydown.enter)="addMessage(messageInput.value)">
+      <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessage(messageInput.value)"></i>
+    </div>
+  </div>
+}
+
+
+
