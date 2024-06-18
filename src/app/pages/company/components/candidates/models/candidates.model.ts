@@ -1,6 +1,5 @@
 
 export interface Candidates {
-
     userId: number
     fullname: string;
     email: string;

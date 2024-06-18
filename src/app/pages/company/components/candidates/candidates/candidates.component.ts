@@ -59,7 +59,7 @@ export class CandidatesComponent implements OnInit {
       key: 'phonenb',
     }, {
       displayName: 'Recent experience',
-      key: '',
+      key: 'prevjob',
     },
   ];
   tableData: Candidates[] = [];
@@ -167,6 +167,7 @@ export class CandidatesComponent implements OnInit {
   });
 
     this.spinnerService.startSpinner();
+    this.loadCandidatesData();
     this.isSpinning$ = this.spinnerService.getSpinner();
     this.postedJobService.getAllPostedaccounts()
     this.postedJobService.getAllPostedJobsFromFirestore('postingjob')
