@@ -22,8 +22,11 @@
                   <div class="flex gap-2">
                     <button class="catgreenbtn"> {{item.language}}</button>
                     <mat-divider [vertical]="true" class="divider"></mat-divider>
-                    <button class="catorangbtn"> {{item.category}}</button>
-                    <button class="cataccentbtn"> Designer</button>
+                    @for (skill of item.category; track $index) {
+                      @if (skill != '') {
+                        <button class="catorangbtn"> {{skill}}</button>
+                      }
+                    }
                   </div>
                 </div>
                    <div class="items-center flex justify-end w-[50%] my-auto h-full gap-4">

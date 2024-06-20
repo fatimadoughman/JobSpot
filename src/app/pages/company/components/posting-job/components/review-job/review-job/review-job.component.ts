@@ -138,13 +138,17 @@ export class ReviewJobComponent implements OnInit {
         jobtype: this.postingDetails?.include?.time || this.fg.controls['jobtype'].value || '',
         schedule: this.postingDetails?.schedule?.name || this.fg.controls['schedule'].value || '',
         nbofposition: this.postingDetails?.nbofposition || this.fg.controls['nbofposition'].value || '',
-        skills: this.postingDetails?.describe?.skills || this.fg.controls['skills'].value || '',
+        skill0: this.postingDetails?.describe?.skill0 || this.fg.controls['skill0'].value || '',
+        skill1: this.postingDetails?.describe?.skill1 || this.fg.controls['skill1'].value || '',
+        skill2: this.postingDetails?.describe?.skill2 || this.fg.controls['skill2'].value || '',
         language: this.postingDetails?.language || this.fg.controls['language'].value || '',
         companyname: this.postingDetails?.companyname || this.fg.controls['companyname'].value || '',
         country: this.postingInfo?.question?.aboutcompany?.jobLocation || this.fg.controls['country'].value || '',
         rolelocation: this.postingDetails?.describe?.rolelocation || this.fg.controls['rolelocation'].value || '',
         periodofexp: this.postingDetails?.periodofexp?.name || this.fg.controls['periodofexp'].value || '',
-        resp: this.postingDetails?.include?.responsibilities || this.fg.controls['resp'].value || '',
+        resp0: this.postingDetails?.include?.resp0 || this.fg.controls['resp0'].value || '',
+        resp1: this.postingDetails?.include?.resp1 || this.fg.controls['resp1'].value || '',
+        resp2: this.postingDetails?.include?.resp2 || this.fg.controls['resp2'].value || '',
         companySize: this.postingInfo?.question?.additionalinfo?.companySize || this.fg.controls['companySize'].value || ''
       };
       this.fg.patchValue(formValues);
@@ -165,7 +169,9 @@ export class ReviewJobComponent implements OnInit {
           describe: {
             ...currentData.describe,
             jobdesc: this.fg.controls['desc'].value,
-            skills: this.fg.controls['skills'].value,
+            skill0: this.fg.controls['skill0'].value,
+            skill1: this.fg.controls['skill1'].value,
+            skill2: this.fg.controls['skill2'].value,
             rolelocation: this.fg.controls['rolelocation'].value,
           },
           compansation: {
@@ -178,7 +184,9 @@ export class ReviewJobComponent implements OnInit {
           include: {
             ...currentData.include,
             time: this.fg.controls['jobtype'].value,
-            responsibilities: this.fg.controls['resp'].value
+            resp0: this.fg.controls['resp0'].value,
+            resp1: this.fg.controls['resp1'].value,
+            resp2: this.fg.controls['resp2'].value
           },
           schedule: { name: this.fg.controls['schedule'].value },
           nbofposition: this.fg.controls['nbofposition'].value,

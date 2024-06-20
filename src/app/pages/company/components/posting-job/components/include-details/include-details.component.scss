@@ -45,4 +45,12 @@
   bottom: 0px;
   top:auto;
 }
+
+.addbtndisabled {
+  @apply text-base font-medium px-3 py-2;
+    border: 1px solid #C7C7C7 !important;
+    background-color: #C7C7C7 !important;
+    color: white !important;
+    border-radius: 10px !important;
+}
   }

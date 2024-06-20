@@ -22,13 +22,14 @@
     <div class="bg-white rounded-2xl flex p-10 flex-col gap-3 ">
       <p class="text-lg font-medium tracking-wider mb-4">What skills does the company require?<span class="text-accent">*</span></p>
       <div class="flex flex-col gap-2">
-        @for (skill of skills; track skill) {
+        @for (skill of skills; track skill; let i=$index) {
           <div class="flex items-center gap-2">
-            <app-text-input [title]="''"  [control]="getFormControl('skills')"  class="rounded-lg w-[90%] border mb-2 " ></app-text-input>
-            @if (skills.length > 1) {<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeJobTitle(null)">close </span>}
+            <app-text-input [title]="''"  [control]="getFormControl('skill'+i)"  class="rounded-lg w-[90%] border mb-2 " ></app-text-input>
+            @if (skills.length > 1) {<span class="material-symbols-outlined cursor-pointer font-bold "(click)="removeSkill(i)">close </span>}
             </div>
         }
-        <button class="cancelbtn w-[35%]" (click)="addInput()" [disabled]="buttonDisabled"> + Add another</button>
+        <button class="w-[35%]" (click)="addInput()" [disabled]="isAddButtonDisabled"
+            [ngClass]="{'addbtndisabled' : isAddButtonDisabled, 'cancelbtn': !isAddButtonDisabled}"> + Add another</button>
       </div>
     </div>
   </form>

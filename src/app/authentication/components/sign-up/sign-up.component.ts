@@ -112,6 +112,7 @@ async onSubmitted() {
           type: this.role,
           name: this.fg.get('fullName').value,
           password: this.fg.get('password').value,
+          profileUrl: ''
         };
         const userCustomDocId = this.generateCustomDocId();
         localStorage.setItem('docid', userCustomDocId);

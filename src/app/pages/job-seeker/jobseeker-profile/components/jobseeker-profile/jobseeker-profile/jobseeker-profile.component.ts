@@ -77,7 +77,7 @@ export class jobseekerProfileComponent implements OnInit {
     const userId = localStorage.getItem('docid');
     if (userId) {
         this.jobSeekerInfo = await this.jobSeekerProfilePhotoFormGroupService.getUserDataFromFirestore('Users', userId);
-        // this.profileUrl = await this.jobSeekerProfilePhotoFormGroupService.getProfileUrl(this.jobSeekerInfo.question.logoUrl);
+        console.log(this.jobSeekerInfo)
       }
     // this.patchForm();
     this.spinnerService.stopSpinner();
@@ -94,16 +94,31 @@ export class jobseekerProfileComponent implements OnInit {
     this.router.navigate([path]);
   }
 
-  onProfileUploaded(event: any) {
+  async onProfileUploaded(event: any) {
     this.uploadedProfile = event.target.files[0];
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      this.profileLink = e.target.result as string;
+    if (!this.uploadedProfile) {
+      console.error('No file selected for upload.');
+      return;
+    }
+
+    try {
+      this.profileUrl = await this.jobSeekerProfilePhotoFormGroupService.addLogoToPostingJobCollection(this.uploadedProfile);
+      // this.profileUrl = await this.jobSeekerProfilePhotoFormGroupService.getProfileUrl(this.uploadedProfile);
+      console.log(this.profileUrl)
       this.cdr.detectChanges();
-    };
-    reader.readAsDataURL(this.uploadedProfile);
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        this.profileLink = e.target.result as string;
+        this.cdr.detectChanges();
+      };
+      reader.readAsDataURL(this.uploadedProfile);
+    } catch (error) {
+      console.error('Error uploading profile:', error);
+    }
+
     this.onDeleteSelectedFile();
   }
+
 
   onDeleteSelectedFile() {
     this.uploadedFile = null;

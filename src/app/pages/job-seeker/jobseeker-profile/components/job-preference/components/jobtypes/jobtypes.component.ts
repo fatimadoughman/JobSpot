@@ -121,16 +121,16 @@ export class jobtypesComponent extends  BaseComponent implements OnInit {
     const jobTypes = [];
     const jobPreferences = this.jobtypesInfo?.profile?.jobPreferences?.jobTypes;
 
-    if (jobPreferences?.fullTime.length>0) {
+    if (jobPreferences?.fullTime  && jobPreferences?.fullTime !='') {
         jobTypes.push('Full Time');
     }
-    if (jobPreferences?.partTime.length>0) {
+    if (jobPreferences?.partTime && jobPreferences?.partTime !='') {
         jobTypes.push('Part Time');
     }
-    if (jobPreferences?.internship.length>0) {
+    if (jobPreferences?.internship  && jobPreferences?.internship !='') {
         jobTypes.push('Internship');
     }
-    if (jobPreferences?.contract.length>0) {
+    if (jobPreferences?.contract  && jobPreferences?.contract !='') {
         jobTypes.push('Contract');
     }
 

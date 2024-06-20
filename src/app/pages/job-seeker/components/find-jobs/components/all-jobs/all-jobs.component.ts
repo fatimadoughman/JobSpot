@@ -64,7 +64,16 @@ export class AllJobsComponent implements OnInit {
           location: job.describe?.rolelocation || '',
           counter: company.counter || '',
           jobType: job.include?.time || '',
-          category: job.describe?.skills || '',
+          category: [
+            job.describe?.skill0 || '',
+            job.describe?.skill1 || '',
+            job.describe?.skill2 || '',
+          ] || [],
+          resp: [
+            job.include?.resp0 || '',
+            job.include?.resp1 || '',
+            job.include?.resp2 || '',
+          ] || [],
           language: job.language || '',
           country: job.country || '',
           logo: job.logoUrl || '',

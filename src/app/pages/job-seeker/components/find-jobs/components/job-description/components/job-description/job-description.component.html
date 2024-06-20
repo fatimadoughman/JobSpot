@@ -28,18 +28,13 @@
      </div>
      <div class=" gap-4 w-[70%] flex  flex-col">
       <p class="font-bold text-2xl tracking-wide">Responsibilities</p>
-      <div class="flex gap-2">
-      <mat-icon color="accent">check_circle</mat-icon>
-      <p class="text-neutral-700" >Community engagement to ensure that is supported and actively represented online</p>
-     </div>
-     <div class="flex gap-2">
-      <mat-icon color="accent">check_circle</mat-icon>
-      <p class="text-neutral-700">Community engagement to ensure that is supported and actively represented online</p>
-     </div>
-     <div class="flex gap-2">
-      <mat-icon color="accent">check_circle</mat-icon>
-      <p class="text-neutral-700">Community engagement to ensure that is supported and actively represented online</p>
-     </div>
+      @for (resp of jobDescription.resp; track $index) {
+        @if (resp != '') {
+          <div class="flex gap-2">
+          <mat-icon color="accent">check_circle</mat-icon>
+          <p class="text-neutral-700" >{{resp}}</p>
+         </div>
+        }}
      </div>
      <!-- <div class="flex flex-col gap-3">
       <p class="font-bold text-2xl tracking-wide">Skills</p>
@@ -51,21 +46,19 @@
       </div> -->
       <div class="gap-2 flex w-full flex-col">
         <p class="font-bold tracking-wide text-2xl">Skills</p>
-        <div class="flex gap-3">
-         <mat-icon class="amountbtn">check_circle</mat-icon>
-         <p class="text-neutral-700">Installation, maintenance, and troubleshooting of internet connections.
-        </p>
-        </div>
-        <div class="flex gap-2">
-         <mat-icon class="amountbtn">check_circle</mat-icon>
-         <p class="text-neutral-700">Proficiency in cabling, switching, and configurations.
-        </p>
-        </div>
+        @for (skill of jobDescription.category; track $index) {
+          @if (skill != '') {
+            <div class="flex gap-3">
+             <mat-icon class="amountbtn">check_circle</mat-icon>
+             <p class="text-neutral-700">{{skill}}
+            </p>
+            </div>
+          }}
        </div>
 
 
   </div>
-    <div class="flex w-[20%] flex-col gap-4">
+    <div class="flex w-[25%] flex-col gap-4">
     <p class="font-bold text-2xl tracking-wide">About this role</p>
     <div class="flex gap-8">
     <p class="text-neutral-700">Location</p>

@@ -102,11 +102,25 @@
     
                <p class="text-lg font-medium mt-2">Skills required </p>
                <!-- @for (item of postingdetails.describe.skills; track item) { -->
-               @if (!edit) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skills}}</li>
+               @if (!edit && postingDetails?.describe?.skill0) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skill0}}</li>
+              }
+               @if (!edit && postingDetails?.describe?.skill1) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skill1}}</li>
+              }
+               @if (!edit && postingDetails?.describe?.skill2) {<li class="text-neutral-700 ml-2">{{postingDetails.describe.skill2}}</li>
               }
              @if (edit) {
                <form [formGroup]="fg">
-                <input formControlName="skills" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+                <input formControlName="skill0" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="skill1" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+              </form>
+               }
+             @if (edit) {
+               <form [formGroup]="fg">
+                <input formControlName="skill2" (input)="onFormChange()" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
               </form>
                }
                </div>
@@ -137,11 +151,25 @@
     
                <p class="text-lg font-medium mt-2">Responsibilities </p>
                 <!-- @for (item of postingdetails.include.responsibilities; track item) { -->
-                  @if (!edit) { <li class=" ml-2">{{postingDetails.include.responsibilities}}</li>
+                  @if (!edit && postingDetails?.include?.resp0) { <li class=" ml-2">{{postingDetails.include.resp0}}</li>
+                }
+                  @if (!edit && postingDetails?.include?.resp1) { <li class=" ml-2">{{postingDetails.include.resp1}}</li>
+                }
+                  @if (!edit && postingDetails?.include?.resp2) { <li class=" ml-2">{{postingDetails.include.resp2}}</li>
                 }
                @if (edit) {
                  <form [formGroup]="fg">
-                  <input formControlName="resp" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+                  <input formControlName="resp0" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+                </form>
+                 }
+               @if (edit) {
+                 <form [formGroup]="fg">
+                  <input formControlName="resp1" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
+                </form>
+                 }
+               @if (edit) {
+                 <form [formGroup]="fg">
+                  <input formControlName="resp2" (input)="onFormChange()"class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented m-4 " />
                 </form>
                  }
     

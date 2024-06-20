@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { getFirestore, doc, getDoc } from 'firebase/firestore';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
@@ -17,15 +17,19 @@ import { SpinnerService } from '@root/shared/services/spinner.service';
   templateUrl: './include-details.component.html',
   styleUrls: ['./include-details.component.scss'],
   standalone:true,
-  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, MatProgressSpinnerModule]
+  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, NgClass,
+    MatProgressSpinnerModule]
 })
 export class IncludeDetailsComponent implements OnInit {
 fg:FormGroup;
-res: string[] = [''];
-buttonDisabled: boolean = false;
+res: string[] = ['m'];
   showErrorMessage: boolean;
   postingdetails: any;
   isSpinning$: Observable<boolean>;
+
+  get isAddButtonDisabled() {
+    return this.res.length == 3;
+  }
 
   constructor(private includeformgroupservice:IncludeFormGroupService,
     private router: Router,
@@ -71,17 +75,14 @@ if (docId) {
     { value: 'Part-time', inputId: 'parttime', label: 'Part-time'},
     { value: 'Either fulltime or parttime', inputId: 'Either fulltime or parttime', label: 'Either fulltime or parttime'},
   ]
+
   addInput() {
     this.res.push('');
-    if (this.res.length > 7) {
-      this.buttonDisabled = true;
-    }
-
   }
+
   removeJobTitle(index: number) {
     this.res.splice(index, 1);
-    this.buttonDisabled = false;
-
+    this.fg.get('resp'+ index).setValue('');
   }
 
   async onClickSave() {

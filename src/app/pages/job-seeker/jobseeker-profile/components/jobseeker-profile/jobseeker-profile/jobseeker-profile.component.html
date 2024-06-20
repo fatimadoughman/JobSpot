@@ -4,20 +4,20 @@
         <mat-spinner color="accent"></mat-spinner>
     </div>
     }@else {
-      <div class=" w-[45%] h-full ">
+      <div class=" w-[48%] h-full ">
         <div class="w-[90%] flex justify-between items-center px-5">
           <p id="profile" class="text-3xl text-neutral-800 font-medium tracking-wider">{{jobSeekerInfo?.name}}</p>
-          @if(uploadedProfile){
-            <button (click)="profileInputEle.click()" class="h-[82.48px]" mat-raised-button matTooltip="Upload profile photo">
-              <img src="{{imageLink}}" alt="profile" class="h-full rounded-full"/>
+          @if(jobSeekerInfo?.profileUrl !=''){
+            <button (click)="profileInputEle.click()" class="h-[82.48px] w-[82.48px]" mat-raised-button matTooltip="Upload profile photo">
+              <img src="{{jobSeekerInfo?.profileUrl}}" alt="profile" class="h-full rounded-full"/>
             </button>
             } @else {
-              <button (click)="profileInputEle.click()" class="h-[82.48px]" mat-raised-button matTooltip="Upload profile photo">
+              <button (click)="profileInputEle.click()" class="h-[82.48px] w-[82.48px]" mat-raised-button matTooltip="Upload profile photo">
             <img src="assets/images/profile-avatar.jpeg" class="h-full rounded-full"/>
           </button>}
         <form [formGroup]="fg" class="hidden">
             <div class="hidden-file-uploader">
-                <input (change)="onProfileUploaded($event)" formControlName="profilePhoto" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
+                <input (change)="onProfileUploaded($event)" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
             </div>
         </form>
           

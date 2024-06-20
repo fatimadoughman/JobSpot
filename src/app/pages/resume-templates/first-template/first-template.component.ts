@@ -4,25 +4,33 @@ import html2canvas from 'html2canvas';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { Router } from '@angular/router';
 import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { AsyncPipe } from '@angular/common';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Observable } from 'rxjs';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 
 @Component({
   selector: 'app-first-template',
   templateUrl: './first-template.component.html',
   styleUrls: ['./first-template.component.scss'],
   standalone: true,
-  imports: []
+  imports: [AsyncPipe, MatProgressSpinnerModule]
 })
 export class FirstTemplateComponent implements OnInit {
 
   isEditMode: boolean = false
   info: any;
+  isSpinning$: Observable<boolean>;
 
-  constructor(private router:Router,) { }
+  constructor(private router:Router, private spinnerService: SpinnerService,) { }
 
   async ngOnInit() {
+    this.spinnerService.startSpinner();
+      this.isSpinning$ = this.spinnerService.getSpinner();
     const docid=localStorage.getItem('docid')
     this.info = await this.getUserDataFromFirestore('Users',docid);
-    console.log(this.info)
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
 
   onClickEdit() {
@@ -34,12 +42,16 @@ export class FirstTemplateComponent implements OnInit {
   }
 
   OnClickExport() {
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     const elementToPrint = document.getElementById('firstTemplate');
     html2canvas(elementToPrint, {scale:2}).then((canvas) => {
       const pdf = new jsPDF();
       pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 211, 298);
       pdf.save('myResume.pdf');
     })
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
 
   backToChooseTemplate() {
