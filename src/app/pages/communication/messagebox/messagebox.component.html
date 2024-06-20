@@ -30,7 +30,7 @@
       @if (activeTab === 'all') {<ng-container>
         @for (item of filteredUsers; track item; let i = $index) {<ng-container >
           <div class="discussion py-3 flex w-full items-center pl-2 hover:bg-neutral-200" [class.message-active]="i === activeIndex" (click)="setActive(i)">
-            <div class="photo1" [style.backgroundImage]="'url(' + (item.logoUrl || 'assets/images/profile-avatar.jpeg') + ')'">
+            <div class="photo1" [style.backgroundImage]="'url(' + (item.profileUrl || 'assets/images/profile-avatar.jpeg') + ')'">
               <!-- <div class="online"></div> -->
             </div>
             <div class="desc-contact">
@@ -49,10 +49,10 @@
       <div class="messages flex-grow p-4 ">
       @for ( message of filteredMessages ;track message;let i = $index) {
         <div class="flex gap-3  hover:bg-neutral-200 hover:rounded-md p-2 " (click)="setActive(i)" [class.message-active]="i === activeIndex">
-        <div class="photo" [style.backgroundImage]="'url(' + (message.logoUrl || 'assets/images/profile-avatar.jpeg') + ')'"></div>
+        <div class="photo" [style.backgroundImage]="'url(' + (message.profileUrl || 'assets/images/profile-avatar.jpeg') + ')'"></div>
             <div class="flex-col flex ">
           <div class="text-sm flex w-full ">
-            <span class="text-lg font-semibold flex w-60 ">{{ message.name }}</span>
+            <span class="text-lg font-semibold flex w-56 ">{{ message.name }}</span>
             <span class="text-xs text-neutral-700 mt-2  ">{{ message.createdAt }}</span>
           </div>
           <P class="flex text-neutral-700 " > {{ message.text}}</P>

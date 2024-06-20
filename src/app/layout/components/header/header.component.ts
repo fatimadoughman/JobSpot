@@ -66,26 +66,28 @@ export class HeaderComponent extends BaseComponent implements OnInit {
         this.role = role;
         console.log(role);
       }
-    });   this.notificationjobservice.notifications$.subscribe((notifications) => {
-      this.notifications = notifications;
-      this.cdr.detectChanges();
     });
+    if(role=='Job Seeker'){
+    this.notificationjobservice.notifications$.subscribe((notifications) => {
+     this.notifications = notifications;
+     this.cdr.detectChanges();
+   });
 
-    this.notificationjobservice.unreadCount$.subscribe((count) => {
-      this.unreadCount = count;
-      this.cdr.detectChanges();
-    });
-
-
-    this.notificationCompservice.notifications$.subscribe((notifications) => {
-      this.notifications = notifications;
-      this.cdr.detectChanges();
-    });
-
-    this.notificationCompservice.unreadCount$.subscribe((count) => {
-      this.unreadCount = count;
-      this.cdr.detectChanges();
-    });
+   this.notificationjobservice.unreadCount$.subscribe((count) => {
+     this.unreadCount = count;
+     this.cdr.detectChanges();
+   });
+    } else{
+      this.notificationCompservice.notifications$.subscribe((notifications) => {
+        this.notifications = notifications;
+        this.cdr.detectChanges();
+      });
+  
+      this.notificationCompservice.unreadCount$.subscribe((count) => {
+        this.unreadCount = count;
+        this.cdr.detectChanges();
+      });
+    }
   }
 
   resetUnreadCount() {

@@ -30,7 +30,7 @@ export class EmployerProfileComponent implements OnInit {
   edit: boolean = false;
   isSpinning$: Observable<boolean>;
   companyInfo: any;
-  logoUrl: string;
+  profileUrl: string;
 
   constructor(private router: Router,
     private cdr: ChangeDetectorRef,
@@ -54,7 +54,7 @@ export class EmployerProfileComponent implements OnInit {
     const userId = localStorage.getItem('docid');
     if (userId) {
         this.companyInfo = await this.employerProfileFormGroupService.getUserDataFromFirestore('Users', userId);
-        this.logoUrl = await this.employerProfileFormGroupService.getLogoUrl(this.companyInfo.question.logoUrl);
+        this.profileUrl = await this.employerProfileFormGroupService.getprofileUrl(this.companyInfo.question.profileUrl);
       }
     this.patchForm();
     this.spinnerService.stopSpinner();
@@ -69,7 +69,7 @@ export class EmployerProfileComponent implements OnInit {
     if (this.companyInfo) {
       const formValues = {
         companyName: this.companyInfo?.question?.aboutcompany?.companyName || this.fg.controls['companyName'].value || '',
-        // profilePhoto: this.companyInfo?.question?.logoUrl || this.fg.controls['profilePhoto'].value || '',
+        // profilePhoto: this.companyInfo?.question?.profileUrl || this.fg.controls['profilePhoto'].value || '',
         email: this.companyInfo?.email || this.fg.controls['email'].value || '',
         websiteLink: this.companyInfo?.question?.additionalinfo?.website || this.fg.controls['websiteLink'].value || '',
         linkedIn: this.companyInfo?.question?.onlinepresence?.linkedIn || this.fg.controls['linkedIn'].value || '',

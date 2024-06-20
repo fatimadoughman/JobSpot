@@ -21,6 +21,10 @@ export class ChattingComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {
+    const targetElement = document.getElementById('chatting')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
     if (this.selectedUser) {
       this.loadMessages();
       this.subscribeToMessages();
@@ -29,6 +33,10 @@ export class ChattingComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChanges) {
+    const targetElement = document.getElementById('chatting')
+      if (targetElement) {
+        targetElement.scrollIntoView({ block: "end" });
+      }
     if (changes.selectedUser && changes.selectedUser.currentValue) {
       this.loadMessages();
       if (this.unsubscribe) {
@@ -140,7 +148,7 @@ export class ChattingComponent implements OnInit {
           hour12: true
         }),
         name: this.selectedUser.name,
-        logoUrl: this.selectedUser.logoUrl,
+        profileUrl: this.selectedUser.profileUrl,
         read:false
       };
 

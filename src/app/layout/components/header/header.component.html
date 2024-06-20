@@ -45,7 +45,7 @@
                     </span>
                   }
                 </button>
-                <mat-menu #noti="matMenu" class="h-[400px]" >
+                <mat-menu #noti="matMenu" class="h-[400px] min-w-[280px]" >
                   <button mat-menu-item class="flex">
                     <span class="font-medium">Notifications</span>
                   </button>
@@ -55,7 +55,7 @@
                         <button mat-menu-item class="border">
                           <mat-divider class="w-full"></mat-divider>
                           <span class="text-xs flex gap-2 mt-3">
-                            <img src="{{notification.userLogoUrl}}" class="w-10 h-10 rounded-full">
+                            <img src="{{notification.userprofileUrl}}" class="w-10 h-10 rounded-full">
                             <p class="flex flex-col">
                               <span class="font-bold">{{ notification.companyname }}</span>
                               <span>{{ notification.message }}</span>
@@ -93,7 +93,7 @@
                         <button mat-menu-item class="border">
                           <mat-divider class="w-full"></mat-divider>
                           <span class="text-xs flex gap-2 mt-3">
-                            <img src="{{notification.userLogoUrl}}" class="w-10 h-10 rounded-full">
+                            <img src="{{notification.userprofileUrl}}" class="w-10 h-10 rounded-full">
                             <p class="flex flex-col">
                               <span class="font-bold">{{ notification.companyname }}</span>
                               <span>{{ notification.message }}</span>

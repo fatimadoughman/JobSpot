@@ -61,14 +61,14 @@ export class CompensationFormGroupService {
 
         if (postingDocSnap.exists()) {
           const postingData = postingDocSnap.data();
-          const logoRefPath = postingData.logoUrl;
+          const logoRefPath = postingData.profileUrl;
           const jobtitle=postingData.jobtitle
           console.log(postingData)
 
-          let logoUrl = '';
+          let profileUrl = '';
           if (logoRefPath) {
             const logoRef = ref(storage, logoRefPath);
-            logoUrl = await getDownloadURL(logoRef);
+            profileUrl = await getDownloadURL(logoRef);
           }
 
           const usersQuery = query(collection(db, 'Users'), where('question.desiredjob.jobTitle', '==', jobtitle));
@@ -91,7 +91,7 @@ export class CompensationFormGroupService {
               email: email,
               read: false,
               notiID: notificationId,
-              userLogoUrl: logoUrl,
+              userprofileUrl: profileUrl,
               role:"jobseeker",
               jobtitle:jobtitle,
               uid:userData.uid,
@@ -127,15 +127,15 @@ export class CompensationFormGroupService {
 
       if (postingDocSnap.exists()) {
         const postingData = postingDocSnap.data();
-        const logoRefPath = postingData.logoUrl;
+        const logoRefPath = postingData.profileUrl;
         const jobtitle=postingData.jobtitle
         const companyname=postingData.companyname
         console.log(postingData)
 
-        let logoUrl = '';
+        let profileUrl = '';
         if (logoRefPath) {
           const logoRef = ref(storage, logoRefPath);
-          logoUrl = await getDownloadURL(logoRef);
+          profileUrl = await getDownloadURL(logoRef);
         }
 
         const usersQuery = query(collection(db, 'applyjob'), where('companyName', '==', companyname));
@@ -158,7 +158,7 @@ export class CompensationFormGroupService {
             email: email,
             read: false,
             notiID: notificationId,
-            userLogoUrl: logoUrl,
+            userprofileUrl: profileUrl,
             role:"jobseeker",
             jobtitle:jobtitle,
             uid:userData.userId,

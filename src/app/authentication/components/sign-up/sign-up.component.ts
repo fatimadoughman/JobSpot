@@ -112,7 +112,8 @@ async onSubmitted() {
           type: this.role,
           name: this.fg.get('fullName').value,
           password: this.fg.get('password').value,
-          profileUrl: ''
+          profileUrl: '',
+          phone: '',
         };
         const userCustomDocId = this.generateCustomDocId();
         localStorage.setItem('docid', userCustomDocId);
@@ -164,16 +165,16 @@ async onSubmitted() {
         await setDoc(notifDocRef, postingJobData);
         localStorage.setItem('NotificationsJob', notificationCustomDocId);
 
-        const notificationCustomDwocId = this.generateCustomDocId();
-        const notifDocRwef = doc(db, 'NotificationsComp', notificationCustomDwocId);
+        const notificationCompanyCustomDocId = this.generateCustomDocId();
+        const notifDocRwef = doc(db, 'NotificationsComp', notificationCompanyCustomDocId);
         const notiJobData = {
           uid: user.uid,
           createdAt: new Date().toISOString(),
-          notifiid: notificationCustomDocId,
+          notifiid: notificationCompanyCustomDocId,
 
         };
         await setDoc(notifDocRwef, notiJobData);
-        localStorage.setItem('NotificationsComp', notificationCustomDocId);
+        localStorage.setItem('NotificationsComp', notificationCompanyCustomDocId);
 
 
 

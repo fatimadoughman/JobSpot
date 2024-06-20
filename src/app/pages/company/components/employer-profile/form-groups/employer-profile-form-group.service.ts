@@ -48,8 +48,8 @@ export class EmployerProfileFormGroupService {
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
             const userData = docSnap.data();
-            const logoUrl = userData?.question?.logoUrl;
-            console.log(logoUrl)
+            const profileUrl = userData?.question?.profileUrl;
+            console.log(profileUrl)
             return { ...userData };
           } else {
             console.error(`No document found with ID: ${docId}`);
@@ -61,10 +61,10 @@ export class EmployerProfileFormGroupService {
         }
       }
 
-      async getLogoUrl(logoUrl: string) {
+      async getprofileUrl(profileUrl: string) {
         try {
             const storage = getStorage();
-            const logoRef = ref(storage, logoUrl);
+            const logoRef = ref(storage, profileUrl);
             const logoDownloadUrl = await getDownloadURL(logoRef);
             return logoDownloadUrl;
         } catch (error) {

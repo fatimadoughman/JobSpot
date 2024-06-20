@@ -12,7 +12,7 @@ import { MenuModule } from 'primeng/menu';
     text: string;
     createdAt: string;
     name: string;
-    logoUrl: string;
+    profileUrl: string;
   }
 
 @Component({
@@ -37,11 +37,11 @@ export class MessageboxComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {
-    this.getAllUsersWithLogoUrls();
+    this.getAllUsersWithprofileUrls();
     this.fetchMessagesToCurrentUser();
   }
 
-  async getAllUsersWithLogoUrls() {
+  async getAllUsersWithprofileUrls() {
     try {
       const db = getFirestore();
       const storage = getStorage();
@@ -49,13 +49,13 @@ export class MessageboxComponent implements OnInit {
       const querySnapshot = await getDocs(query(collection(db, 'Users'), where('uid', '!=', currentUserId)));
       this.users = await Promise.all(querySnapshot.docs.map(async doc => {
         const userData = doc.data();
-        const logoUrl = userData?.question?.logoUrl ;
+        const profileUrl = userData?.question?.profileUrl ;
         try {
-          const logoRef = ref(storage, logoUrl);
-          userData.logoUrl = await getDownloadURL(logoRef);
+          const logoRef = ref(storage, profileUrl);
+          userData.profileUrl = await getDownloadURL(logoRef);
         } catch (error) {
           console.error('Error fetching logo:', error);
-          userData.logoUrl = 'assets/images/profile-avatar.jpeg';
+          userData.profileUrl = 'assets/images/profile-avatar.jpeg';
         }
         return userData;
       }));

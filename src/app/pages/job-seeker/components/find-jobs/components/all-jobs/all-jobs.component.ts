@@ -76,7 +76,7 @@ export class AllJobsComponent implements OnInit {
           ] || [],
           language: job.language || '',
           country: job.country || '',
-          logo: job.logoUrl || '',
+          logo: job.profileUrl || '',
           website: additionalInfo.website || '',
           yearFounded: aboutCompany?.yearFounded || '',
           jobDomain: aboutCompany.jobDomain || '',

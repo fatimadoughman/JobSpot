@@ -129,7 +129,7 @@ export class ApllyToJobFormGroupService {
             if (notificationsQuerySnapshot.empty) {
                 const storage = getStorage();
                 const logoRef = ref(storage, logocompany);
-                const logoUrl = await getDownloadURL(logoRef);
+                const profileUrl = await getDownloadURL(logoRef);
 
 
                 const notificationData = {
@@ -147,7 +147,7 @@ export class ApllyToJobFormGroupService {
                     notiID: notificationId,
                     companyname: companyname,
                     jobtitle: jobtitle,
-                    userLogoUrl: logoUrl,
+                    userprofileUrl: profileUrl,
                     uid: uid
                 };
 
@@ -215,7 +215,7 @@ async createNotification1(userid: string) {
           if (notificationsQuerySnapshot.empty) {
               const storage = getStorage();
               const logoRef = ref(storage, logocompany);
-              const logoUrl = await getDownloadURL(logoRef);
+              const profileUrl = await getDownloadURL(logoRef);
 
 
               const notificationData = {
@@ -233,7 +233,7 @@ async createNotification1(userid: string) {
                   notiID: notificationId,
                   companyname: companyname,
                   jobtitle: jobtitle,
-                  userLogoUrl: logoUrl,
+                  userprofileUrl: profileUrl,
                   uid: uid
               };
 

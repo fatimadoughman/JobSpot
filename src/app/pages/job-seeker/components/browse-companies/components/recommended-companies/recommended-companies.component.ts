@@ -64,8 +64,8 @@ export class RecommendedCompaniesComponent {
 
       const companyPromises = companies.map(async company => {
         try {
-          const logoRef = ref(getStorage(), company?.question?.logoUrl);
-          const logoUrl = await getDownloadURL(logoRef);
+          const logoRef = ref(getStorage(), company?.question?.profileUrl);
+          const profileUrl = await getDownloadURL(logoRef);
           const aboutCompany = company?.question?.aboutcompany || {};
           const additionalInfo = company?.question?.additionalinfo || {};
           const payAndBenefits = company?.payandbenefits || {};
@@ -73,8 +73,8 @@ export class RecommendedCompaniesComponent {
           const imageRef = ref(getStorage(), company?.question?.imageUrl);
           const imageUrl = await getDownloadURL(imageRef);
           return {
-            icon: logoUrl,
-            logo:logoUrl,
+            icon: profileUrl,
+            logo:profileUrl,
             companyName: aboutCompany?.companyName || '',
             jobTitle: aboutCompany?.companyName||'',
             location: aboutCompany?.jobLocation || '',

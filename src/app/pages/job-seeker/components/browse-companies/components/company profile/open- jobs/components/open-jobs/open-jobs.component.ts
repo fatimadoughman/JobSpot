@@ -61,7 +61,7 @@ export class OpenJobsComponent implements OnInit {
     try {
       const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
       this.filteredData = jobs.map(job => ({
-        icon: job.logoUrl || 'default-icon.png',
+        icon: job.profileUrl || 'default-icon.png',
         title: job.jobtitle || '',
         location: job.describe?.rolelocation || '',
         buttons: job.describe?.category,
@@ -75,7 +75,7 @@ export class OpenJobsComponent implements OnInit {
           jobType: job.include?.time || '',
           language: job.language || '',
           country: job.country || '',
-          logo: job.logoUrl || '',
+          logo: job.profileUrl || '',
           // website: additionalInfo.website || '',
           // yearFounded: aboutCompany?.yearFounded || '',
           // jobDomain: aboutCompany.jobDomain || '',

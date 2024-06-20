@@ -116,11 +116,11 @@ export class CandidatesComponent implements OnInit {
 
     if (userDocSnap.exists()) {
       const userData = userDocSnap.data();
-      const logoRefPath = userData.question?.logoUrl;
+      const logoRefPath = userData.question?.profileUrl;
 
       if (logoRefPath) {
         const logoRef = ref(storage, logoRefPath);
-        const logoUrl = await getDownloadURL(logoRef);
+        const profileUrl = await getDownloadURL(logoRef);
 
         let message = '';
 
@@ -140,7 +140,7 @@ export class CandidatesComponent implements OnInit {
           jobtitle: jobTitle,
           uid: userId,
           notiID: notificationId,
-          userLogoUrl: logoUrl,
+          userprofileUrl: profileUrl,
           role: "jobseeker",
           companyname: userData.question?.aboutcompany?.companyName
         };

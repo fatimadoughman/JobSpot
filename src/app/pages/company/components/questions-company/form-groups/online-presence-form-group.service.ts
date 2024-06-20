@@ -44,7 +44,7 @@ export class OnlinePresenceFormGroupService {
         await uploadBytes(storageRefImage, uploadedImage);
 
         // Get download URLs for the uploaded files
-        const logoUrl = await getDownloadURL(storageRefLogo);
+        const profileUrl = await getDownloadURL(storageRefLogo);
         const imageUrl = await getDownloadURL(storageRefImage);
 
         // Update user document with the new URLs
@@ -55,7 +55,7 @@ export class OnlinePresenceFormGroupService {
                 question: {
                     ...(existingUserData.question || {}),
                     onlinepresence: userData,
-                    logoUrl,
+                    profileUrl,
                     imageUrl
                 }
             };
@@ -76,11 +76,11 @@ export class OnlinePresenceFormGroupService {
       const storageRefImage = ref(this.storage, `images/${uploadedImage.name}`);
       await uploadBytes(storageRefLogo, uploadedLogo);
       await uploadBytes(storageRefImage, uploadedImage);
-      const logoUrl = await getDownloadURL(storageRefLogo);
+      const profileUrl = await getDownloadURL(storageRefLogo);
       const imageUrl = await getDownloadURL(storageRefImage);
       const postingJobDocRef = doc(db, 'postingjob', docId);
       const jobData = {
-          logoUrl: logoUrl,
+          profileUrl: profileUrl,
           imageUrl:imageUrl,
           updatedAt: new Date(),
       };
