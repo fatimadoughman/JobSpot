@@ -1,26 +1,43 @@
 import { NgClass } from '@angular/common';
 import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
-import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot } from 'firebase/firestore';
+import { FormsModule } from '@angular/forms';
+import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, Firestore } from 'firebase/firestore';
 
 @Component({
   selector: 'app-Chatting',
   templateUrl: './Chatting.component.html',
   styleUrls: ['./Chatting.component.css'],
   standalone: true,
-  imports:[NgClass]
+  imports:[NgClass,FormsModule]
 })
 export class ChattingComponent implements OnInit {
   @Input() selectedUser: any;
+  @Input() selectedMessage: any;  // Added to handle selected message
   messages: any[] = [];
   private unsubscribe: any;
   userid = localStorage.getItem('userId');
+  messageInput: string;
 
   constructor() {}
 
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes.selectedUser && !changes.selectedUser.firstChange) {
+  ngOnInit() {
+    if (this.selectedUser) {
       this.loadMessages();
       this.subscribeToMessages();
+
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes.selectedUser && changes.selectedUser.currentValue) {
+      this.loadMessages();
+      if (this.unsubscribe) {
+        this.unsubscribe();
+      }
+      this.subscribeToMessages();
+    }
+    if (changes.selectedMessage && changes.selectedMessage.currentValue) {
+      this.loadMessages();  // Load messages based on selected message
     }
   }
 
@@ -31,6 +48,11 @@ export class ChattingComponent implements OnInit {
   }
 
   subscribeToMessages() {
+    if (!this.selectedUser || !this.selectedUser.uid) {
+      console.error('No selected user or uid available for subscription.');
+      return;
+    }
+
     try {
       const db = getFirestore();
       const messagesRef = collection(db, 'Messages');
@@ -60,16 +82,14 @@ export class ChattingComponent implements OnInit {
             }
           }
         });
+
+        // Sort messages by createdAt after changes
+        this.messages.sort((a, b) => a.createdAt - b.createdAt);
+
         console.log('Messages updated:', this.messages);
       });
     } catch (error) {
       console.error('Error subscribing to messages:', error);
-    }
-  }
-
-  ngOnInit() {
-    if (this.selectedUser) {
-      this.loadMessages();
     }
   }
 
@@ -102,12 +122,12 @@ export class ChattingComponent implements OnInit {
   }
 
   async addMessage(messageText: string) {
-    try {
-      if (!this.selectedUser || !this.selectedUser.uid) {
-        console.error('No selected user or uid available.');
-        return;
-      }
+    if (!this.selectedUser || !this.selectedUser.uid) {
+      console.error('No selected user or uid available.');
+      return;
+    }
 
+    try {
       const db = getFirestore();
       const messagesRef = collection(db, 'Messages');
       const newMessage = {
@@ -118,18 +138,54 @@ export class ChattingComponent implements OnInit {
           hour: '2-digit',
           minute: '2-digit',
           hour12: true
-        })
+        }),
+        name: this.selectedUser.name,
+        logoUrl: this.selectedUser.logoUrl,
+        read:false
       };
 
       const docRef = await addDoc(messagesRef, newMessage);
+      localStorage.setItem('messid',docRef.id)
       console.log('Message added successfully with ID:', docRef.id);
 
-      this.messages.push({ id: docRef.id, ...newMessage });
+      // No need to push to this.messages here; handled by onSnapshot
 
+      this.messageInput = '';
+        this.updateMessageReadStatus();
     } catch (error) {
       console.error('Error adding message:', error);
     }
   }
+
+   updateMessageReadStatus() {
+    // Calculate unread message count
+    const unreadCount = this.messages.filter(msg => msg.receiverId === this.userid && !msg.read).length;
+
+    // Update local storage with unread message count
+    localStorage.setItem('unreadCount', unreadCount.toString());
+  }
+  private db: Firestore = getFirestore();
+  markMessageAsRead(messageId: string) {
+    // Find the message in messages array and mark it as read
+    const messageToUpdate = this.messages.find(msg => msg.id === messageId);
+    if (messageToUpdate) {
+      messageToUpdate.read = true;
+      // Update Firestore document with read status
+      this.updateMessageFirestore(messageToUpdate);
+      // Update local storage for message read status
+      this.updateMessageReadStatus();
+    }
+  }
+  async updateMessageFirestore(notificationId: string) {
+    try {
+      const notificationRef = doc(this.db, 'Messages', notificationId);
+      await updateDoc(notificationRef, { read: true });
+    } catch (error) {
+      console.error('Error marking notification as read:', error);
+    }
+  }
+
+
 
   private isValidMessage(message: any): boolean {
     return message && message.text && message.senderId && message.receiverId && message.createdAt;

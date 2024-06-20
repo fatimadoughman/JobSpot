@@ -113,8 +113,8 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
   populateForm() {
     const formValues = {
       accounttype: this.accountinfo?.type || this.fg.controls['accounttype'].value,
-      currentemail: this.accountinfo?.currentemail,
-      currentpass: this.accountinfo?.password || this.fg.controls['currentpass'].value,
+      // currentemail: this.accountinfo?.currentemail,
+      // currentpass: this.accountinfo?.password || this.fg.controls['currentpass'].value,
     };
     this.fg.patchValue(formValues);
   }

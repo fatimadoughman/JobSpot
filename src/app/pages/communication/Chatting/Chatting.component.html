@@ -7,7 +7,6 @@
     </div>
 
     <div class="messages-chat">
-
 @for ( message of messages;track message; let i = $index) {
   @if(message.senderId === userid && message.text) {
     <div class="message sent justify-end flex m-3">
@@ -31,8 +30,8 @@
     </div>
 
     <div class="footer-chat w-full flex items-center">
-      <input type="text" class="write-message flex-1 p-2 border rounded-l-lg outline-none" placeholder="Type your message here" #messageInput (keydown.enter)="addMessage(messageInput.value)">
-      <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessage(messageInput.value)"></i>
+      <input type="text" class="write-message flex-1 p-2 border rounded-l-lg outline-none" placeholder="Type your message here" [(ngModel)]="messageInput" (keydown.enter)="addMessage(messageInput)">
+      <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessage(messageInput)"></i>
     </div>
   </div>
 }

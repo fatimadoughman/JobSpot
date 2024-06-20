@@ -81,9 +81,18 @@
     top: 2px;
     right: 5px;
   }
-  .notification-menu {
-    max-height: 400px;
-    overflow-y: auto;
+
+  .notification-badgee {
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 50%;
+    padding: 0 8px;
+    font-size: 12px;
+    position: absolute;
+    top: 1px;
+    right: 55px;
+    margin-top: 15px;
+    margin-right:115px;
   }
   .notification-badge {
     position: absolute;
@@ -91,6 +100,11 @@
     right: 0;
     transform: translate(50%, -50%);
   }
+  .notification-menu {
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
 
   .notification-menu button.mat-menu-item {
     display: flex;
