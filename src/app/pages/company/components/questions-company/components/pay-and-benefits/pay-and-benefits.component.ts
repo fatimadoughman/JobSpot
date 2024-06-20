@@ -38,16 +38,16 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
     { name: 'per day' },
     { name: 'per hour' }
   ];
-  
+
   constructor(private router: Router,
     private payAndBenefitsFormGroupService: PayAndBenefitsFormGroupService,
     private companyNameService: CompanyNameService,
     private cdr: ChangeDetectorRef,
     private authservice:AuthService,
     private spinnerService: SpinnerService) { super(); }
-      
+
   ngOnInit(): void {
-    
+
     this.spinnerService.startSpinner();
     this.isSpinning$ = this.spinnerService.getSpinner();
     this.authservice.checkAuthOnInit();
@@ -114,6 +114,7 @@ export class PayAndBenefitsComponent extends BaseComponent implements OnInit {
             this.spinnerService.stopSpinner();
           });
         }
+        this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
         this.spinnerService.stopSpinner();
         this.isSpinning$ = this.spinnerService.getSpinner();
       } catch (error) {

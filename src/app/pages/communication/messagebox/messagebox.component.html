@@ -1,39 +1,70 @@
-<div class="w-full box ">
-  <div class="flex flex-col discussions">
-    <div class="flex flex-col header">
-      <p class=" text-2xl font-medium mt-3 ml-4">Chats</p>
-      <div class="search w-full">
-        <div class="searchbar w-full mx-4 mt-4">
-          <i class="fa fa-search" aria-hidden="true"></i>
-          <input type="text" placeholder="Search..." >
-        </div>
+<div class="w-full box h-full ">
+  <div class="flex flex-col discussions ">
+    <div class="fixed-elements">
+    <div class="flex items-center justify-between p-3">
+      <p class="text-2xl font-medium mt-3 ml-4 flex">Chats</p>
+      <button mat-button>
+        <button mat-button [matMenuTriggerFor]="noti" class="relative">
+          <span class="material-symbols-outlined cursor-pointer font-semibold" [class.active]="activeTab === 'all'" (click)="setActiveTab('all')">edit_square</span>
+        </button>
+      </button>
+    </div>
+    <div class="search w-full">
+      <div class="searchbar w-full mx-4 mt-4">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Search..." [(ngModel)]="messageSearchTerm" (input)="filterMessages()">
       </div>
     </div>
-
-
-    <div >
-      <button [class.active]="activeTab === 'all'" (click)="setActiveTab('all')">All</button>
-      <button [class.active]="activeTab === 'myMessages'" (click)="setActiveTab('myMessages')">My Messages</button>
-    </div>
-
-@if (activeTab === 'all') {
-@for (item of users; track item;let i=$index) {
-   <div class="discussion py-3 mt-10" [class.message-active]="i === activeIndex" (click)="setActive(i)">
-@if (item.logoUrl) {
-  <div class="photo" [style.backgroundImage]="'url(' + (item.logoUrl || 'assets/images/profile-avatar.jpeg') + ')'">
-    <div class="online"></div>
-  </div>
-
-    }@else {
-        <div class="photo" [style.backgroundImage]="'url(' + ( 'assets/images/profile-avatar.jpeg') + ')'">
-          <div class="online"></div>
-        </div>
-      }
-       <div class="desc-contact">
-        <p class="name">{{item.name}}</p>
       </div>
-    </div>}}
+
+    <!-- mat menuuu -->
+    <mat-menu #noti="matMenu" class=" w-full m-4 relative ">
+      <p class="text-xl font-medium mt-3 ml-4 flex"> New Chat</p>
+    <div class="search w-full">
+      <div class="searchbar input w-full ml-2 mt-4 mb-3 ">
+        <input type="text" placeholder="Search..." width="100%" [(ngModel)]="userSearchTerm" (input)="filterUsers()" >
+      </div>
+    </div>
+    <p class="text-neutral-700 m-4">All users</p>
+    <div class="scrollable-content">
+      @if (activeTab === 'all') {<ng-container>
+        @for (item of filteredUsers; track item; let i = $index) {<ng-container >
+          <div class="discussion py-3 flex w-full items-center pl-2 hover:bg-neutral-200" [class.message-active]="i === activeIndex" (click)="setActive(i)">
+            <div class="photo1" [style.backgroundImage]="'url(' + (item.logoUrl || 'assets/images/profile-avatar.jpeg') + ')'">
+              <!-- <div class="online"></div> -->
+            </div>
+            <div class="desc-contact">
+              <p class="name font-semibold">{{ item.name }}</p>
+            </div>
+          </div>
+        </ng-container>}
+      </ng-container>}</div>
+    </mat-menu>
+
+
+
+    @if ( messages.length > 0){
+    <div class="scrollable-contentt">
+    <div class="message-box flex flex-col gap-4 w-full">
+      <div class="messages flex-grow p-4 ">
+      @for ( message of filteredMessages ;track message;let i = $index) {
+        <div class="flex gap-3  hover:bg-neutral-200 hover:rounded-md p-2 " (click)="setActive(i)" [class.message-active]="i === activeIndex">
+        <div class="photo" [style.backgroundImage]="'url(' + (message.logoUrl || 'assets/images/profile-avatar.jpeg') + ')'"></div>
+            <div class="flex-col flex ">
+          <div class="text-sm flex w-full ">
+            <span class="text-lg font-semibold flex w-60 ">{{ message.name }}</span>
+            <span class="text-xs text-neutral-700 mt-2  ">{{ message.createdAt }}</span>
+          </div>
+          <P class="flex text-neutral-700 " > {{ message.text}}</P>
+            </div>
+        </div> }
+      </div>
+
+    </div>
+    </div>}
+
+
+
 
   </div>
-
 </div>

@@ -47,7 +47,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   ) {
     super();
   }
-
+   unreadmess=localStorage.getItem('unreadmess')
   ngOnInit(): void {
 
 

@@ -14,14 +14,6 @@
   padding: 15px 0;
 }
 
-.header {
-  position: sticky;
-  top: 0;
-  background: white;
-  z-index: 10;
-  padding-bottom: 10px; /* Add some padding to create spacing */
-  box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.10);
-}
 
 .discussions .search .searchbar {
   height: 40px;
@@ -36,6 +28,20 @@
   align-items: center;
 }
 
+
+
+.search .searchbar {
+  height: 30px;
+  background-color: #ffffff;
+  width: 80%;
+  padding: 0 20px;
+  border-top-right-radius: 5px;
+  border-top-left-radius: 5px;
+  border: 1px solid #eee;
+  border-bottom: 1px var(--accent-color) solid;
+  display: flex;
+  align-items: center;
+}
 .discussions .search .searchbar input {
   flex: 1;
   margin-left: 15px;
@@ -45,7 +51,24 @@
   color: gray;
 }
 
+
+.search .searchbar input {
+  flex: 1;
+  width: 100%;
+  margin-left: 15px;
+  border: none;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  color: gray;
+}
+
 .discussions .search .searchbar i {
+  font-size: 18px;
+  color: #ccc;
+}
+
+
+.search .searchbar i {
   font-size: 18px;
   color: #ccc;
 }
@@ -65,15 +88,30 @@
 }
 
 .discussions .discussion .photo {
-  margin-left: 20px;
-  width: 45px;
-  height: 45px;
+  /* margin-left: 20px; */
+  width: 30px;
+  height: 30px;
   background: #e6e7ed;
   border-radius: 50%;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
+.photo {
+  width: 50px;
+  height: 50px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+}
+.photo1 {
+  width: 40px;
+  height: 40px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+}
+
 
 /* .online {
   position: relative;
@@ -153,4 +191,49 @@
   overflow: hidden; /* Hide overflow from discussions container */
   display: flex;
   flex-direction: column;
+}
+.discussion {
+  transition: background-color 0.3s ease;
+}
+
+.mat-menu {
+  position: relative;
+}
+
+.fixed-elements {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: white;
+  z-index: 10;
+}
+
+.scrollable-content {
+  max-height: 300px; /* Adjust the height as needed */
+  overflow-y: auto; /* Show scrollbar only when content exceeds max-height */
+}
+
+
+.scrollable-contentt {
+  max-height: 550px; /* Adjust the height as needed */
+  overflow-y: auto; /* Show scrollbar only when content exceeds max-height */
+}
+
+
+/* Hide scrollbar for Chrome, Safari, Opera */
+.scrollable-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Optional: Hide scrollbar for Firefox */
+.scrollable-content {
+  scrollbar-width: none;
+}
+.scrollable-contentt::-webkit-scrollbar {
+  display: none;
+}
+
+/* Optional: Hide scrollbar for Firefox */
+.scrollable-contentt {
+  scrollbar-width: none;
 }

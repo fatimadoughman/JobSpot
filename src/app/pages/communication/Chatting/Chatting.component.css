@@ -55,7 +55,7 @@
 }
 
 .received .message-content {
-  background: linear-gradient(135deg, #9d50bb 0%, #6e48aa 100%);
+  background: linear-gradient(135deg, #5a9c88 0%, #50c8d5 100%);
   color: #ffffff;
   /* border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
@@ -63,7 +63,7 @@
 }
 
 .sent .message-content {
-  background: linear-gradient(135deg, #56ccf2 0%, #2f80ed 100%);
+  background: linear-gradient(135deg, #5680f2 0%, #611fa4 100%);
   color: #ffffff;
   /* border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
