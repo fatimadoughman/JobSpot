@@ -10,7 +10,7 @@
         </form>
         <button (click)="openPostJob()" type="button" class="postJobButton"><span>Post a Job</span></button>
       </div>
-      <p-table class="w-[80%]" [paginator]="filteredData?.length > 0" [rows]="pageSize" [lazy]="true" [totalRecords]="totalCount" [value]="filteredData" dataKey="id">
+      <p-table class="w-[80%]" [paginator]="filteredData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="filteredData" dataKey="id">
         <ng-template pTemplate="header">
             <tr>
               <th></th>

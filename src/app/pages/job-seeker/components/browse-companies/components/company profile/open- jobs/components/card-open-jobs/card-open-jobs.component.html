@@ -9,13 +9,10 @@
 
   <div class="flex gap-3 justify-start items-start mt-3">
     <div class="flex gap-3 justify-start items-start">
-      @for( button of buttons ; track button){
-        <button class="rounded-full text-sm  py-1 px-3"
-                [style.background-color]="button.bgcolor"
-                [style.color]="button.color"
-                [style.border]="button.border">
-          {{ button.text }}
-        </button>
+      @for( skill of category ; track skill){
+        @if (skill != '') {
+          <button class="cataccentbtn"> {{skill}}</button>
+        }
       }
     </div>
   </div>

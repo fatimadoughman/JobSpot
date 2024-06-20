@@ -25,7 +25,6 @@ export class jobtitlesComponent  extends  BaseComponent implements OnInit{
   fg:FormGroup;
   jobTitles: string[] = ['m'];
   visible: boolean = false;
-  buttonDisabled: boolean = false;
   userId : string;
   isSpinning$: Observable<boolean>;
   jobtitlesInfo: any;
@@ -135,15 +134,11 @@ export class jobtitlesComponent  extends  BaseComponent implements OnInit{
 
   addInput() {
     this.jobTitles.push('');
-    if (this.jobTitles.length == 3) {
-      this.buttonDisabled = true;
-    }
   }
 
   removeJobTitle(index: number) {
     this.jobTitles.splice(index, 1);
     this.fg.get('jobtitle'+ index).setValue('');
-    this.buttonDisabled = false;
   }
 
   cancel(){

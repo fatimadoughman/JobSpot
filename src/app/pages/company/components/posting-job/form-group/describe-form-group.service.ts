@@ -12,19 +12,23 @@ import { getFirestore, doc, setDoc} from "firebase/firestore";
 export class DescribeFormGroupService {
   constructor(public fb: FormBuilder) { }
 
-    getFormGroup(): FormGroup {
-        return new FormGroup({
-            jobdesc: new FormControl(null, [Validators.required]),
-            rolelocation: new FormControl(null, [Validators.required]),
-            skills: new FormControl(null, [Validators.required]),
-        });
-    }
+  getFormGroup(): FormGroup {
+    return new FormGroup({
+      jobdesc: new FormControl(null, [Validators.required]),
+      rolelocation: new FormControl(null, [Validators.required]),
+      skill0: new FormControl(null,[Validators.required]),
+      skill1: new FormControl(null),
+      skill2: new FormControl(null),
+    });
+  }
 
     getValueFromFormGroup(fg: FormGroup): Decsribe {
-        return {
-           jobdescr: fg.controls.jobdescr.value,
-           rolelocation: fg.controls.rolelocation.value,
-           skills:fg.controls.skills.value,
+      return {
+        jobdescr: fg.controls.jobdescr.value,
+        rolelocation: fg.controls.rolelocation.value,
+        skill0: fg.controls.skill0.value,
+        skill1: fg.controls.skill1.value,
+        skill2: fg.controls.skill2.value,
         };
 
 

@@ -132,10 +132,15 @@ isSpinning$: Observable<boolean>;
       describe: this.fb.group({
         jobdesc: [job.describe?.jobdesc],
         rolelocation: [job.describe?.rolelocation],
-        skills: [job.describe?.skills],
+        skill0: [job.describe?.skill0],
+        skill1: [job.describe?.skill1],
+        skill2: [job.describe?.skill2],
       }),
       include: this.fb.group({
         time: [job.include?.time],
+        resp0: [job.include?.resp0],
+        resp1: [job.include?.resp1],
+        resp2: [job.include?.resp2],
       }),
       periodofexp: this.fb.group({
         name: [job.periodofexp?.name],

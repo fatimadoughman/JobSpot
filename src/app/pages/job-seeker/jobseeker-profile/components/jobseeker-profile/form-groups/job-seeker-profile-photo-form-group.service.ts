@@ -1,13 +1,15 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl } from '@angular/forms';
 import { JobSeekerProfile } from '../../../models/jobseeker-edit-profile.model';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
-import { getDownloadURL, getStorage, ref } from 'firebase/storage';
+import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
+import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
 
 @Injectable({
   providedIn: 'root'
 })
 export class JobSeekerProfilePhotoFormGroupService {
+
+  storage = getStorage();
 
   constructor(public fb: FormBuilder) { }
 
@@ -38,8 +40,8 @@ export class JobSeekerProfilePhotoFormGroupService {
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
             const userData = docSnap.data();
-            // const profileUrl = userData?.question?.profileUrl;
-            // console.log(profileUrl)
+            const profileUrl = userData?.profileUrl;
+            console.log(profileUrl)
             return { ...userData };
           } else {
             console.error(`No document found with ID: ${docId}`);
@@ -56,10 +58,29 @@ export class JobSeekerProfilePhotoFormGroupService {
             const storage = getStorage();
             const logoRef = ref(storage, profileUrl);
             const logoDownloadUrl = await getDownloadURL(logoRef);
+            console.log(logoDownloadUrl)
             return logoDownloadUrl;
         } catch (error) {
             console.error('Error retrieving logo URL from Firebase Storage:', error);
             return null;
           }
       }
+
+      async addLogoToPostingJobCollection(uploadedProfile: File): Promise<string> {
+        const db = getFirestore();
+        const docId = localStorage.getItem('docid');
+        if (!docId) {
+            throw new Error('Users ID not found in localStorage');
+        }
+        const storageRefprofile = ref(this.storage, `images/${uploadedProfile.name}`);
+        await uploadBytes(storageRefprofile, uploadedProfile);
+        const profileUrl = await getDownloadURL(storageRefprofile);
+        const postingJobDocRef = doc(db, 'Users', docId);
+        const jobData = {
+            profileUrl: profileUrl,
+            updatedAt: new Date(),
+        };
+        await setDoc(postingJobDocRef, jobData, { merge: true });
+        return profileUrl;
+    }
 }

@@ -66,6 +66,7 @@
         @apply text-[13px] font-medium px-4 py-1.5 xxl:px-2 xxl:py-1 flex items-center justify-center;
         border-radius: 19px !important;
         border: 1px solid orange !important;
+        text-wrap: nowrap;
       }
 
       .cataccentbtn{

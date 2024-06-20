@@ -13,18 +13,20 @@ export class IncludeFormGroupService {
   constructor(public fb: FormBuilder ) { }
 
     getFormGroup(): FormGroup {
-        return new FormGroup({
-            time: new FormControl(null, [Validators.required]),
-            responsibilities: new FormControl(null, [Validators.required]),
-
-        });
+      return new FormGroup({
+        time: new FormControl(null, [Validators.required]),
+        resp0: new FormControl(null,[Validators.required]),
+        resp1: new FormControl(null),
+        resp2: new FormControl(null),
+      });
     }
 
     getValueFromFormGroup(fg: FormGroup): Include {
         return {
           time: fg.controls.jobdescr.value,
-           responsibilities: fg.controls.responsibilities.value,
-
+          resp0: fg.controls.resp0.value,
+          resp1: fg.controls.resp1.value,
+          resp2: fg.controls.resp2.value,
         };
     }
 

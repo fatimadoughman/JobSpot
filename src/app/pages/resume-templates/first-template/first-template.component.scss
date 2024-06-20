@@ -30,4 +30,8 @@
         background-color: #e8dcf8  !important;
         color: var(--firstTemplate-color) !important;
       }
+
+      .mat-mdc-progress-spinner .mdc-circular-progress__determinate-circle, .mat-mdc-progress-spinner .mdc-circular-progress__indeterminate-circle-graphic {
+        stroke: var(--firstTemplate-color) !important;
+    }
 }

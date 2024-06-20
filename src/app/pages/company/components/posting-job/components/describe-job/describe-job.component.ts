@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component,  OnInit } from '@angular/core';
-import { FormArray,  FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DescribeFormGroupService } from '../../form-group/describe-form-group.service';
 import { TextInputComponent } from '@root/shared/components/text-input/text-input.component';
@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { getFirestore, doc, getDoc } from 'firebase/firestore';
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
@@ -17,17 +17,20 @@ import { SpinnerService } from '@root/shared/services/spinner.service';
   templateUrl: './describe-job.component.html',
   styleUrls: ['./describe-job.component.scss'],
   standalone:true,
-  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, MatProgressSpinnerModule,FormsModule],
+  imports:[RadioButtonModule,ReactiveFormsModule,TextInputComponent, AsyncPipe, MatProgressSpinnerModule,
+    FormsModule, NgClass],
 })
 export class DescribeJobComponent implements OnInit {
 fg:FormGroup;
-skills: string[] = [''];
-buttonDisabled: boolean = false;
-i: number=0;
+skills: string[] = ['m'];
   showErrorMessage: boolean=false;
   userId: string;
   postingdetails: any;
   isSpinning$: Observable<boolean>;
+
+  get isAddButtonDisabled() {
+    return this.skills.length == 3;
+  }
 
 constructor(private describejobformservice:DescribeFormGroupService,
   private router: Router,
@@ -43,8 +46,7 @@ addInput() {
 
 removeSkill(index: number) {
   this.skills.splice(index, 1);
-
-
+  this.fg.get('skill'+ index).setValue('');
 }
 
 
@@ -115,23 +117,6 @@ try {
 this.showErrorMessage = true;
 this.cdr.detectChanges();
 }
-}
-
-
-removeJobTitle(index: number) {
-  this.skills.splice(index, 1);
-  this.buttonDisabled = false;
-
-}
-addSkill(): void {
-  const skillsFormArray = this.fg.get('skills') as FormArray;
-  skillsFormArray.push(new FormControl(''));
-  this.skills.push('');
-  this.updateButtonState();
-}
-
-updateButtonState(): void {
-  this.buttonDisabled = this.skills.length >= 7;
 }
 
 getFormControl(key: string): FormControl {

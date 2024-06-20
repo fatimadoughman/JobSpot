@@ -12,11 +12,15 @@ export interface Decsribe
 {
   jobdescr:string;
   rolelocation:string;
-  skills:string;
+  skill0:string;
+  skill1:string;
+  skill2:string;
 }
 export interface Include{
   time:string;
-  responsibilities:string;
+  resp0:string;
+  resp1:string;
+  resp2:string;
 }
 export interface Compensation{
   typeofpay:string;
@@ -39,8 +43,12 @@ export interface ReviewJob {
   paysingle:string;
   rate:string;
   jobtype:string;
-  skills:string;
-  resp:string;
+  skill0:string;
+  skill1:string;
+  skill2:string;
+  resp0:string;
+  resp1:string;
+  resp2:string;
   rolelocation:string;
   companySize:number
 }

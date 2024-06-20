@@ -1,141 +1,152 @@
-<div class="relative w-full flex flex-col justify-center items-center py-7">
-  <button (click)="backToChooseTemplate()" class="absolute top-6 left-6 profilebtn flex items-center justify-center gap-2">
-    <span class="material-icons">
-      arrow_back
-      </span>
-    <span>Back</span>
-  </button>
-  <div class="w-[70%] bg-[#FBFAFD] flex justify-end border border-b-0 border-neutral-200">
-    @if (!isEditMode) {
-      <button (click)="onClickEdit()">
-        <span class="material-icons mr-4 mt-4 h-9 w-9 flex items-center justify-center text-white rounded-full bg-thirdTemplate">edit</span>
-      </button>
-    } @else {
-      <div class="flex gap-1 mr-4 mt-4">
-        <button>
-          <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-success">done</span>
-        </button>
-        <button (click)="onClickCancel()">
-          <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-warn">close</span>
-        </button>
-      </div>}
+@if((isSpinning$|async)){
+  <div class="spinner h-52">
+      <mat-spinner color="accent"></mat-spinner>
   </div>
-  <div id="thirdTemplate" class="w-[70%] flex flex-col justify-center items-start bg-[#FBFAFD] border border-t-0 border-neutral-200 p-12 pt-2 gap-10">
-      <div class="relative w-full h-32 border-2 flex justify-center items-center gap-40">
-        <img class="absolute left-3 top-3 h-[80%] bg-neutral-100" src="assets/images/template-avatar.jpeg"/>
-        <p class="text-[42px] tracking-wider">TONNIE THOMSEN</p>
-          <p class="absolute -bottom-5 text-xl text-white py-1 px-14 bg-thirdTemplate">Full Stack Developer</p>
+  }@else {
+    <div class="relative w-full flex flex-col justify-center items-center py-7">
+      <button (click)="backToChooseTemplate()" class="absolute top-6 left-6 profilebtn flex items-center justify-center gap-2">
+        <span class="material-icons">
+          arrow_back
+          </span>
+        <span>Back</span>
+      </button>
+      <div class="w-[70%] bg-[#FBFAFD] flex justify-end border border-b-0 border-neutral-200">
+        @if (!isEditMode) {
+          <button (click)="onClickEdit()">
+            <span class="material-icons mr-4 mt-4 h-9 w-9 flex items-center justify-center text-white rounded-full bg-thirdTemplate">edit</span>
+          </button>
+        } @else {
+          <div class="flex gap-1 mr-4 mt-4">
+            <button>
+              <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-success">done</span>
+            </button>
+            <button (click)="onClickCancel()">
+              <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-warn">close</span>
+            </button>
+          </div>}
       </div>
-      <div class="w-full flex justify-evenly gap-4">
-        <div class="flex gap-2 items-center">
-          <span class="material-icons contact">call</span>
-          <p class="text-sm text-black">76773804</p>
-        </div>
-        <div class="flex gap-2 items-center">
-          <span class="material-icons contact">mail</span>
-          <p class="text-sm text-black">Thneali&#64;gmail.com</p>
-        </div>
-        <div class="flex gap-2 items-center">
-          <i class="fab fa-linkedin material-icons contact text-xl"></i>
-          <p class="text-sm text-black">Throne/linkedIn.com</p>
-        </div>
-        <div class="flex gap-2 items-center">
-          <span class="material-icons contact">location_on</span>
-          <p class="text-sm text-black">Nabatieh, Lebanon</p>
+      <div id="thirdTemplate" class="w-[70%] flex flex-col justify-center items-start bg-[#FBFAFD] border border-t-0 border-neutral-200 p-12 pt-2 gap-10">
+          <div class="relative w-full h-32 border-2 flex justify-center items-center gap-40">
+            <img class="absolute left-3 top-3 h-[99.19px] w-[99.19px] bg-neutral-100" src="{{info?.profileUrl != ''?info?.profileUrl: 'assets/images/profile-avatar.jpeg'}}"/>
+            <p class="text-[42px] tracking-wider uppercase">{{info?.name}}</p>
+              <p class="absolute -bottom-5 text-xl text-white py-1 px-14 bg-thirdTemplate">{{info?.question?.desiredjob?.jobTitle}}</p>
+          </div>
+          <div class="w-full flex justify-evenly gap-4">
+            <div class="flex gap-2 items-center">
+              <span class="material-icons contact">call</span>
+              <p class="text-sm text-black">{{info.phone}}</p>
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="material-icons contact">mail</span>
+              <p class="text-sm text-black">{{info.email}}</p>
+            </div>
+            <div class="flex gap-2 items-center">
+              <i class="fab fa-linkedin material-icons contact text-xl"></i>
+              <p class="text-sm text-black">Throne/linkedIn.com</p>
+            </div>
+            <div class="flex gap-2 items-center">
+              <span class="material-icons contact">location_on</span>
+              <p class="text-sm text-black">{{info.question?.location.city}}</p>
+            </div>
+          </div>
+        <div class="flex w-full justify-between items-start gap-10">
+          <div class="flex flex-col w-full gap-6">
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">professional profile</p>
+                <hr class="w-full border-t">
+              </div>
+              <p class="text-base text-black text-justify">My primary objective is to provide a safe and nurturing learning environment that encourages student growth and development. I aim to facilitate engaging and challenging instruction that fosters a love for learning, critical thinking, and problem-solving skills.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-center items-end mb-3">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">professional experience</p>
+                <hr class="w-full border-t">
+              </div>
+              <div lass="flex flex-col gap-0">
+                <p class="text-base text-black font-serif">Jan 2021 -2023</p>
+                <p class="text-lg text-thirdTemplate">{{info.profile.qualifications.recent?.jobtitle1}} • {{info.profile.qualifications.recent?.company1}}</p>
+              </div>
+              @if (info?.profile?.qualifications?.recent?.jobtitle2) {
+                <div lass="flex flex-col gap-0">
+                  <p class="text-base text-black font-serif">Jan 2021 -2023</p>
+                  <p class="text-lg text-thirdTemplate">{{info.profile.qualifications.recent?.jobtitle2}} • {{info.profile.qualifications.recent?.company2}}</p>
+                </div>
+              }
+              <p class="text-base text-justify">Key responsibilities: planning and delivering effective instruction across various subjects and grade levels, assessing and monitoring student progress, and providing individualized support and intervention as needed.</p>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">communication</p>
+                <hr class="w-full border-t">
+              </div>
+              <p class="text-base text-justify">Collaborating with colleagues, parents, and community members to support student learning and achievement is an essential responsibility of an elementary school teacher.</p>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">leadership</p>
+                <hr class="w-full border-t">
+              </div>
+              <p class="text-base text-justify">As a teacher, I maintain a positive classroom environment that promotes student engagement, behavior management, and social-emotional development.</p>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">reference</p>
+                <hr class="w-full border-t">
+              </div>
+              <p class="text-base">Available Upon Request</p>
+            </div>
+          </div>
+          <div class="w-[40%] flex flex-col gap-10">
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">education</p>
+                <hr class="w-full border-t">
+              </div>
+              <div lass="flex flex-col gap-0">
+                <p class="text-base mb-2">{{info.profile.qualifications.education?.level}} in {{info.profile.qualifications.education?.field}}</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">skills</p>
+                <hr class="w-full border-t">
+              </div>
+              <ul class="text-base list-disc pl-6">
+                <li>{{info.profile.qualifications.skills?.skill1}}</li>
+                @if (info?.profile?.qualifications?.skills?.skill2) {
+                  <li>{{info.profile.qualifications.skills?.skill2}}</li>
+                }
+                @if (info?.profile?.qualifications?.skills?.skill3) {
+                  <li>{{info.profile.qualifications.skills?.skill3}}</li>
+                }
+              </ul>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex justify-center items-end">
+                <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">languages</p>
+                <hr class="w-full border-t">
+              </div>
+              <div lass="flex flex-col gap-1">
+                <p class="text-base">
+                {{info.profile.qualifications.language?.language1}} - {{info.profile.qualifications.language?.proficiency1}}</p>
+                @if (info?.profile?.qualifications?.language?.language2) {
+                  <p class="text-base">{{info.profile.qualifications.language?.language2}}
+                    @if (info?.profile?.qualifications?.language?.proficiency2) {
+                      - {{info.profile.qualifications.language?.proficiency2}}
+                    }
+                  </p>
+                  }
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    <div class="flex w-full justify-between items-start gap-10">
-      <div class="flex flex-col w-full gap-6">
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">professional profile</p>
-            <hr class="w-full border-t">
-          </div>
-          <p class="text-base text-black text-justify">My primary objective is to provide a safe and nurturing learning environment that encourages student growth and development. I aim to facilitate engaging and challenging instruction that fosters a love for learning, critical thinking, and problem-solving skills.</p>
-        </div>
-        <div class="flex flex-col gap-2">
-          <div class="flex justify-center items-end mb-3">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">professional experience</p>
-            <hr class="w-full border-t">
-          </div>
-          <div lass="flex flex-col gap-0">
-            <p class="text-base text-black font-serif">Jan 2021 -2023</p>
-            <p class="text-lg text-thirdTemplate">Teacher • Balsam Elementary School • Santa Fe, NM</p>
-          </div>
-          <div lass="flex flex-col gap-0">
-            <p class="text-base text-black font-serif">Jan 2021 -2023</p>
-            <p class="text-lg text-thirdTemplate">Teacher • Balsam Elementary School • Santa Fe, NM</p>
-          </div>
-          <div lass="flex flex-col gap-0">
-            <p class="text-base text-black font-serif">Jan 2021 -2023</p>
-            <p class="text-lg text-thirdTemplate">Teacher • Balsam Elementary School • Santa Fe, NM</p>
-          </div>
-          <p class="text-base text-justify">Key responsibilities: planning and delivering effective instruction across various subjects and grade levels, assessing and monitoring student progress, and providing individualized support and intervention as needed.</p>
-        </div>
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">communication</p>
-            <hr class="w-full border-t">
-          </div>
-          <p class="text-base text-justify">Collaborating with colleagues, parents, and community members to support student learning and achievement is an essential responsibility of an elementary school teacher.</p>
-        </div>
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">leadership</p>
-            <hr class="w-full border-t">
-          </div>
-          <p class="text-base text-justify">As a teacher, I maintain a positive classroom environment that promotes student engagement, behavior management, and social-emotional development.</p>
-        </div>
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">reference</p>
-            <hr class="w-full border-t">
-          </div>
-          <p class="text-base">Available Upon Request</p>
-        </div>
-      </div>
-      <div class="w-[40%] flex flex-col gap-10">
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">education</p>
-            <hr class="w-full border-t">
-          </div>
-          <div lass="flex flex-col gap-0">
-            <p class="text-base">Bellows College | Santa Fe, NM</p>
-            <p class="text-base mb-2">Bachelor’s Degree in Elementary Education</p>
-          </div>
-        </div>
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">skills</p>
-            <hr class="w-full border-t">
-          </div>
-          <ul class="text-base list-disc pl-6">
-            <li>Time management</li>
-            <li>Lesson planning</li>
-            <li>Leadership</li>
-            <li>Creative writing</li>
-            <li>Swimming</li>
-            <li>Singing</li>
-          </ul>
-        </div>
-        <div class="flex flex-col gap-5">
-          <div class="flex justify-center items-end">
-            <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">languages</p>
-            <hr class="w-full border-t">
-          </div>
-          <div lass="flex flex-col gap-1">
-            <p class="text-base">English - native</p>
-            <p class="text-base">Frensh - good</p>
-          </div>
-        </div>
+      <div class="w-[65%] flex justify-end mt-5">
+        <button type="button" mat-button (click)="OnClickExport()"
+          class="exportButton flex justify-around items-center">
+          <span>Export</span>
+        </button>
       </div>
     </div>
-  </div>
-  <div class="w-[65%] flex justify-end mt-5">
-    <button type="button" mat-button (click)="OnClickExport()"
-      class="exportButton flex justify-around items-center">
-      <span>Export</span>
-    </button>
-  </div>
-</div>
+  }

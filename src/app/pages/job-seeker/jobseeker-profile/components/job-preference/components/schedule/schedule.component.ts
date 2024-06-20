@@ -156,19 +156,19 @@ export class scheduleComponent extends  BaseComponent implements OnInit {
     const days = [];
     const jobPreferences = this.scheduleInfo?.profile?.jobPreferences?.schedules?.days;
     
-    if (jobPreferences?.mondayToFriday != '') {
+    if (jobPreferences?.mondayToFriday && jobPreferences?.mondayToFriday != '') {
         days.push('Monday to Friday');
     }
-    if (jobPreferences?.weekendsAsNeeded != '') {
+    if (jobPreferences?.weekendsAsNeeded && jobPreferences?.weekendsAsNeeded != '') {
         days.push('Weekends as needed');
     }
-    if (jobPreferences?.weekendsOnly != '') {
+    if (jobPreferences?.weekendsOnly && jobPreferences?.weekendsOnly != '') {
         days.push('Weekends only');
     }
-    if (jobPreferences?.noWeekends != '') {
+    if (jobPreferences?.noWeekends && jobPreferences?.noWeekends != '') {
         days.push('No weekends');
     }
-    if (jobPreferences?.holidays != '') {
+    if (jobPreferences?.holidays && jobPreferences?.holidays != '') {
         days.push('Holidays');
     }
 

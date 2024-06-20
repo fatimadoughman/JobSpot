@@ -17,7 +17,7 @@ export class OpenJobsComponent implements OnInit {
 
   currentIndex = 0;
   slotsToShow = 6;
-   filteredData:{ icon: string, title: string, location: string, buttons: { text: string, bgcolor: string, color: string, border: string }[] }[] = [];
+   filteredData:{ icon: string, title: string, location: string, category: string[] }[] = [];
 
   totalCount: any;
   tableData: any;
@@ -64,18 +64,15 @@ export class OpenJobsComponent implements OnInit {
         icon: job.logoUrl || 'default-icon.png',
         title: job.jobtitle || '',
         location: job.describe?.rolelocation || '',
-        buttons: [
-          { text: job.describe?.skills, bgcolor: '#E2F8F3', color: '#56CDAD', border: '' },
-          { text: 'Marketing', bgcolor: '', color: '#FFB836', border: '2px solid #FFB836' },
-          { text: 'Design', bgcolor: '', color: '#4640DE', border: '2px solid #4640DE' },
-        ],
+        buttons: job.describe?.category,
+          
+        
 
           jobTitle: job.jobtitle || '',
           companyName: job.companyname || '',
           // location: job.describe?.rolelocation || '',
           // counter: company.counter || '',
           jobType: job.include?.time || '',
-          category: job.describe?.skills || '',
           language: job.language || '',
           country: job.country || '',
           logo: job.logoUrl || '',
@@ -91,6 +88,16 @@ export class OpenJobsComponent implements OnInit {
           describe: {
             jobdesc: job.describe?.jobdesc || ''
           },
+          category: [
+            job.describe?.skill0 || '',
+            job.describe?.skill1 || '',
+            job.describe?.skill2 || '',
+          ] || [],
+          resp: [
+            job.include?.resp0 || '',
+            job.include?.resp1 || '',
+            job.include?.resp2 || '',
+          ] || [],
           compansation: {
             min: job.compansation?.min || '',
             max: job.compansation?.max || '',

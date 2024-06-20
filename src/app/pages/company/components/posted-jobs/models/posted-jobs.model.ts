@@ -15,11 +15,15 @@ export interface Compansation {
 export interface Describe {
   jobdesc: string;
   rolelocation: string;
-  skills: string;
+  skill0: string;
+  skill1: string;
+  skill2: string;
 }
 
 export interface Include {
-  responsibilities: string;
+  resp0: string;
+  resp1: string;
+  resp2: string;
   time: string;
 }
 
