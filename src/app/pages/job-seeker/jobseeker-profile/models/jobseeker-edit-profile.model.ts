@@ -4,8 +4,10 @@ lastname:string;
 phone:string;
 email:string;
 location:string;
-  }
+linkedIn: string;
+}
 export interface JobSeekerProfile{
+  linkedIn: string;
   name: string;
   email: string;
   phone: number;

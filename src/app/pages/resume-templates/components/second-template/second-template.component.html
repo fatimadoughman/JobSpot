@@ -1,0 +1,258 @@
+@if((isSpinning$|async)){
+  <div class="spinner h-52">
+      <mat-spinner color="accent"></mat-spinner>
+  </div>
+  }@else {
+    <div class="relative w-full flex flex-col justify-center items-center pt-14 pb-7">
+      <button (click)="backToChooseTemplate()" class="absolute top-6 left-6 profilebtn flex items-center justify-center gap-2">
+        <span class="material-icons">
+          arrow_back
+          </span>
+        <span>Back</span>
+      </button>
+      <div class="w-[70%] flex justify-center items-center border border-b-0 border-neutral-200">
+        <div class="bg-[#DCD0D0] w-4 h-[52px]"></div>
+        <div class="bg-secondTemplate w-[33.3%] h-[52px]"></div>
+        <div class="w-[66%] bg-[#DCD0D0] flex justify-end">
+          @if (!isEditMode) {
+            <button (click)="toggleEdit()">
+              <span class="material-icons mr-4 mt-4 h-9 w-9 flex items-center justify-center text-white rounded-full bg-secondTemplate">edit</span>
+            </button>
+          } @else {
+            <div class="flex gap-1 mr-4 mt-4">
+              <button (click)="onClickSavenew()">
+                <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-success">done</span>
+              </button>
+              <button (click)="onClickCancel()">
+                <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-warn">close</span>
+              </button>
+            </div>}
+        </div>
+      </div>
+      <div id="secondTemplate" class=" relative w-[70%] flex flex-col justify-center items-end border border-t-0 border-neutral-200">
+          <div class="absolute top-0 left-0 z-20 h-64 w-4 bg-[#DCD0D0]"></div>
+          <div class="absolute top-0 left-4 z-20 w-[33%] h-full text-white bg-secondTemplate p-7 flex flex-col gap-6">
+            <div class="w-full flex items-center justify-center mb-7">
+              <img class="border-4 rounded-full h-64 w-64 border-white" src="{{info?.profileUrl != ''?info?.profileUrl: 'assets/images/profile-avatar.jpeg'}}"/>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="font-semibold text-xl tracking-wider">PROFILE</p>
+              @if (!edit){
+                <p class="text-sm text-justify">{{info.resume?.objective}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <textarea rows="8" formControlName="objective" cols="31" pInputTextarea  class="text-sm text-secondTemplate font-medium text-justify border border-neutral-500 rounded-md p-2"></textarea>
+                </form>
+              }
+            </div>
+            <div class="flex flex-col gap-2 w-full">
+              <p class="font-semibold text-xl tracking-wider">CONTACT ME</p>
+              @if (info?.phone) {
+                <div class="flex gap-2 items-center w-full">
+                  <span class="material-icons">call</span>
+                  @if (!edit){
+                    <p class="text-sm">{{info.phone}}</p>
+                  } @else {
+                    <form [formGroup]="fg" class="w-full">
+                      <input formControlName="phone" class="text-sm text-secondTemplate font-medium border rounded-md text-indented w-full" />
+                    </form>
+                  }
+                </div>
+              }
+              <div class="flex gap-2 items-center w-full">
+                <span class="material-icons">mail</span>
+                @if (!edit){
+                  <p class="text-sm">{{info.email}}</p>
+                } @else {
+                  <form [formGroup]="fg" class="w-full">
+                    <input formControlName="email" class="text-sm text-secondTemplate font-medium border rounded-md text-indented w-full" />
+                  </form>
+                }
+              </div>
+              @if (info?.linkedIn) {
+                <div class="flex gap-2 items-center w-full">
+                  <i class="fab fa-linkedin  text-xl"></i>
+                  @if (!edit){
+                    <a href="{{info.linkedIn}}" target="_blank" class="text-sm truncate">{{info.linkedIn}}</a>
+                  } @else {
+                    <form [formGroup]="fg" class="w-full">
+                      <input formControlName="linkedIn" class="text-sm text-secondTemplate font-medium border rounded-md text-indented w-full" />
+                    </form>
+                  }
+                </div>
+              }
+              <div class="flex gap-2 items-center w-full">
+                <span class="material-icons">location_on</span>
+                @if (!edit){
+                  <p class="text-sm">{{info.question?.location.city}}</p>
+                } @else {
+                  <form [formGroup]="fg" class="w-full">
+                    <input formControlName="city" class="text-sm text-secondTemplate font-medium border rounded-md text-indented w-full" />
+                  </form>
+                }
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="font-semibold text-xl tracking-wider">SKILLS</p>
+              <div class="gap-1 flex flex-col">
+                @if (!edit){
+                  <p class="text-sm">{{info.profile.qualifications.skills?.skill1}}</p>
+                  @if (info?.profile?.qualifications?.skills?.skill2) {
+                    <p class="text-sm">{{info.profile.qualifications.skills?.skill2}}</p>
+                  }
+                  @if (info?.profile?.qualifications?.skills?.skill3) {
+                    <p class="text-sm">{{info.profile.qualifications.skills?.skill3}}</p>
+                  }
+                } @else {
+                  <form [formGroup]="fg" class="gap-1 flex flex-col w-full">
+                    <input formControlName="skill1" class="text-sm text-secondTemplate font-medium border rounded-md text-indented" />
+                    <input formControlName="skill2" class="text-sm text-secondTemplate font-medium border rounded-md text-indented" />
+                    <input formControlName="skill3" class="text-sm text-secondTemplate font-medium border rounded-md text-indented" />
+                  </form>
+                }
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <p class="font-semibold text-xl tracking-wider">LANGUAGE</p>
+              <div lass="flex flex-col gap-0">
+                @if (!edit){
+                  <p class="text-sm">
+                    {{info.profile.qualifications.language?.language1}} - {{info.profile.qualifications.language?.proficiency1}}</p>
+                  @if (info?.profile?.qualifications?.language?.language2) {
+                    <p class="text-sm">{{info.profile.qualifications.language?.language2}}
+                      @if (info?.profile?.qualifications?.language?.proficiency2) {
+                        - {{info.profile.qualifications.language?.proficiency2}}
+                      }
+                    </p>
+                    }
+                } @else {
+                  <form [formGroup]="fg" class="text-sm font-medium">
+                    <input formControlName="language1" class="text-sm text-secondTemplate font-medium border rounded-md text-center w-20" />
+                     - 
+                    <input formControlName="proficiency1" class="text-sm text-secondTemplate font-medium border rounded-md text-center w-20" /><br>
+                    <input formControlName="language2" class="mt-1 text-sm text-secondTemplate font-medium border rounded-md text-center w-20" />
+                     - 
+                    <input formControlName="proficiency2" class="mt-1 text-sm text-secondTemplate font-medium border rounded-md text-center w-20" />
+                 </form>
+                }
+              </div>
+            </div>
+          </div>
+        <div class="flex flex-col w-[66%] justify-start items-center">
+          <div class="h-64 w-full bg-[#DCD0D0] flex items-center pl-10">
+            <div class="w-[60%] flex flex-col gap-1">
+              @if (!edit){
+                <p class="text-6xl font-medium tracking-wider w-1/2 uppercase">{{info?.name}}</p>
+                <p class="text-lg font-serif font-medium tracking-wider">{{info?.question?.desiredjob?.jobTitle}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <input formControlName="name" class="text-5xl font-medium tracking-wider uppercase text-black border rounded-md text-indented" />
+                  <input formControlName="jobTitle" class="text-lg font-serif font-medium tracking-wider border rounded-md text-indented mt-3" />
+                </form>
+              }
+            </div>
+          </div>
+          <div class="flex flex-col justify-start w-full gap-6 px-10 py-[75px]">
+            <div class="flex flex-col gap-5">
+              <div class="flex items-center gap-2">
+                <span class="material-icons arrow">arrow_forward_ios</span>
+                <p class="text-black font-medium text-xl tracking-wider">EXPERIENCE</p>
+              </div>
+              @if (!edit){
+                <div lass="flex flex-col gap-0">
+                  <p class="text-base text-black font-serif">{{info.resume?.month1}} {{info.resume?.from1}} - {{info.resume?.to1}}</p>
+                  <p class="text-lg text-secondTemplate">{{info.profile.qualifications.recent?.jobtitle1}} • {{info.profile.qualifications.recent?.company1}}</p>
+                </div>
+                @if (info?.profile?.qualifications?.recent?.jobtitle2) {
+                  <div lass="flex flex-col gap-0">
+                    <p class="text-base text-black font-serif">{{info.resume?.month2}} {{info.resume?.from2}} - {{info.resume?.to2}}</p>
+                    <p class="text-lg text-secondTemplate">{{info.profile.qualifications.recent?.jobtitle2}} • {{info.profile.qualifications.recent?.company2}}</p>
+                  </div>
+                }
+                <p class="text-base text-black text-justify">{{info.resume?.responsibilities}}</p>
+              } @else {
+                <form [formGroup]="fg" class="flex flex-col gap-5">
+                  <div lass="flex flex-col gap-0">
+                    <input formControlName="month1" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5" />
+                    <input formControlName="from1" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " />
+                     - <input formControlName="to1" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " /><br>
+                     <p class="text-lg text-secondTemplate font-medium">
+                       <input formControlName="jobtitle1" class="text-base text-secondTemplate font-medium text-center border rounded-md m-0.5 " />
+                       • <input formControlName="company1" class="text-base text-secondTemplate font-medium text-center border rounded-md m-0.5 " />
+                     </p>
+                  </div>
+                  @if (info?.profile?.qualifications?.recent?.jobtitle2) {
+                    <div lass="flex flex-col gap-0">
+                      <input formControlName="month2" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " />
+                      <input formControlName="from2" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " />
+                       - <input formControlName="to2" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " /><br>
+                       <p class="text-base text-secondTemplate font-medium">
+                         <input formControlName="jobtitle2" class="text-base text-secondTemplate font-medium  text-center border rounded-md m-0.5 " />
+                         • <input formControlName="company2" class="text-base text-secondTemplate font-medium  text-center border rounded-md m-0.5 " />
+                       </p>
+                    </div>
+                  }
+                  <textarea rows="3" cols="70" formControlName="responsibilities" pInputTextarea  class="text-sm text-black text-justify border border-neutral-500 rounded-md p-2 hover:border-secondTemplate"></textarea>
+                </form>
+              }
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex items-center gap-2">
+                <span class="material-icons arrow">arrow_forward_ios</span>
+                <p class="text-black font-medium text-xl tracking-wider">EDUCATION</p>
+              </div>
+              <div lass="flex flex-col gap-0">
+                @if (!edit){
+                  <p class="text-base text-black">Hold a {{info.profile.qualifications.education?.level}} in {{info.profile.qualifications.education?.field}}, providing foundational knowledge for {{info?.question?.desiredjob?.jobTitle}}.</p>
+                } @else {
+                  <form [formGroup]="fg">
+                    <p class="text-base text-black">
+                      Hold a <input formControlName="level" class="text-base text-black border rounded-md text-indented m-0.5" /> in <input formControlName="field" class="text-base text-black border rounded-md text-indented m-0.5 " />, providing foundational knowledge for <input formControlName="jobTitle" class="text-base text-black border rounded-md text-indented m-0.5 " />.</p>
+                  </form>
+                }
+              </div>
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex items-center gap-2">
+                <span class="material-icons arrow">arrow_forward_ios</span>
+                <p class="text-black font-medium text-xl tracking-wider">COMMUNICATION</p>
+              </div>
+              @if (!edit){
+                <p class="text-base text-black text-justify">{{info.resume?.communication}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <textarea rows="3" cols="70" formControlName="communication" pInputTextarea  class="text-sm text-black text-justify border border-neutral-500 rounded-md p-2 hover:border-secondTemplate"></textarea>
+                </form>
+              }
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex items-center gap-2">
+                <span class="material-icons arrow">arrow_forward_ios</span>
+                <p class="text-black font-medium text-xl tracking-wider">LEADERSHIP</p>
+              </div>
+              @if (!edit) {
+                <p class="text-base text-black text-justify">{{info.resume?.leadership}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <textarea rows="3" cols="70" formControlName="leadership" pInputTextarea  class="text-sm text-black text-justify border border-neutral-500 rounded-md p-2 hover:border-secondTemplate"></textarea>
+                </form>
+              }
+            </div>
+            <div class="flex flex-col gap-5">
+              <div class="flex items-center gap-2">
+                <span class="material-icons arrow">arrow_forward_ios</span>
+                <p class="text-black font-medium text-xl tracking-wider">REFERENCE</p>
+              </div>
+              <p class="text-base text-black">Available Upon Request</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-[65%] flex justify-end mt-5">
+        <button type="button" mat-button (click)="OnClickExport()"
+          class="exportButton flex justify-around items-center">
+          <span>Export</span>
+        </button>
+      </div>
+    </div>
+  }
