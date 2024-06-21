@@ -49,7 +49,7 @@ export class MessageboxComponent implements OnInit {
       const querySnapshot = await getDocs(query(collection(db, 'Users'), where('uid', '!=', currentUserId)));
       this.users = await Promise.all(querySnapshot.docs.map(async doc => {
         const userData = doc.data();
-        const profileUrl = userData?.question?.profileUrl ;
+        const profileUrl = userData?.profileUrl ;
         try {
           const logoRef = ref(storage, profileUrl);
           userData.profileUrl = await getDownloadURL(logoRef);
@@ -93,7 +93,6 @@ export class MessageboxComponent implements OnInit {
           allMessages.push({ id: doc.id, ...doc.data() } as Message);
         });
 
-        // Create a map to store the latest message for each user
         const latestMessagesMap = new Map<string, Message>();
 
         allMessages.forEach((message) => {

@@ -12,7 +12,7 @@ import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSna
 })
 export class ChattingComponent implements OnInit {
   @Input() selectedUser: any;
-  @Input() selectedMessage: any;  // Added to handle selected message
+  @Input() selectedMessage: any;
   messages: any[] = [];
   private unsubscribe: any;
   userid = localStorage.getItem('userId');
@@ -45,7 +45,7 @@ export class ChattingComponent implements OnInit {
       this.subscribeToMessages();
     }
     if (changes.selectedMessage && changes.selectedMessage.currentValue) {
-      this.loadMessages();  // Load messages based on selected message
+      this.loadMessages();
     }
   }
 
@@ -91,7 +91,7 @@ export class ChattingComponent implements OnInit {
           }
         });
 
-        // Sort messages by createdAt after changes
+
         this.messages.sort((a, b) => a.createdAt - b.createdAt);
 
         console.log('Messages updated:', this.messages);
@@ -156,7 +156,6 @@ export class ChattingComponent implements OnInit {
       localStorage.setItem('messid',docRef.id)
       console.log('Message added successfully with ID:', docRef.id);
 
-      // No need to push to this.messages here; handled by onSnapshot
 
       this.messageInput = '';
         this.updateMessageReadStatus();
@@ -166,21 +165,20 @@ export class ChattingComponent implements OnInit {
   }
 
    updateMessageReadStatus() {
-    // Calculate unread message count
+
     const unreadCount = this.messages.filter(msg => msg.receiverId === this.userid && !msg.read).length;
 
-    // Update local storage with unread message count
     localStorage.setItem('unreadCount', unreadCount.toString());
   }
   private db: Firestore = getFirestore();
   markMessageAsRead(messageId: string) {
-    // Find the message in messages array and mark it as read
+
     const messageToUpdate = this.messages.find(msg => msg.id === messageId);
     if (messageToUpdate) {
       messageToUpdate.read = true;
-      // Update Firestore document with read status
+
       this.updateMessageFirestore(messageToUpdate);
-      // Update local storage for message read status
+
       this.updateMessageReadStatus();
     }
   }
