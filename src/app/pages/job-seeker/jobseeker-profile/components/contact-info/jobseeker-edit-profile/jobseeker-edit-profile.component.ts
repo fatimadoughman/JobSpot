@@ -77,6 +77,7 @@ export class jobseekerEditProfileComponent extends BaseComponent implements OnIn
         lastname: name[1] || this.fg.controls['lastname'].value || '',
         phone: this.jobSeekerInfo?.phone || this.fg.controls['phone'].value || '',
         email: this.jobSeekerInfo?.email || this.fg.controls['email'].value || '',
+        linkedIn: this.jobSeekerInfo?.linkedIn || this.fg.controls['linkedIn'].value || '',
         location: this.jobSeekerInfo?.question?.location?.city || this.fg.controls['location'].value || '',
       };
       this.fg.patchValue(formValues);
@@ -94,6 +95,7 @@ export class jobseekerEditProfileComponent extends BaseComponent implements OnIn
           ...currentData,
           phone: this.fg.controls['phone'].value,
           email: this.fg.controls['email'].value,
+          linkedIn: this.fg.controls['linkedIn'].value,
           name: this.fg.controls['firstname'].value + ' ' + this.fg.controls['lastname'].value,
           question: {
             ...currentData.question,

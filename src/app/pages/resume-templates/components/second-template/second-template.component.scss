@@ -3,35 +3,45 @@
         font-size: 20px !important;
     }
 
+    .material-icons.arrow {
+        font-size: 25px !important;
+        font-weight: 700 !important;
+        color: #DCD0D0 !important;
+    }
+
     .exportButton {
         @apply text-base font-medium py-2 px-6 shadow flex items-center justify-center;
         border-width: 1px !important;
-        border-color: var(--firstTemplate-color) !important;
-        background-color: var(--firstTemplate-color) !important;
+        border-color: var(--secondTemplate-color) !important;
+        background-color: var(--secondTemplate-color) !important;
         border-style: solid !important;
         color: white !important;
     }
 
     .exportButton:hover {
         background-color: white !important;
-        color: var(--firstTemplate-color) !important;
+        color: var(--secondTemplate-color) !important;
     }
 
     .profilebtn{
         @apply text-lg font-medium px-2 py-2 w-[7%];
         background-color:white!important;
         border-style: solid !important;
-        color:  var(--firstTemplate-color) !important;
+        color:  var(--secondTemplate-color) !important;
         border-radius: 10px;
       
       }
       
       .profilebtn:hover {
-        background-color: #e8dcf8  !important;
-        color: var(--firstTemplate-color) !important;
+        background-color: #ede6e6 !important;
+        color: var(--secondTemplate-color) !important;
       }
 
       .mat-mdc-progress-spinner .mdc-circular-progress__determinate-circle, .mat-mdc-progress-spinner .mdc-circular-progress__indeterminate-circle-graphic {
-        stroke: var(--firstTemplate-color) !important;
+        stroke: var(--secondTemplate-color) !important;
     }
+
+    .text-indented {
+        text-indent: 10px;
+      }
 }

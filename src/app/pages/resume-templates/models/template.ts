@@ -1,0 +1,31 @@
+export interface Template {
+    name: string;
+    jobTitle: string;
+    phone: string;
+    email: string;
+    linkedIn: string;
+    city: string;
+    skill1:string;
+    skill2:string;
+    skill3:string;
+    language1: string;
+    proficiency1: string;
+    language2: string;
+    proficiency2: string;
+    month1: string;
+    from1: number;
+    to1: number;
+    month2: string;
+    from2: number;
+    to2: number;
+    jobtitle1:string;
+    company1:string;
+    jobtitle2:string;
+    company2:string;
+    level:string;
+    field:string;
+    objective: string;
+    responsibilities: string;
+    communication: string;
+    leadership: string;
+}

@@ -259,7 +259,7 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.ChooseTemplate,
-              loadComponent: () => import('./pages/resume-templates/choose-template/choose-template.component'
+              loadComponent: () => import('./pages/resume-templates/components/choose-template/choose-template.component'
               ).then(mod => mod.ChooseTemplateComponent),
               // canActivate: [AuthenticationGuard],
               // data: {
@@ -268,7 +268,7 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.FirstTemplate,
-              loadComponent: () => import('./pages/resume-templates/first-template/first-template.component'
+              loadComponent: () => import('./pages/resume-templates/components/first-template/first-template.component'
               ).then(mod => mod.FirstTemplateComponent),
               // canActivate: [AuthenticationGuard],
               // data: {
@@ -277,7 +277,7 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.SecondTemplate,
-              loadComponent: () => import('./pages/resume-templates/second-template/second-template.component'
+              loadComponent: () => import('./pages/resume-templates/components/second-template/second-template.component'
               ).then(mod => mod.SecondTemplateComponent),
               // canActivate: [AuthenticationGuard],
               // data: {
@@ -286,7 +286,7 @@ export const routes: Routes = [
             },
             {
               path: ApplicationRoutes.ThirdTemplate,
-              loadComponent: () => import('./pages/resume-templates/third-template/third-template.component'
+              loadComponent: () => import('./pages/resume-templates/components/third-template/third-template.component'
               ).then(mod => mod.ThirdTemplateComponent),
               // canActivate: [AuthenticationGuard],
               // data: {

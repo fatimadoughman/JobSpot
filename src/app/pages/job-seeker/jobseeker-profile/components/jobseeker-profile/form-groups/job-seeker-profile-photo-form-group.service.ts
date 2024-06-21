@@ -20,6 +20,7 @@ export class JobSeekerProfilePhotoFormGroupService {
             phone: new FormControl(null),
             location: new FormControl(null),
             profilePhoto: new FormControl(null),
+            linkedIn: new FormControl(null),
         });
     }
 
@@ -29,7 +30,8 @@ export class JobSeekerProfilePhotoFormGroupService {
             email: fg.controls.email.value,
             phone: fg.controls.phone.value,
             location: fg.controls.location.value,
-            profilePhoto: fg.controls.profilePhoto.value
+            profilePhoto: fg.controls.profilePhoto.value,
+            linkedIn: fg.controls.linkedIn.value
         };
     }
 
