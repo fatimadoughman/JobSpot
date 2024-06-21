@@ -7,6 +7,8 @@ import { DocumentViewerComponent } from '@root/shared/components/document-viewer
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { ResumeFormGroupService } from './form-group/resume-form-group.service';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { doc, getFirestore, updateDoc } from 'firebase/firestore';
+
 
 @Component({
   selector: 'app-resume',
@@ -23,6 +25,8 @@ export class ResumeComponent implements OnInit {
   uploadedImage: any;
   imageLink: string;
   fg: FormGroup;
+  profileLink: string;
+  resume: any;
 
   constructor(
     private router: Router,
@@ -36,6 +40,9 @@ export class ResumeComponent implements OnInit {
 
   ngOnInit(): void {
     this.fg = this.resumeformgroupservice.getFormGroup();
+    const userId = localStorage.getItem('docid');
+   this.resume= this.resumeformgroupservice.getUserDataFromFirestoree('Users', userId)
+   console.log(this.resume.CVUrl)
   }
 
   getFormControl(key: string): FormControl {
@@ -43,11 +50,23 @@ export class ResumeComponent implements OnInit {
 
 }
 
-  onFileUploaded(event: any) {
+  async onFileUploaded(event: any) {
     this.uploadedFile = event.target.files[0];
     this.fileUrl = URL.createObjectURL(this.uploadedFile);
     this.fileName = this.uploadedFile.name;
     this.onDeleteSelectedImage();
+    try {
+      this.fileUrl = await this.resumeformgroupservice.addLogoToPostingJobCollection(this.uploadedFile);
+      console.log(this.fileUrl)
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        this.profileLink = e.target.result as string;
+
+      };
+      reader.readAsDataURL(this.uploadedFile);
+    } catch (error) {
+      console.error('Error uploading profile:', error);
+    }
   }
 
   displayFile() {
@@ -65,12 +84,23 @@ export class ResumeComponent implements OnInit {
     this.uploadedImage = null;
   }
 
-  onDeleteSelectedFile() {
+  async onDeleteSelectedFile() {
     this.uploadedFile = null;
+    this.resume.CVUrl=''
+    const db=getFirestore();
+    const userId = localStorage.getItem('docid');
+    const messageRef = doc(db, 'Users', userId);
+
+    await updateDoc(messageRef, {
+     CVUrl: ""
+    });
   }
 
   openChooseTemplate() {
     this.router.navigate([`${ApplicationRoutes.ChooseTemplate}`]);
     this.dialog.closeAll();
   }
+
+
+
 }

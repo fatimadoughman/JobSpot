@@ -11,6 +11,7 @@ import { getStorage } from 'firebase/storage';
 import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ResumeFormGroupService } from '@root/pages/job-seeker/components/resume/form-group/resume-form-group.service';
 
 
 @Component({
@@ -55,11 +56,13 @@ export class jobseekerProfileComponent implements OnInit {
       path: ApplicationRoutes.ReadyToWork
     }
   ];
+  go: { [x: string]: any; };
 
   constructor(private router:Router,
     private cdr: ChangeDetectorRef,
     private jobSeekerProfilePhotoFormGroupService: JobSeekerProfilePhotoFormGroupService,
     private spinnerService: SpinnerService,
+    private resumeformgroupservice:ResumeFormGroupService,
   ) { }
 
   get imageExtensions() {
@@ -74,9 +77,11 @@ export class jobseekerProfileComponent implements OnInit {
       this.spinnerService.startSpinner();
       this.isSpinning$ = this.spinnerService.getSpinner();
       this.fg = this.jobSeekerProfilePhotoFormGroupService.getFormGroup();
-    const userId = localStorage.getItem('docid');
+      const userId = localStorage.getItem('docid');
     if (userId) {
         this.jobSeekerInfo = await this.jobSeekerProfilePhotoFormGroupService.getUserDataFromFirestore('Users', userId);
+       this.go=await this.resumeformgroupservice.getUserDataFromFirestoree('Users', userId);
+        console.log(this.go)
         console.log(this.jobSeekerInfo)
       }
     // this.patchForm();

@@ -21,4 +21,7 @@ export class ChatComponent implements OnInit {
   onContactSelected(user: any) {
     this.selectedUser = user;
   }
+  onCloseChat() {
+    this.selectedUser = null;
+  }
 }

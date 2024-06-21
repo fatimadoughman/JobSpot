@@ -4,10 +4,10 @@
         <mat-spinner color="accent"></mat-spinner>
     </div>
     }@else {
-      <div class="w-[85%] flex justify-between pt-5">
-        <form [formGroup]="postedJobsForm" class="flex justify-center items-center">
+      <div class="w-[85%] flex justify-end pt-5">
+        <!-- <form [formGroup]="postedJobsForm" class="flex justify-center items-center">
           <p-selectButton [options]="stateOptions" formControlName="filterTable" optionLabel="label" optionValue="value" class="border border-neutral-500 rounded-lg"></p-selectButton>
-        </form>
+        </form> -->
         <button (click)="openPostJob()" type="button" class="postJobButton"><span>Post a Job</span></button>
       </div>
       <p-table class="w-[80%]" [paginator]="filteredData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="filteredData" dataKey="id">
@@ -21,7 +21,7 @@
                     </div>
                 </th>
                 }
-                <th>Status</th>
+                <!-- <th>Status</th> -->
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-item let-expanded="expanded" let-editing="editing">
@@ -37,11 +37,11 @@
                 <td class="text-neutral-800 text-sm relative w-fit">
                     {{item[column.key]}}
                 </td> }
-              <td class="cursor-pointer flex justify-center">
+              <!-- <td class="cursor-pointer flex justify-center"> -->
                 <!-- <ng-container [formGroup]="getStatusFg(filteredData.indexOf(item))"> -->
-                  <form [formGroup]="fg">
+                  <!-- <form [formGroup]="fg">
                   <p-dropdown formControlName="status" [options]="statusOptions" optionLabel="name" placeholder="Select Status" [(ngModel)]="item.status" class="border rounded-lg" (onChange)="logStatusChange(item)"></p-dropdown>            <!-- </ng-container> -->
-              </form></td>
+             <!-- </td> -->
             </tr>
         </ng-template>
         <ng-template pTemplate="rowexpansion" let-item>

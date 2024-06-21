@@ -1,15 +1,15 @@
-@if (selectedUser) {
-  <div class="w-full h-full chat">
+ @if (selectedUser) {
+  <div class="w-full h-full chat" #chatting>
     <div class="header-chat flex">
       <img [src]="selectedUser.profileUrl" alt="" class="w-12 h-13 m-5 rounded-full">
       <p class="name">{{ selectedUser.name }}</p>
-      <i class="icon clickable fa fa-ellipsis-h right" aria-hidden="true"></i>
+      <button class="border p-1 rounded-lg text-sm text-neutral-700" (click)="gotoempty()">Close</button>
     </div>
 
-    <div  class="messages-chat">
+    <div  class="messages-chat" >
 @for ( message of messages;track message; let i = $index) {
   @if(message.senderId === userid && message.text) {
-    <div id="chatting" class="message sent justify-end flex m-3">
+    <div id="chatting" class="message sent justify-end flex m-3" >
       <!-- <img [src]="selectedUser.profileUrl" alt="" class="w-8 h-8 m-5 rounded-full"> -->
       <div class="message-content flex py-1.5 px-2 gap-4 items-start">
         <p class="text">{{ message.text }}</p>
@@ -22,6 +22,7 @@
       <div class="message-content flex py-1.5 px-2 gap-4 items-start justify-start">
         <p class="text">{{ message.text }}</p>
         <p class="time pt-2">{{ message.createdAt }}</p>
+      
       </div>
     </div>
   }

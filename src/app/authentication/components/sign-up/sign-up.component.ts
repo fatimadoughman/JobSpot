@@ -48,7 +48,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     private userRoleService: UserRoleService,
     private authService: AuthService,
     private spinnerService: SpinnerService,
-    // private notificationService: NotificationjobService
+
   ) {
     super();
   }
@@ -113,13 +113,13 @@ async onSubmitted() {
           name: this.fg.get('fullName').value,
           password: this.fg.get('password').value,
           profileUrl: '',
+          CVUrl: '',
           phone: '',
         };
         const userCustomDocId = this.generateCustomDocId();
         localStorage.setItem('docid', userCustomDocId);
         const userDocRef = doc(db, "Users", userCustomDocId);
         await setDoc(userDocRef, userData);
-        console.log("New user document created with custom ID:", userCustomDocId);
         this.userRoleService.setUserRole(this.role);
         localStorage.setItem('userRole', this.role);
         this.authService.setAuthStatus(true);

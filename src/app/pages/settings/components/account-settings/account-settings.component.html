@@ -3,11 +3,11 @@
     <p class="text-[25px] font-medium font-sans">Account settings</p>
     <mat-divider></mat-divider>
     <div class="flex items-center justify-between">
-      <div class="flex flex-col">
+      <div class="flex gap-3 items-center">
         <p class="font-medium text-lg"> Account type:</p>
-        <p>{{accountinfo?.type}}</p>
+        <p class="text-lg text-neutral-700">{{accountinfo?.type}}</p>
       </div>
-      <div class="flex">
+      <!-- <div class="flex">
         <p-button (click)="showDialog1()" label="Change account type" class="setButton"></p-button>
         <p-dialog header="Change account type" [(visible)]="visible1" [style]="{width: '30vw'}" [closable]="false" [modal]="true" [draggable]="false" [resizable]="false">
           <form [formGroup]="fg" class="px-2">
@@ -25,7 +25,7 @@
             <button class="setButton" (click)="cancel()">Cancel</button>
           </div>
         </p-dialog>
-      </div>
+      </div> -->
 
     </div>
 
