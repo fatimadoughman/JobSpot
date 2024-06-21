@@ -37,6 +37,7 @@ export class JobSeekerProfilePhotoFormGroupService {
         try {
           const db = getFirestore();
           const docRef = doc(db, collection, docId);
+
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
             const userData = docSnap.data();
@@ -53,18 +54,6 @@ export class JobSeekerProfilePhotoFormGroupService {
         }
       }
 
-      async getProfileUrl(profileUrl: string) {
-        try {
-            const storage = getStorage();
-            const logoRef = ref(storage, profileUrl);
-            const logoDownloadUrl = await getDownloadURL(logoRef);
-            console.log(logoDownloadUrl)
-            return logoDownloadUrl;
-        } catch (error) {
-            console.error('Error retrieving logo URL from Firebase Storage:', error);
-            return null;
-          }
-      }
 
       async addLogoToPostingJobCollection(uploadedProfile: File): Promise<string> {
         const db = getFirestore();

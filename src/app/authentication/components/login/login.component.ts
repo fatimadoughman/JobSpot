@@ -144,8 +144,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
                       docExists = true;
                       const docRef = doc(db, "applyjob", docSnapshot.id);
                       localStorage.setItem('applyid', docRef.id);
-                      console.log("Existing Document ID:", docSnapshot.id);
-                      console.log("Existing Document ID:", docSnapshot.id);
+
                     });
                     if (!docExists) {
                       const docRef = await addDoc(collection(db, 'applyjob'), {
@@ -154,7 +153,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
                       });
                       await updateDoc(docRef, { applyid: docRef.id });
                       localStorage.setItem('applyid', docRef.id);
-                      console.log("New Document ID:", docRef.id);
+
                     }
 
                     const userId = user.uid;
@@ -171,8 +170,13 @@ export class LoginComponent extends BaseComponent implements OnInit {
                     querySnapshot.forEach((docSnapshot) => {
                       docExists = true;
                       const docRef = doc(db, "postingjob", docSnapshot.id);
-                      localStorage.setItem('postingid', docRef.id);
-                      console.log("Existing Document ID:", docSnapshot.id);
+                      localStorage.setItem('postingid', docRef.id); const userId = user.uid;
+                    const userDocId =  this.getUserDocIdFromuserid(userId);
+                    if (userDocId) {
+
+                      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
+                    }
+
                     });
                     if (!docExists) {
                       const docRef = await addDoc(collection(db, 'postingjob'), {
@@ -181,15 +185,10 @@ export class LoginComponent extends BaseComponent implements OnInit {
                       });
                       await updateDoc(docRef, { postingid: docRef.id });
                       localStorage.setItem('postingid', docRef.id);
-                      console.log("New Document ID:", docRef.id);
+
                     }
 
-                    const userId = user.uid;
-                    const userDocId = await this.getUserDocIdFromuserid(userId);
-                    if (userDocId) {
 
-                      this.router.navigate([`${ApplicationRoutes.PostedJobs}`]);
-                    }
                   }
                   this.spinnerService.stopSpinner();
                   this.isSpinning$ = this.spinnerService.getSpinner();
@@ -202,6 +201,9 @@ export class LoginComponent extends BaseComponent implements OnInit {
                     summary: 'Attention!',
                     detail: `Wrong account type. Try again.`
                   });
+                  this.fg.reset();
+                  localStorage.clear()
+                  localStorage.removeItem('postingid')
                 }
               })
             );
@@ -217,7 +219,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
           key: 'bc',
           severity: 'error',
           summary: 'Error!',
-          detail: `An error occurred during login. Please try again.`
+          detail: `Password or email incorrect!`
         });
       }
     } else {

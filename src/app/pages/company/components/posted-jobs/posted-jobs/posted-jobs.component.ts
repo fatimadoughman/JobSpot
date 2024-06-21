@@ -58,6 +58,8 @@ isSpinning$: Observable<boolean>;
       filterTable: new FormControl('Open and Paused'),
       postedJobs: this.fb.array([])
     });
+    this.postedJobsFormGroupService.getAllPostedJobsFromFirestore('postingjob')
+    this.postedJobsFormGroupService.updateUsersWithApplyJobCounts();
   }
 
   get items(): FormArray {
@@ -72,13 +74,14 @@ isSpinning$: Observable<boolean>;
       .then((data: PostedJobs[]) => {
         this.tableData = data.map(job => ({
           ...job,
-          status:'opened'
-          // Setting a default status
+          status:'opened',
+          applyJobCount: job.applyJobCount ?? 0,
+
         }));
         this.fg = this.fb.group({
-          status: ['opened'] // Initial value
+          status: ['opened']
         });
-        console.log('Initial table data:', this.tableData); // Log initial data
+        console.log('Initial table data:', this.tableData);
         this.initializeForm(this.tableData);
         this.applyFilter(this.postedJobsForm.get('filterTable')?.value || 'Open and Paused');
         this.cdr.detectChanges();
@@ -90,7 +93,7 @@ isSpinning$: Observable<boolean>;
       });
 
     this.postedJobsForm.get('filterTable')?.valueChanges.subscribe((value) => {
-      console.log('Filter value changed to:', value); // Log filter value change
+      console.log('Filter value changed to:', value);
       this.applyFilter(value);
     });
   }

@@ -12,6 +12,8 @@ import { MatDividerModule } from '@angular/material/divider';
 import { NotificationjobService } from './NotificationJob.service';
 import { Observable } from 'rxjs';
 import { NotificationCompService } from './NotificationComp.service';
+import { collection, getFirestore, onSnapshot, query,  where } from 'firebase/firestore';
+
 
 @Component({
   selector: 'app-header',
@@ -35,6 +37,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   notifications: any[] = [];
   nn: Promise<void>;
   role: string;
+  totalUnreadMessageCount: number;
 
   constructor(
     private router: Router,
@@ -47,8 +50,9 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   ) {
     super();
   }
-   unreadmess=localStorage.getItem('unreadmess')
-  ngOnInit(): void {
+   unreadmess=localStorage.getItem('messageCoun')
+
+  async ngOnInit(): Promise<void> {
 
 
     this.authService.checkAuthOnInit();
@@ -82,18 +86,26 @@ export class HeaderComponent extends BaseComponent implements OnInit {
         this.notifications = notifications;
         this.cdr.detectChanges();
       });
-  
+
       this.notificationCompservice.unreadCount$.subscribe((count) => {
         this.unreadCount = count;
         this.cdr.detectChanges();
       });
     }
+    this.getTotalUnreadMessageCount()
   }
+
+
+
+    // // const message = await this.getMessageCountForUser();
+    // localStorage.setItem('messageCoun', message.toString());
+    // this.unreadmess = message.toString();}
+
 
   resetUnreadCount() {
     this.notificationjobservice.resetUnreadCount();
   }
-  gotomessages()
+  async gotomessages()
   {
     this.router.navigate([`${ApplicationRoutes.chat}`]);
   }
@@ -106,6 +118,29 @@ export class HeaderComponent extends BaseComponent implements OnInit {
 
   isOnLoginComponent(): boolean {
     return this.router.url === '/find-jobs';
+  }
+  async getTotalUnreadMessageCount() {
+    try {
+      const db = getFirestore();
+      const currentUserId = localStorage.getItem('userId');
+
+      if (!currentUserId) {
+        console.error('No current user ID found in localStorage');
+        return;
+      }
+
+      const messagesQuery = query(
+        collection(db, 'Messages'),
+        where('read', '==', false),
+        where('receiverId', '==', currentUserId)
+      );
+
+      onSnapshot(messagesQuery, (querySnapshot) => {
+        this.totalUnreadMessageCount = querySnapshot.size;
+      });
+    } catch (error) {
+      console.error('Error retrieving total unread message count:', error);
+    }
   }
 
   NavigateTo() {

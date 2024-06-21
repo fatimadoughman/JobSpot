@@ -35,7 +35,7 @@ export class CompensationFormGroupService {
 }
     }
     async addFormDataToFirestore(locationData: any) {
-      try {
+      try { 
         const db = getFirestore();
         const postingCustomDocId = localStorage.getItem('docidnew');
         const postingDocRef = doc(db, 'postingjob', postingCustomDocId);

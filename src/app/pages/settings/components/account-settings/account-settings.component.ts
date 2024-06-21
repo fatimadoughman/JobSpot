@@ -201,6 +201,23 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
         const userDoc = await getDoc(doc(db, 'Users', docId));
         const type= userDoc.data()?.type
         if(type=="Company"){
+
+        const NotificationCompCollection = collection(db, 'NotificationsComp');
+        const l = query(NotificationCompCollection, where('uid', '==', localStorage.getItem('userId')));
+        const querySnapshotcomp = await getDocs(l);
+        querySnapshotcomp.forEach(async (doc) => {
+          await deleteDoc(doc.ref);
+        });
+
+
+
+        const MessagesCollection = collection(db, 'Messages');
+        const m = query(MessagesCollection, where('senderId', '==', localStorage.getItem('userId')));
+        const querySnapshotmes = await getDocs(m);
+        querySnapshotmes.forEach(async (doc) => {
+          await deleteDoc(doc.ref);
+        });
+
         const companyName = userDoc.data()?.question.aboutcompany?.companyName;
         const postingJobCollection = collection(db, 'postingjob');
         const q = query(postingJobCollection, where('companyname', '==', companyName));
@@ -215,7 +232,23 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
         if (user) {
           await user.delete();}
         }
-        else{
+
+        else if(type=="Job Seeker"){
+
+          const MessagesCollection = collection(db, 'Messages');
+          const m = query(MessagesCollection, where('senderId', '==', localStorage.getItem('userId')));
+          const querySnapshotmes = await getDocs(m);
+          querySnapshotmes.forEach(async (doc) => {
+            await deleteDoc(doc.ref);
+          });
+
+          const NotificationJobCollection = collection(db, 'NotificationsJob');
+          const t = query(NotificationJobCollection, where('uid', '==', localStorage.getItem('userId')));
+          const querySnapshotNot = await getDocs(t);
+          querySnapshotNot.forEach(async (doc) => {
+            await deleteDoc(doc.ref);
+          });
+
           const postingJobCollection = collection(db, 'applyjob');
         const q = query(postingJobCollection, where('userId', '==', localStorage.getItem('userId')));
         const querySnapshot = await getDocs(q);
@@ -228,13 +261,18 @@ export class AccountSettingsComponent extends BaseComponent implements OnInit  {
         querySnapshott.forEach(async (doc) => {
           await deleteDoc(doc.ref);
         });
+
+
+
+        await deleteDoc(doc(db, 'applyjob', localStorage.getItem('applyid')));
         await deleteDoc(doc(db, 'Users', docId));
         const user = getAuth().currentUser;
 
         if (user) {
           await user.delete();}
-
         }
+
+
 
       }
       localStorage.clear();

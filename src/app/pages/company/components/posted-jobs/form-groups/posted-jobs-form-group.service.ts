@@ -63,7 +63,7 @@ export class PostedJobsFormGroupService {
     getValueFromFormGroup(fg: FormGroup): PostedJobs {
         return {
             id: fg.controls.jobtitle.value,
-status:fg.controls.status.value,
+            status:fg.controls.status.value,
             jobtitle: fg.controls.jobtitle.value,
             companyname: fg.controls.companyname.value,
             country: fg.controls.country.value,
@@ -118,7 +118,7 @@ status:fg.controls.status.value,
           if (data.userId === userId && data.jobtitle) {
 
             const jobType = data.include?.time || '';
-            const PeriodOfExp = data.periodofexp?.name;
+            let PeriodOfExp = data.periodofexp?.name;
 
             const transformedData = {
               id: data.jobtitle,

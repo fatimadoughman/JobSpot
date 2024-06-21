@@ -237,3 +237,9 @@
 .scrollable-contentt {
   scrollbar-width: none;
 }
+.not{
+  background-color:rgb(39, 27, 91);
+
+  font-size: 12px;
+
+}

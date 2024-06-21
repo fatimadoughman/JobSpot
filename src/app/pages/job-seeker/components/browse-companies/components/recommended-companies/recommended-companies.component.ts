@@ -64,7 +64,7 @@ export class RecommendedCompaniesComponent {
 
       const companyPromises = companies.map(async company => {
         try {
-          const logoRef = ref(getStorage(), company?.question?.profileUrl);
+          const logoRef = ref(getStorage(), company?.profileUrl);
           const profileUrl = await getDownloadURL(logoRef);
           const aboutCompany = company?.question?.aboutcompany || {};
           const additionalInfo = company?.question?.additionalinfo || {};

@@ -1,35 +1,39 @@
 import { NgClass } from '@angular/common';
-import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, Firestore } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, limit,   } from 'firebase/firestore';
+import { EmptyComponent } from '../Empty/Empty.component';
 
 @Component({
   selector: 'app-Chatting',
   templateUrl: './Chatting.component.html',
   styleUrls: ['./Chatting.component.css'],
   standalone: true,
-  imports:[NgClass,FormsModule]
+  imports:[NgClass,FormsModule,EmptyComponent]
 })
 export class ChattingComponent implements OnInit {
   @Input() selectedUser: any;
   @Input() selectedMessage: any;
+  @Output() closeChat = new EventEmitter<void>();
   messages: any[] = [];
   private unsubscribe: any;
   userid = localStorage.getItem('userId');
   messageInput: string;
 
-  constructor() {}
+  constructor( ) {}
 
-  ngOnInit() {
+  async ngOnInit() {
     const targetElement = document.getElementById('chatting')
       if (targetElement) {
-        targetElement.scrollIntoView({ block: "end" });
+        targetElement.scrollIntoView({ block: "start" });
       }
     if (this.selectedUser) {
       this.loadMessages();
       this.subscribeToMessages();
 
     }
+
+
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -128,13 +132,7 @@ export class ChattingComponent implements OnInit {
       console.error('Error loading messages:', error);
     }
   }
-
   async addMessage(messageText: string) {
-    if (!this.selectedUser || !this.selectedUser.uid) {
-      console.error('No selected user or uid available.');
-      return;
-    }
-
     try {
       const db = getFirestore();
       const messagesRef = collection(db, 'Messages');
@@ -149,45 +147,52 @@ export class ChattingComponent implements OnInit {
         }),
         name: this.selectedUser.name,
         profileUrl: this.selectedUser.profileUrl,
-        read:false
+        read: false,
       };
 
-      const docRef = await addDoc(messagesRef, newMessage);
-      localStorage.setItem('messid',docRef.id)
-      console.log('Message added successfully with ID:', docRef.id);
+      await addDoc(messagesRef, newMessage);
+      console.log('Message added successfully');
 
+
+      await this.updateMessageCount();
 
       this.messageInput = '';
-        this.updateMessageReadStatus();
     } catch (error) {
       console.error('Error adding message:', error);
     }
   }
 
-   updateMessageReadStatus() {
-
-    const unreadCount = this.messages.filter(msg => msg.receiverId === this.userid && !msg.read).length;
-
-    localStorage.setItem('unreadCount', unreadCount.toString());
-  }
-  private db: Firestore = getFirestore();
-  markMessageAsRead(messageId: string) {
-
-    const messageToUpdate = this.messages.find(msg => msg.id === messageId);
-    if (messageToUpdate) {
-      messageToUpdate.read = true;
-
-      this.updateMessageFirestore(messageToUpdate);
-
-      this.updateMessageReadStatus();
-    }
-  }
-  async updateMessageFirestore(notificationId: string) {
+  private async updateMessageCount() {
     try {
-      const notificationRef = doc(this.db, 'Messages', notificationId);
-      await updateDoc(notificationRef, { read: true });
+      const db = getFirestore();
+      const senderMessagesRef = collection(db, 'Messages');
+      const q = query(
+        senderMessagesRef,
+        where('senderId', '==', this.userid),
+        where('receiverId', '==', this.selectedUser.uid),
+        orderBy('createdAt', 'desc'),
+        where('read','==',false),
+        limit(1)
+      );
+
+      const querySnapshot = await getDocs(q);
+      if (!querySnapshot.empty) {
+        const latestMessageDoc = querySnapshot.docs[0];
+        const latestMessageId = latestMessageDoc.id;
+
+        const messageCount = latestMessageDoc.data().messageCount || 0;
+
+
+        await updateDoc(doc(db, 'Messages', latestMessageId), {
+          messageCount: messageCount + 1
+        });
+
+        console.log('Message count updated successfully');
+      } else {
+        console.error('No messages found for the sender and receiver');
+      }
     } catch (error) {
-      console.error('Error marking notification as read:', error);
+      console.error('Error updating message count:', error);
     }
   }
 
@@ -196,4 +201,11 @@ export class ChattingComponent implements OnInit {
   private isValidMessage(message: any): boolean {
     return message && message.text && message.senderId && message.receiverId && message.createdAt;
   }
+
+  gotoempty() {
+    this.closeChat.emit();
+  }
+
+
+
 }

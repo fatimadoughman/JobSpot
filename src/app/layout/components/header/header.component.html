@@ -30,10 +30,10 @@
             </div>
             <div class="flex justify-end items-center h-full gap-5 pr-4">
               <button mat-button><span class="material-icons menu-icons chat" (click)="gotomessages()">chat</span>
-
+                @if (totalUnreadMessageCount>0) {
                   <span class="notification-badgee bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center absolute top-0 right-0">
-                    {{unreadmess}}
-                  </span>
+                    {{totalUnreadMessageCount}}
+                  </span>}
 
               </button>
               @if (role === 'Job Seeker') {

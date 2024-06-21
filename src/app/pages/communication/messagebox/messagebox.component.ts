@@ -1,19 +1,21 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatMenuModule } from '@angular/material/menu';
-import { getFirestore, getDocs, collection, where, query, orderBy, onSnapshot, } from 'firebase/firestore';
+import { getFirestore, getDocs, collection, where, query, orderBy, onSnapshot, updateDoc, doc, } from 'firebase/firestore';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import { MenuModule } from 'primeng/menu';
 
-  interface Message {
-    id: string;
-    senderId: string;
-    receiverId: string;
-    text: string;
-    createdAt: string;
-    name: string;
-    profileUrl: string;
-  }
+interface Message {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  text: string;
+  createdAt: string;
+  name: string;
+  profileUrl: string;
+  messageCount: number; // Add messageCount to the interface
+}
+
 
 @Component({
   selector: 'app-messagebox',
@@ -25,6 +27,7 @@ import { MenuModule } from 'primeng/menu';
 
 export class MessageboxComponent implements OnInit {
   @Output() contactSelected = new EventEmitter<any>();
+  @Output() empty = new EventEmitter<any>();
   users: any[] = [];
   messages: any[] = [];
   filteredUsers: any[] = [];
@@ -33,12 +36,13 @@ export class MessageboxComponent implements OnInit {
   activeIndex: number | null = null;
   userSearchTerm: string = '';
   messageSearchTerm: string = '';
-
+  userid = localStorage.getItem('userId');
   constructor() {}
 
   ngOnInit() {
     this.getAllUsersWithprofileUrls();
     this.fetchMessagesToCurrentUser();
+
   }
 
   async getAllUsersWithprofileUrls() {
@@ -66,6 +70,20 @@ export class MessageboxComponent implements OnInit {
       this.filteredUsers = [];
     }
   }
+  async markMessageAsRead(message: any) {
+    try {
+      const db = getFirestore();
+      const messageRef = doc(db, 'Messages', message.id);
+
+      await updateDoc(messageRef, {
+        read: true
+      });
+
+      console.log('Message marked as read:', message.id);
+    } catch (error) {
+      console.error('Error marking message as read:', error);
+    }
+  }
 
 
   private unsubscribe: () => void;
@@ -82,28 +100,21 @@ export class MessageboxComponent implements OnInit {
 
       const messagesQuery = query(
         collection(db, 'Messages'),
-        where('senderId', '==', currentUserId)
-         ||where('receiverId', '==', currentUserId),
         orderBy('createdAt', 'desc')
       );
 
       this.unsubscribe = onSnapshot(messagesQuery, (querySnapshot) => {
-        const allMessages: Message[] = [];
-        querySnapshot.forEach((doc) => {
-          allMessages.push({ id: doc.id, ...doc.data() } as Message);
-        });
-
         const latestMessagesMap = new Map<string, Message>();
 
-        allMessages.forEach((message) => {
-          const otherUserId = message.senderId === currentUserId ? message.receiverId : message.senderId;
-
-          if (!latestMessagesMap.has(otherUserId)) {
-            latestMessagesMap.set(otherUserId, message);
+        querySnapshot.forEach((doc) => {
+          const messageData = doc.data() as Message;
+          const otherUserId = messageData.senderId === currentUserId ? messageData.receiverId : messageData.senderId;
+          if (!latestMessagesMap.has(otherUserId) || messageData.createdAt > latestMessagesMap.get(otherUserId)!.createdAt) {
+            latestMessagesMap.set(otherUserId, { id: doc.id, ...messageData });
           }
         });
-
         this.messages = Array.from(latestMessagesMap.values());
+        this.messages.sort((a, b) => (a.createdAt > b.createdAt ? -1 : 1));
         this.filteredMessages = this.messages;
       });
     } catch (error) {
@@ -112,6 +123,9 @@ export class MessageboxComponent implements OnInit {
       this.filteredMessages = [];
     }
   }
+
+
+
 
   ngOnDestroy() {
     if (this.unsubscribe) {
@@ -139,5 +153,11 @@ export class MessageboxComponent implements OnInit {
   filterMessages() {
     this.filteredMessages = this.messages.filter(message => message.name.toLowerCase().includes(this.messageSearchTerm.toLowerCase()) || message.text.toLowerCase().includes(this.messageSearchTerm.toLowerCase()));
   }
+  gotochat(){
+this.empty
+  }
+
+
+
 }
 
