@@ -74,7 +74,7 @@ export class RecommendedCompaniesComponent {
           const imageUrl = await getDownloadURL(imageRef);
           return {
             icon: profileUrl,
-            logo:profileUrl,
+            profileUrl:profileUrl,
             companyName: aboutCompany?.companyName || '',
             jobTitle: aboutCompany?.companyName||'',
             location: aboutCompany?.jobLocation || '',

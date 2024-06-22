@@ -52,10 +52,10 @@ export class OnlinePresenceFormGroupService {
             const existingUserData = userDocSnapshot.data();
             const updatedUserData = {
                 ...existingUserData,
+                profileUrl,
                 question: {
                     ...(existingUserData.question || {}),
                     onlinepresence: userData,
-                    profileUrl,
                     imageUrl
                 }
             };

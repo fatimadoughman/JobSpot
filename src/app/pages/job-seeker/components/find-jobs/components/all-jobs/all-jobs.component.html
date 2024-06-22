@@ -13,7 +13,7 @@
           <tr (click)="openJobDescription(item)" class="cursor-pointer px-4">
             <td class="text-neutral-800 text-xs xxl:text-sm cursor-pointer relative w-fit">
               <div class="w-full h-full bg-white items-start px-5 flex gap-6">
-                <img [src]="item.logo" class="w-16 h-16 rounded-full object-cover">
+                <img src="{{item.profileUrl}}" class="w-16 h-16 rounded-full object-cover">
                 <div class="flex flex-col gap-4 w-[50%]">
                   <div class="flex flex-col gap-2 items-start justify-center">
                     <p class="font-semibold text-lg tracking-wide">{{ item.jobTitle }}</p>

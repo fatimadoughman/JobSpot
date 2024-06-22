@@ -5,18 +5,18 @@
     </div>
     }@else {
       <div class=" w-[48%] h-full ">
-        <div class="flex justify-between items-center pl-10">
+        <div class="flex justify-between items-center pl-10 px-24">
           <p id="profile" class="text-3xl text-neutral-800 font-medium tracking-wider w-[40%]">{{companyInfo.question.aboutcompany?.companyName}}</p>
           <!-- @if(uploadedProfile){
             <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
               <img src="{{imageLink}}" alt="profile" class="w-full rounded-full"/>
             </button>
             } @else { -->
-              <button (click)="profileInputEle.click()" class="w-[15%]" mat-raised-button matTooltip="Upload profile photo">
-            <img src="{{profileUrl}}" class="w-full rounded"/>
+              <button (click)="profileInputEle.click()" class="h-[82.48px] w-[82.48px]" mat-raised-button matTooltip="Upload profile photo">
+            <img src="{{profileUrl}}" class="h-full rounded-full"/>
           </button>
         <!-- } -->
-        <form [formGroup]="fg">
+        <form [formGroup]="fg" class="hidden">
             <div class="hidden-file-uploader">
                 <input (change)="onProfileUploaded($event)" formControlName="profilePhoto" [accept]="imageExtensions" #profileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
             </div>
