@@ -12,12 +12,12 @@
       </button>
       <div class="w-[70%] bg-[#FBFAFD] flex justify-end border border-b-0 border-neutral-200">
         @if (!isEditMode) {
-          <button (click)="onClickEdit()">
+          <button (click)="toggleEdit()">
             <span class="material-icons mr-4 mt-4 h-9 w-9 flex items-center justify-center text-white rounded-full bg-thirdTemplate">edit</span>
           </button>
         } @else {
           <div class="flex gap-1 mr-4 mt-4">
-            <button>
+            <button (click)="onClickSavenew()">
               <span class="material-icons h-9 w-9 flex items-center justify-center text-white rounded-full bg-success">done</span>
             </button>
             <button (click)="onClickCancel()">
@@ -26,31 +26,63 @@
           </div>}
       </div>
       <div id="thirdTemplate" class="w-[70%] flex flex-col justify-center items-start bg-[#FBFAFD] border border-t-0 border-neutral-200 p-12 pt-2 gap-10">
-          <div class="relative w-full h-32 border-2 flex justify-center items-center gap-40">
-            <img class="absolute left-3 top-3 h-[99.19px] w-[99.19px] bg-neutral-100" src="{{info?.profileUrl != ''?info?.profileUrl: 'assets/images/profile-avatar.jpeg'}}"/>
-            <p class="text-[42px] tracking-wider uppercase">{{info?.name}}</p>
+        @if (!edit){
+            <div class="relative w-full h-32 border-2 flex justify-center items-center gap-40">
+              <img class="absolute left-3 top-3 h-[99.19px] w-[99.19px] bg-neutral-100" src="{{info?.profileUrl != ''?info?.profileUrl: 'assets/images/profile-avatar.jpeg'}}"/>
+              <p class="text-[42px] tracking-wider uppercase">{{info?.name}}</p>
               <p class="absolute -bottom-5 text-xl text-white py-1 px-14 bg-thirdTemplate">{{info?.question?.desiredjob?.jobTitle}}</p>
-          </div>
+            </div>
+          } @else {
+            <form [formGroup]="fg" class="relative w-full h-32 border-2 flex justify-center items-center gap-40">
+                <img class="absolute left-3 top-3 h-[99.19px] w-[99.19px] bg-neutral-100" src="{{info?.profileUrl != ''?info?.profileUrl: 'assets/images/profile-avatar.jpeg'}}"/>
+                <input formControlName="name" class="text-[42px] tracking-wider uppercase border rounded-md text-center" />
+                <input formControlName="jobTitle" class="absolute -bottom-5 text-xl py-1 px-9 font-medium text-thirdTemplate border rounded-md text-center" />
+              </form>
+            }
           <div class="w-full flex justify-evenly gap-4">
             @if (info?.phone) {
               <div class="flex gap-2 items-center">
                 <span class="material-icons contact">call</span>
-                <p class="text-sm text-black">{{info.phone}}</p>
+                @if (!edit){
+                  <p class="text-sm text-black">{{info.phone}}</p>
+                } @else {
+                  <form [formGroup]="fg">
+                    <input formControlName="phone" class="text-sm text-black border rounded-md text-indented truncate" />
+                  </form>
+                }
               </div>
             }
             <div class="flex gap-2 items-center">
               <span class="material-icons contact">mail</span>
-              <p class="text-sm text-black">{{info.email}}</p>
+              @if (!edit){
+                <p class="text-sm text-black">{{info.email}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <input formControlName="email" class="text-sm text-black border rounded-md text-indented truncate" />
+                </form>
+              }
             </div>
             @if (info?.linkedIn) {
               <div class="flex gap-2 items-center">
                 <i class="fab fa-linkedin material-icons contact text-xl"></i>
-                <a href="{{info.linkedIn}}" target="_blank" class="text-sm text-black">{{info.linkedIn}}</a>
+                @if (!edit){
+                  <a href="{{info.linkedIn}}" target="_blank" class="text-sm text-black">{{info.linkedIn}}</a>
+                } @else {
+                  <form [formGroup]="fg">
+                    <input formControlName="linkedIn" class="text-sm text-black border rounded-md text-indented truncate" />
+                  </form>
+                }
               </div>
             }
             <div class="flex gap-2 items-center">
               <span class="material-icons contact">location_on</span>
-              <p class="text-sm text-black">{{info.question?.location.city}}</p>
+              @if (!edit){
+                <p class="text-sm text-black">{{info.question?.location.city}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <input formControlName="city" class="text-sm text-black border rounded-md text-indented truncate" />
+                </form>
+              }
             </div>
           </div>
         <div class="flex w-full justify-between items-start gap-10">
@@ -60,38 +92,82 @@
                 <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">professional profile</p>
                 <hr class="w-full border-t">
               </div>
-              <p class="text-base text-black text-justify">To leverage my skills and experiences to contribute to a dynamic organization while growing professionally. I aim to apply my expertise in a challenging role with career advancement opportunities, driving success through innovation and teamwork.</p>
+              @if (!edit){
+                <p class="text-base text-black text-justify">{{info.resume?.objective}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <textarea rows="4" formControlName="objective" cols="70" pInputTextarea  class="text-sm text-black text-justify border border-neutral-500 rounded-md p-2 hover:border-thirdTemplate"></textarea>
+                </form>
+              }
             </div>
             <div class="flex flex-col gap-2">
               <div class="flex justify-center items-end mb-3">
                 <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">professional experience</p>
                 <hr class="w-full border-t">
               </div>
-              <div lass="flex flex-col gap-0">
-                <p class="text-base text-black font-serif">Month XXXX - XXXX</p>
-                <p class="text-lg text-thirdTemplate">{{info.profile.qualifications.recent?.jobtitle1}} • {{info.profile.qualifications.recent?.company1}}</p>
-              </div>
-              @if (info?.profile?.qualifications?.recent?.jobtitle2) {
+              @if (!edit) {
                 <div lass="flex flex-col gap-0">
-                  <p class="text-base text-black font-serif">Month XXXX - XXXX</p>
-                  <p class="text-lg text-thirdTemplate">{{info.profile.qualifications.recent?.jobtitle2}} • {{info.profile.qualifications.recent?.company2}}</p>
+                  <p class="text-base text-black font-serif">{{info.resume?.month1}} {{info.resume?.from1}} - {{info.resume?.to1}}</p>
+                  <p class="text-lg text-thirdTemplate">{{info.profile.qualifications.recent?.jobtitle1}} • {{info.profile.qualifications.recent?.company1}}</p>
                 </div>
+                @if (info?.profile?.qualifications?.recent?.jobtitle2) {
+                  <div lass="flex flex-col gap-0">
+                    <p class="text-base text-black font-serif">{{info.resume?.month2}} {{info.resume?.from2}} - {{info.resume?.to2}}</p>
+                    <p class="text-lg text-thirdTemplate">{{info.profile.qualifications.recent?.jobtitle2}} • {{info.profile.qualifications.recent?.company2}}</p>
+                  </div>
+                }
+                <p class="text-base text-black text-justify">{{info.resume?.responsibilities}}</p>
+              } @else {
+                <form [formGroup]="fg" class="flex flex-col gap-5">
+                  <div lass="flex flex-col gap-0">
+                    <input formControlName="month1" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5" />
+                    <input formControlName="from1" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " />
+                     - <input formControlName="to1" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " /><br>
+                     <p class="text-lg text-thirdTemplate">
+                       <input formControlName="jobtitle1" class="text-base text-thirdTemplate text-center border rounded-md m-0.5 " />
+                       • <input formControlName="company1" class="text-base text-thirdTemplate text-center border rounded-md m-0.5 " />
+                     </p>
+                  </div>
+                  @if (info?.profile?.qualifications?.recent?.jobtitle2) {
+                    <div lass="flex flex-col gap-0">
+                      <input formControlName="month2" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " />
+                      <input formControlName="from2" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " />
+                       - <input formControlName="to2" class="w-24 text-center text-sm font-serif text-black border rounded-md m-0.5 " /><br>
+                       <p class="text-base text-thirdTemplate">
+                         <input formControlName="jobtitle2" class="text-base text-thirdTemplate  text-center border rounded-md m-0.5 " />
+                         • <input formControlName="company2" class="text-base text-thirdTemplate  text-center border rounded-md m-0.5 " />
+                       </p>
+                    </div>
+                  }
+                  <textarea rows="3" cols="70" formControlName="responsibilities" pInputTextarea  class="text-sm text-black text-justify border border-neutral-500 rounded-md p-2 hover:border-thirdTemplate"></textarea>
+                </form>
               }
-              <p class="text-base text-justify">Key responsibilities: Efficiently manage tasks and projects to achieve goals, ensuring high-quality outcomes and adherence to deadlines. Enhance productivity through team coordination and continuous improvement.</p>
             </div>
             <div class="flex flex-col gap-5">
               <div class="flex justify-center items-end">
                 <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">communication</p>
                 <hr class="w-full border-t">
               </div>
-              <p class="text-base text-justify">Strong communication skills enabling effective collaboration and clear exchange of ideas with team members and stakeholders. Present complex information understandably and foster open dialogue to support objectives.</p>
+              @if (!edit){
+                <p class="text-base text-justify">{{info.resume?.communication}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <textarea rows="3" formControlName="communication" cols="70" pInputTextarea  class="text-sm text-justify border border-neutral-500 rounded-md p-2 hover:border-thirdTemplate"></textarea>
+                </form>
+              }
             </div>
             <div class="flex flex-col gap-5">
               <div class="flex justify-center items-end">
                 <p class="text-white py-1 px-4 bg-thirdTemplate text-lg font-light tracking-wide text-nowrap">leadership</p>
                 <hr class="w-full border-t">
               </div>
-              <p class="text-base text-justify">Proven leader fostering positive team environment, driving initiatives aligned with organization's vision. Inspire and mentor for optimal performance, lead by example with commitment to excellence.</p>
+              @if (!edit){
+                <p class="text-base text-justify">{{info.resume?.leadership}}</p>
+              } @else {
+                <form [formGroup]="fg">
+                  <textarea rows="3" formControlName="leadership" cols="70" pInputTextarea  class="text-sm text-justify border border-neutral-500 rounded-md p-2 hover:border-thirdTemplate"></textarea>
+                </form>
+              }
             </div>
             <div class="flex flex-col gap-5">
               <div class="flex justify-center items-end">
@@ -108,7 +184,15 @@
                 <hr class="w-full border-t">
               </div>
               <div lass="flex flex-col gap-0">
-                <p class="text-base mb-2">Hold a {{info.profile.qualifications.education?.level}} in {{info.profile.qualifications.education?.field}}, providing foundational knowledge for {{info?.question?.desiredjob?.jobTitle}}.</p>
+                @if (!edit) {
+                  <p class="text-base mb-2">
+                    Hold a {{info.profile.qualifications.education?.level}} in {{info.profile.qualifications.education?.field}}, providing foundational knowledge for {{info?.question?.desiredjob?.jobTitle}}.</p>
+                  } @else {
+                    <form [formGroup]="fg">
+                      <p class="text-base mb-2">
+                        Hold a <input formControlName="level" class="text-base border rounded-md text-indented m-0.5" /> in <input formControlName="field" class="text-base border rounded-md text-indented m-0.5 " />, providing foundational knowledge for <input formControlName="jobTitle" class="text-base border rounded-md text-indented m-0.5 " />.</p>
+                    </form>
+                }
               </div>
             </div>
             <div class="flex flex-col gap-5">
@@ -117,12 +201,26 @@
                 <hr class="w-full border-t">
               </div>
               <ul class="text-base list-disc pl-6">
-                <li>{{info.profile.qualifications.skills?.skill1}}</li>
-                @if (info?.profile?.qualifications?.skills?.skill2) {
-                  <li>{{info.profile.qualifications.skills?.skill2}}</li>
-                }
-                @if (info?.profile?.qualifications?.skills?.skill3) {
-                  <li>{{info.profile.qualifications.skills?.skill3}}</li>
+                @if (!edit){
+                  <li>{{info.profile.qualifications.skills?.skill1}}</li>
+                  @if (info?.profile?.qualifications?.skills?.skill2) {
+                    <li>{{info.profile.qualifications.skills?.skill2}}</li>
+                  }
+                  @if (info?.profile?.qualifications?.skills?.skill3) {
+                    <li>{{info.profile.qualifications.skills?.skill3}}</li>
+                  }
+                } @else {
+                  <form [formGroup]="fg" class="text-base gap-1 flex flex-col">
+                    <li>
+                      <input formControlName="skill1" class="border rounded-md text-indented" />
+                    </li>
+                    <li>
+                      <input formControlName="skill2" class="border rounded-md text-indented" />
+                    </li>
+                    <li>
+                      <input formControlName="skill3" class="border rounded-md text-indented" />
+                    </li>
+                  </form>
                 }
               </ul>
             </div>
@@ -132,15 +230,26 @@
                 <hr class="w-full border-t">
               </div>
               <div lass="flex flex-col gap-1">
-                <p class="text-base">
-                {{info.profile.qualifications.language?.language1}} - {{info.profile.qualifications.language?.proficiency1}}</p>
-                @if (info?.profile?.qualifications?.language?.language2) {
-                  <p class="text-base">{{info.profile.qualifications.language?.language2}}
-                    @if (info?.profile?.qualifications?.language?.proficiency2) {
+                @if (!edit) {
+                  <p class="text-sm">
+                    {{info.profile.qualifications.language?.language1}} - {{info.profile.qualifications.language?.proficiency1}}</p>
+                }
+                @if (!edit && info?.profile?.qualifications?.language?.language2) {
+                  <p class="text-sm">{{info.profile.qualifications.language?.language2}}
+                    @if (!edit && info?.profile?.qualifications?.language?.proficiency2) {
                       - {{info.profile.qualifications.language?.proficiency2}}
+                    }</p>
                     }
-                  </p>
-                  }
+                    @if (edit) {
+                      <form [formGroup]="fg" class="text-sm">
+                        <input formControlName="language1" class="text-sm border rounded-md text-center w-20" />
+                         - 
+                        <input formControlName="proficiency1" class="text-sm border rounded-md text-center w-20" /><br>
+                        <input formControlName="language2" class="mt-1 text-sm border rounded-md text-center w-20" />
+                         - 
+                        <input formControlName="proficiency2" class="mt-1 text-sm border rounded-md text-center w-20" />
+                     </form>
+                      }
               </div>
             </div>
           </div>

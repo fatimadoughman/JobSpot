@@ -1,0 +1,17 @@
+::ng-deep {
+/* In your global styles.css or component-specific styles file */
+.custom-messages .p-message {
+    border: 1px solid var(--accent-color) ; /* Border color */
+    border-radius: 5px;        /* Border radius */
+  }
+
+.custom-messages .p-message-info {
+    background-color: #f0f0ff; /* Background color */
+    color: var(--accent-color) ;           /* Text color */
+  }
+  
+  .custom-messages .p-message-info .p-message-icon {
+    color: var(--accent-color) ;           /* Icon color */
+  }
+  
+}

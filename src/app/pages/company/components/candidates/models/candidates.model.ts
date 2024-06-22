@@ -7,4 +7,5 @@ export interface Candidates {
     prevjob: string;
     interested?: string;
     jobtitle?: string;
+    CVUrl: string;
 }

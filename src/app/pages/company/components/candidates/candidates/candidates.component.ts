@@ -13,6 +13,8 @@ import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 import {  doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
+import { MatDialog } from '@angular/material/dialog';
+import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 
 @Component({
   selector: 'app-candidates',
@@ -33,7 +35,6 @@ export class CandidatesComponent implements OnInit {
     { icon: 'pi pi-times', value: 'refused' }
   ];
   selectedCandidateInterested: string = '';
-
   totalCount: number;
   pageSize = 5;
   pageIndex = 0;
@@ -69,7 +70,8 @@ export class CandidatesComponent implements OnInit {
     private candidatesFormGroupService: CandidatesFormGroupService,
     private postedJobService: PostedJobsFormGroupService,
     private spinnerService: SpinnerService,
-    private fb:FormBuilder
+    private fb:FormBuilder,
+    private dialog: MatDialog,
 
   ) { }
 
@@ -240,5 +242,13 @@ export class CandidatesComponent implements OnInit {
     return (this.candidatesForm.get('candidates') as FormArray).controls[index] as FormGroup;
   }
 
-
+  displayFile(CVUrl: string) {
+    this.dialog.open(DocumentViewerComponent, {
+      data: CVUrl,
+      width: '100%',
+      height: '100dvh',
+      hasBackdrop: true,
+      disableClose: true
+    });
+  }
 }
