@@ -12,7 +12,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { NotificationjobService } from './NotificationJob.service';
 import { Observable } from 'rxjs';
 import { NotificationCompService } from './NotificationComp.service';
-import { collection, getFirestore, onSnapshot, query,  where } from 'firebase/firestore';
+import { collection, getFirestore, limit, onSnapshot, orderBy, query,  where } from 'firebase/firestore';
 
 
 @Component({
@@ -119,6 +119,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   isOnLoginComponent(): boolean {
     return this.router.url === '/find-jobs';
   }
+
   async getTotalUnreadMessageCount() {
     try {
       const db = getFirestore();
@@ -128,13 +129,14 @@ export class HeaderComponent extends BaseComponent implements OnInit {
         console.error('No current user ID found in localStorage');
         return;
       }
-
       const messagesQuery = query(
         collection(db, 'Messages'),
         where('read', '==', false),
-        where('receiverId', '==', currentUserId)
+        where('receiverId', '==', currentUserId),
+        orderBy('createdAt', 'asc'),
+        limit(1)
       );
-
+   console.log(messagesQuery)
       onSnapshot(messagesQuery, (querySnapshot) => {
         this.totalUnreadMessageCount = querySnapshot.size;
       });

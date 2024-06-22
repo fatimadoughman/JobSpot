@@ -138,6 +138,7 @@ async onSubmitted() {
         this.authService.setAuthStatus(true);
         this.authService.setUserId(user.uid);
         localStorage.setItem('userType', userData.type);
+        localStorage.setItem('Username', this.fg.get('fullName').value);
         if (this.role === 'Job Seeker') {
           const applyCustomDocId = this.generateCustomDocId();
           const applyDocRef = doc(db, 'applyjob', applyCustomDocId);

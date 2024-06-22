@@ -47,16 +47,17 @@
     <div class="scrollable-contentt">
     <div class="message-box flex flex-col gap-4 w-full">
       <div class="messages flex-grow p-4 ">
-
       @for ( message of filteredMessages ;track message;let i = $index) {
-
-        <div class="flex gap-3  hover:bg-neutral-200 hover:rounded-md p-2 " (click)="markMessageAsRead(message)" (click)="setActive(i)" [class.message-active]="i === activeIndex">
-        <div class="photo" [style.backgroundImage]="'url(' + (message.profileUrl || 'assets/images/profile-avatar.jpeg') + ')'"></div>
+        <div class="flex gap-3  hover:bg-neutral-200 hover:rounded-md p-2 " (click)="markMessagesAsRead()" (click)="setActive(i)" [class.message-active]="i === activeIndex">
+          @if(message.sendername==username){
+        <div class="photo" [style.backgroundImage]="'url(' + (message.profileUrlReceiver|| 'assets/images/profile-avatar.jpeg') + ')'"></div>}
+        @else if(message.recivername==username) {
+          <div class="photo" [style.backgroundImage]="'url(' + (message.profileUrlSender || 'assets/images/profile-avatar.jpeg') + ')'"></div>}
             <div class="flex-col flex ">
-
           <div class="text-sm flex w-full ">
-
-            <span class="text-lg font-semibold flex w-56 ">{{ message.name }}</span>
+           @if(message.sendername==username){
+            <span class="text-lg font-semibold flex w-56 ">{{ message.recivername }}</span>}
+            @else if(message.recivername==username) {<span class="text-lg font-semibold flex w-56 ">{{ message.sendername }}</span>}
             <div class="flex flex-col"><span class="text-xs text-neutral-700 mt-2  ">{{ message.createdAt }}</span>
             @if (message.messageCount>0 && message.read==false && message.senderId!==userid) {
              <span class=" border not  text-white rounded-full w-5 h-5 flex justify-center ">

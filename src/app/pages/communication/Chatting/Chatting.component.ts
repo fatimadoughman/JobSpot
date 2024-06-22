@@ -1,7 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, limit,   } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, limit, getDoc,   } from 'firebase/firestore';
 import { EmptyComponent } from '../Empty/Empty.component';
 
 @Component({
@@ -135,6 +135,10 @@ export class ChattingComponent implements OnInit {
   async addMessage(messageText: string) {
     try {
       const db = getFirestore();
+      const userDocRef = doc(db, 'Users', localStorage.getItem('docid'));
+      const userDoc = await getDoc(userDocRef);
+      const userData = userDoc.data();
+      console.log(userData)
       const messagesRef = collection(db, 'Messages');
       const newMessage = {
         senderId: this.userid,
@@ -145,9 +149,12 @@ export class ChattingComponent implements OnInit {
           minute: '2-digit',
           hour12: true
         }),
-        name: this.selectedUser.name,
-        profileUrl: this.selectedUser.profileUrl,
+        sendername:localStorage.getItem('Username'),
+        recivername:this.selectedUser.name,
+        profileUrlReceiver: this.selectedUser.profileUrl,
+        profileUrlSender:userDoc.data().profileUrl,
         read: false,
+        messageCount: 1
       };
 
       await addDoc(messagesRef, newMessage);
