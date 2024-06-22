@@ -122,6 +122,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
         localStorage.setItem('authToken', token);
         localStorage.setItem('userId', user.uid);
 
+
         const docId = await this.getUserDocIdFromEmail(email);
         if (docId) {
           this.authservice.setDocId(docId);
@@ -130,6 +131,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
 
           if (userData) {
             const type = userData.type;
+            const name=userData.name;
+            localStorage.setItem('Username',name);
             console.log("User type:", type);
             console.log("Selected role:", this.role);
             this.subscriptions.add(

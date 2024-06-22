@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatMenuModule } from '@angular/material/menu';
-import { getFirestore, getDocs, collection, where, query, orderBy, onSnapshot, updateDoc, doc, } from 'firebase/firestore';
+import { getFirestore, getDocs, collection, where, query, orderBy, onSnapshot, updateDoc, } from 'firebase/firestore';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import { MenuModule } from 'primeng/menu';
 
@@ -37,6 +37,7 @@ export class MessageboxComponent implements OnInit {
   userSearchTerm: string = '';
   messageSearchTerm: string = '';
   userid = localStorage.getItem('userId');
+  username=localStorage.getItem('Username')
   constructor() {}
 
   ngOnInit() {
@@ -70,25 +71,44 @@ export class MessageboxComponent implements OnInit {
       this.filteredUsers = [];
     }
   }
-  async markMessageAsRead(message: any) {
+  async markMessagesAsRead() {
     try {
       const db = getFirestore();
-      const messageRef = doc(db, 'Messages', message.id);
+      const currentUserId = localStorage.getItem('userId');
 
-      await updateDoc(messageRef, {
-        read: true
+      if (!currentUserId) {
+        console.error('No current user ID found in localStorage');
+        return;
+      }
+
+      const messagesQuery = query(
+        collection(db, 'Messages'),
+        // where('senderId', '==', receiverId),
+        where('receiverId', '==', currentUserId),
+        where('read', '==', false)
+      );
+
+      const querySnapshot = await getDocs(messagesQuery);
+
+
+
+      const updatePromises = querySnapshot.docs.map(doc => {
+        const messageRef = doc.ref;
+        return updateDoc(messageRef, { read: true });
       });
 
-      console.log('Message marked as read:', message.id);
+      await Promise.all(updatePromises);
+
     } catch (error) {
-      console.error('Error marking message as read:', error);
+      console.error('Error marking messages as read:', error);
     }
   }
 
 
+
   private unsubscribe: () => void;
 
-  fetchMessagesToCurrentUser() {
+  async fetchMessagesToCurrentUser() {
     try {
       const db = getFirestore();
       const currentUserId = localStorage.getItem('userId');
@@ -109,10 +129,13 @@ export class MessageboxComponent implements OnInit {
         querySnapshot.forEach((doc) => {
           const messageData = doc.data() as Message;
           const otherUserId = messageData.senderId === currentUserId ? messageData.receiverId : messageData.senderId;
-          if (!latestMessagesMap.has(otherUserId) || messageData.createdAt > latestMessagesMap.get(otherUserId)!.createdAt) {
-            latestMessagesMap.set(otherUserId, { id: doc.id, ...messageData });
+          if (messageData.senderId === currentUserId || messageData.receiverId === currentUserId) {
+            if (!latestMessagesMap.has(otherUserId) || messageData.createdAt > latestMessagesMap.get(otherUserId)!.createdAt) {
+              latestMessagesMap.set(otherUserId, { id: doc.id, ...messageData });
+            }
           }
         });
+
         this.messages = Array.from(latestMessagesMap.values());
         this.messages.sort((a, b) => (a.createdAt > b.createdAt ? -1 : 1));
         this.filteredMessages = this.messages;
@@ -123,6 +146,7 @@ export class MessageboxComponent implements OnInit {
       this.filteredMessages = [];
     }
   }
+
 
 
 
