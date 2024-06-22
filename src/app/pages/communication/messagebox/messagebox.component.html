@@ -65,7 +65,24 @@
                </span>}
              </div>
           </div>
-          <P class="flex text-neutral-700 " > {{ message.text}}</P>
+          @if (message.text) {
+          <P class="flex text-neutral-700 " > {{message.text}}</P>}
+          @if (message.imageUrl) {
+            <P class="flex text-neutral-700 " ><span class="material-symbols-outlined">
+              photo
+              </span> Image</P>}
+              @if (message.video) {
+                <P class="flex text-neutral-700 " ><span class="material-symbols-outlined">
+                  videocam
+                  </span> Video</P>}
+              @if (message.file) {
+                <P class="flex text-neutral-700 " ><span class="material-symbols-outlined">
+                  description
+                  </span> File</P>}
+              @if (message.imageUrl && message.text ) {
+                <P class="flex text-neutral-700 " ><span class="material-symbols-outlined">
+                  photo
+                  </span> {{message.text}}</P>}
             </div>
         </div> }
       </div>

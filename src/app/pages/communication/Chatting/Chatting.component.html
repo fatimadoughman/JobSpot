@@ -11,35 +11,49 @@
 
     <div  class="messages-chat" >
       @for ( message of messages;track message; let i = $index) {
-       @if(message.senderId === userid && message.text) {
+     @if(message.senderId === userid) {
       <div id="chatting" class="message sent justify-end flex m-3" >
+        @if (message.imageUrl|| message.text) {
       <div class="message-content flex py-1.5 px-2 gap-4 items-start">
-      @if (message.text) {<p  class="text">{{ message.text }}</p>}
-   @if (message.imageUrl ){
+        @if (message.text) {
+         <p  class="text">{{ message.text }}</p>
+         <p class="time pt-2">{{ message.createdAt }}</p>}
+        @if (message.imageUrl){
     <div  class="relative">
       <img [src]="message.imageUrl" class="w-[200px] h-[200px] object-contain bg-[#e5e7e9]" />
       <button class="absolute top-1 right-1 h-8 w-8 z-50 bg-neutral-800 text-neutral-400 rounded-full flex items-center justify-center p-1" (click)="displayImage(message.imageUrl)">
         <mat-icon class="preview-icon">fullscreen</mat-icon>
-      </button>
-    </div>}
-        <!-- @if(imageMessageLink) {
-          <div class="relative">
-              <div class="flex absolute justify-center items-center top-1 right-1 h-8 w-8 z-50">
-                  <button class="flex items-center justify-center h-8 w-8 p-1 bg-neutral-800 text-neutral-400 rounded-full" (click)="displayImage()">
-                      <mat-icon class="preview-icon" >fullscreen</mat-icon>
-                  </button>
-              </div>
-              <img [src]="imageMessageLink" class="w-[200px] h-[200px] object-contain bg-[#e5e7e9]" />
-          </div>
-          } -->
-        <p class="time pt-2">{{ message.createdAt }}</p>
-      </div>
+      </button><p class="time pt-2 text-neutral-700">{{ message.createdAt }}</p>
+    </div>}</div>}
+
+@if (message.file) {
+      <div class="flex w-[200px] justify-start items-center text-white text-sm rounded-lg p-2 "
+      [ngClass]="{'bg-[#AFBBC6] justify-end': message.isAdminMessage,'bg-accent justify-start':!message.isAdminMessage}">
+     <span class="material-icons">
+         description
+     </span>
+     <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{ message. FileName }}</div>
+     <button (click)="displayFile(message.file)">
+         <mat-icon class="preview-icon">fullscreen</mat-icon>
+     </button>
+     <p class="time pt-2 text-neutral-700  w-full">{{ message.createdAt }}</p>
+</div>}
+
+@if (message.video) {
+  <video controls autoplay [src]="message.video" class="w-[200px] h-[200px]"></video>
+}
+
+
      </div>
-      } @else if (message.text) {
+
+
+
+      }
+       @else if (message.reciverId === userid) {
       <div id="chatting" class="message received flex m-3 items-center">
       <img [src]="selectedUser.profileUrl" alt="" class="w-6 h-6 m-1 rounded-full ">
       <div class="message-content flex py-1.5 px-2 gap-4 items-start justify-start">
-        @if (message.text) {<p  class="text">{{ message.text }}</p>}
+        @if (message.text && message.imageUrl) {<p  class="text">{{ message.text }}</p>}
         @if (message.imageUrl ){
           <div  class="relative">
             <img [src]="message.imageUrl" class="w-[200px] h-[200px] object-contain bg-[#e5e7e9]" />
@@ -49,34 +63,72 @@
           </div>}
         <p class="time pt-2">{{ message.createdAt }}</p>
       </div>
-      </div>}}
+      @if (message.file) {
+        <div class="flex w-[200px] justify-start items-center text-white text-sm rounded-lg p-2 "
+        [ngClass]="{'bg-[#AFBBC6] justify-end': message.isAdminMessage,'bg-accent justify-start':!message.isAdminMessage}">
+       <span class="material-icons">
+           description
+       </span>
+       <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{ message. FileName }}</div>
+       <button (click)="displayFile(message.file)">
+           <mat-icon class="preview-icon">fullscreen</mat-icon>
+       </button>
+       <p class="time pt-2 text-neutral-700  w-full">{{ message.createdAt }}</p>
+  </div>}
+
+
+  @if (message.video) {
+    <video controls autoplay [src]="message.video" class="w-[200px] h-[200px]"></video>
+  }
+      </div>
+    }}
    </div>
 
 
     <div class="w-full">
       <div class="footer-chat w-full flex items-center relative ">
-        <!-- <input
+        @if (this.uploadedFile) {<input
+        #in
+        class="write-message flex-1 p-2 border rounded-l-lg outline-none"
+        width="100%"
+        placeholder="Type your message here"
+        [(ngModel)]="messageInput"
+        (keydown.enter)="addMessageimage(this.uploadedFile)"
+      />}@else if(this.uploadedImage) {
+        <input
+        #in
+        class="write-message flex-1 p-2 border rounded-l-lg outline-none"
+        width="100%"
+        placeholder="Type your message here"
+        [(ngModel)]="this.uploadedImage"
+        (keydown.enter)="addMessageimage(this.uploadedImage)"
+      />
+      }@else if(this.uploadedVideo){
+          <input
           #in
           class="write-message flex-1 p-2 border rounded-l-lg outline-none"
           width="100%"
           placeholder="Type your message here"
-          [(ngModel)]="messageInput"
-          (keydown.enter)="addMessage(messageInput)"
-        /> -->
+          [(ngModel)]="this.uploadedVideo"
+          (keydown.enter)="addMessageimage(this.uploadedVideo)"
+        />
+
+      }@else {
         <input
         #in
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
         placeholder="Type your message here"
         [(ngModel)]="messageInput"
-        (keydown.enter)="addMessage(this.uploadedImage)"
+        (keydown.enter)="addMessagetext(messageInput)"
       />
+      }
         <div class="attach-file-button-wrapper flex items-center absolute right-12 top-1/2 transform -translate-y-1/2">
           <button
             class="flex items-center justify-center attach-file-button bg-transparent border-none cursor-pointer"
             [matMenuTriggerFor]="menu"
             id="in">
-            <span class="material-icons cursor-pointer text-neutral-700 transform rotate-45 mr-4">
+            <span class="material-icons cursor-pointer text-neutral-700 transform rotate-45 mr-2">
               attach_file
             </span>
           </button>
@@ -171,13 +223,27 @@
             <input (change)="onFileUploaded($event)" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
         </div>
 
-        </div>
 
-        <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessage(this.uploadedImage)"></i>
+        @if(showEmoji){
+          <emoji-mart  class="absolute bottom-20 right-20 z-50" (emojiClick)="onSelectEmoji($event)" [style]="{ position: 'absolute', bottom: '20px', right: '20px' }" [darkMode]="false"></emoji-mart>}
+          <button class="flex" (click)="onshowEmoji()" (clickOutside)="onClickedOutside($event)">
+              <span class="material-icons text-neutral-700 mr-2">
+                  sentiment_satisfied_alt
+              </span>
+          </button></div>
+@if (this.uploadedFile) {
+        <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessageimage(this.uploadedFile)"></i>}
+@else if(this.uploadedVideo) {
+
+  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessageimage(this.uploadedVideo)"></i>
+}@else if(this.uploadedImage) {
+  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessageimage(this.uploadedImage)"></i>
+}
+@else  {
+  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessagetext(messageInput)"></i>
+}
 
 
-
-          <!-- <emoji-mart class="z-[9999]" (emojiClick)="onSelectEmoji($event)" [style]="{ position: 'absolute', bottom: '20px', right: '20px' }" [darkMode]="false"></emoji-mart>} -->
 
 
   </div></div>

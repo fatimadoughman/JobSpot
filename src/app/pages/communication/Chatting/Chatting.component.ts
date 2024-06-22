@@ -12,14 +12,16 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
 import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
 import { MatDialog } from '@angular/material/dialog';
+import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
+import { PickerComponent } from '@ctrl/ngx-emoji-mart'
+
 
 @Component({
   selector: 'app-Chatting',
   templateUrl: './Chatting.component.html',
   styleUrls: ['./Chatting.component.css'],
   standalone: true,
-  imports:[NgClass,FormsModule,EmptyComponent
-    ,
+  imports:[NgClass,FormsModule,EmptyComponent,PickerComponent,
     MatButtonModule, MatInputModule, MatMenuModule, MatIconModule,
     MatFormFieldModule, CommonModule, FormsModule, MatProgressSpinnerModule,
   ]
@@ -145,7 +147,11 @@ export class ChattingComponent implements OnInit {
       console.error('Error loading messages:', error);
     }
   }
-  async addMessage(messageText: File) {
+
+
+
+
+  async addMessageimage(messageText: any) {
     try {
       if (!messageText ) {
         console.error('Message text');
@@ -166,7 +172,6 @@ export class ChattingComponent implements OnInit {
       const newMessage: any = {
         senderId: this.userid,
         receiverId: this.selectedUser.uid,
-        // text: messageText || null,
         createdAt: new Date().toLocaleString('en-US', {
           hour: '2-digit',
           minute: '2-digit',
@@ -178,7 +183,82 @@ export class ChattingComponent implements OnInit {
         profileUrlSender: userData.profileUrl,
         read: false,
         messageCount: 1,
-        imageUrl: ''
+        imageUrl: '',
+        file:'',
+        video:'',
+
+      };
+
+      if (this.uploadedImage) {
+        const imageUrl = await this.uploadFile(this.uploadedImage);
+        newMessage.imageUrl = imageUrl;
+
+        this.onDeleteSelectedImage();
+      }
+      if(this.uploadedFile){
+        const file = await this.uploadFile(this.uploadedFile);
+          newMessage.file = file;
+          newMessage.FileName=this.uploadedFile.name
+
+      }
+      if(this.uploadedVideo){
+        const file = await this.uploadFile(this.uploadedVideo);
+          newMessage.video = file;
+          newMessage.videoname=this.uploadedVideo.name
+
+      }
+
+      await addDoc(messagesRef, newMessage);
+      console.log('Message added successfully');
+
+      await this.updateMessageCount();
+      this.uploadedImage='',
+      this.uploadedFile='',
+      this.uploadedVideo=''
+      this.messageInput = '';
+    } catch (error) {
+      console.error('Error adding message:', error);
+    }
+  }
+
+
+
+  async addMessagetext(messageText: string) {
+    try {
+      if (!messageText ) {
+        console.error('Message text');
+        return;
+      }
+
+      const db = getFirestore();
+      const userDocRef = doc(db, 'Users', localStorage.getItem('docid'));
+      const userDoc = await getDoc(userDocRef);
+      const userData = userDoc.data();
+
+      if (!userData || !userData.profileUrl) {
+        console.error('User data or profile URL is missing');
+        return;
+      }
+
+      const messagesRef = collection(db, 'Messages');
+      const newMessage: any = {
+        senderId: this.userid,
+        receiverId: this.selectedUser.uid,
+        text: messageText || null,
+        createdAt: new Date().toLocaleString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }),
+        sendername: localStorage.getItem('Username'),
+        recivername: this.selectedUser.name,
+        profileUrlReceiver: this.selectedUser.profileUrl,
+        profileUrlSender: userData.profileUrl,
+        read: false,
+        messageCount: 1,
+        imageUrl: '',
+        file:'',
+        video:''
       };
 
       if (this.uploadedImage) {
@@ -187,17 +267,33 @@ export class ChattingComponent implements OnInit {
         this.onDeleteSelectedImage();
       }
 
+
       await addDoc(messagesRef, newMessage);
       console.log('Message added successfully');
 
       await this.updateMessageCount();
-
+      this.uploadedImage='',
       this.messageInput = '';
     } catch (error) {
       console.error('Error adding message:', error);
     }
   }
 
+
+
+  onshowEmoji() {
+    this.showEmoji = true;
+
+  }
+  onClickedOutside(_e: Event) {
+    this.showEmoji = false;
+  }
+
+  onSelectEmoji(data: any) {
+    this.showEmoji = false;
+    this.messageText = this.messageText + data.emoji.native;
+
+  }
 
   async uploadFile(file: File): Promise<string> {
     const storage = getStorage();
@@ -246,7 +342,7 @@ export class ChattingComponent implements OnInit {
 
 
   private isValidMessage(message: any): boolean {
-    return message && (message.text || message.imageUrl) && message.senderId && message.receiverId && message.createdAt;
+    return message && (message.text || message.file || message.imageUrl || message.video) && message.senderId && message.receiverId && message.createdAt;
   }
 
   gotoempty() {
@@ -327,7 +423,7 @@ export class ChattingComponent implements OnInit {
 
   displayImage(message:any) {
     this.dialog.open(ImagePreviewComponent, {
-      data:  { filePath: message.imageUrl },
+      data:   message ,
       width: '100%',
       height: '100dvh',
       hasBackdrop: true,
@@ -335,6 +431,15 @@ export class ChattingComponent implements OnInit {
     });
   }
 
+  displayFile(message: any) {
+    this.dialog.open(DocumentViewerComponent, {
+      data: message,
+      width: '100%',
+      height: '100dvh',
+      hasBackdrop: true,
+      disableClose: true
+    });
+  }
 }
 
 

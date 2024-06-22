@@ -116,6 +116,7 @@ async onSubmitted() {
           CVUrl: '',
           CVName: '',
           phone: '',
+          
           linkedIn: '',
           resume: {
             objective: 'To leverage my skills and experiences to contribute to a dynamic organization while growing professionally. I aim to apply my expertise in a challenging role with career advancement opportunities, driving success through innovation and teamwork.',
