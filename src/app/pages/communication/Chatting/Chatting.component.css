@@ -96,7 +96,7 @@
 }
 
 .send {
-  padding: 12px;
+  padding: 14px;
   background-color: var(--accent-color);
   color: white;
   border: 1px solid var(--accent-color);
@@ -117,5 +117,28 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+:host ::ng-deep {
+  .mdc-fab--mini {
+      width: 30px;
+      height: 30px;
+  }
+
+  .mat-mdc-progress-spinner {
+      width: 30px !important;
+  }
+
+  .send-icon {
+      font-size: 18px;
+  }
+
+  .mdc-line-ripple {
+      display: none;
+  }
+
+  .delete-icon {
+      font-size: 12px;
   }
 }

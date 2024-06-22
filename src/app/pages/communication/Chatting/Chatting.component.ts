@@ -1,15 +1,28 @@
-import { NgClass } from '@angular/common';
+import { CommonModule, NgClass } from '@angular/common';
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, limit, getDoc,   } from 'firebase/firestore';
+import { getFirestore, collection, addDoc, where, getDocs, orderBy, query, onSnapshot, doc, updateDoc, limit, getDoc,    } from 'firebase/firestore';
 import { EmptyComponent } from '../Empty/Empty.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
+import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-Chatting',
   templateUrl: './Chatting.component.html',
   styleUrls: ['./Chatting.component.css'],
   standalone: true,
-  imports:[NgClass,FormsModule,EmptyComponent]
+  imports:[NgClass,FormsModule,EmptyComponent
+    ,
+    MatButtonModule, MatInputModule, MatMenuModule, MatIconModule,
+    MatFormFieldModule, CommonModule, FormsModule, MatProgressSpinnerModule,
+  ]
 })
 export class ChattingComponent implements OnInit {
   @Input() selectedUser: any;
@@ -20,7 +33,7 @@ export class ChattingComponent implements OnInit {
   userid = localStorage.getItem('userId');
   messageInput: string;
 
-  constructor( ) {}
+  constructor(  private dialog: MatDialog ) {}
 
   async ngOnInit() {
     const targetElement = document.getElementById('chatting')
@@ -132,34 +145,50 @@ export class ChattingComponent implements OnInit {
       console.error('Error loading messages:', error);
     }
   }
-  async addMessage(messageText: string) {
+  async addMessage(messageText: File) {
     try {
+      if (!messageText ) {
+        console.error('Message text');
+        return;
+      }
+
       const db = getFirestore();
       const userDocRef = doc(db, 'Users', localStorage.getItem('docid'));
       const userDoc = await getDoc(userDocRef);
       const userData = userDoc.data();
-      console.log(userData)
+
+      if (!userData || !userData.profileUrl) {
+        console.error('User data or profile URL is missing');
+        return;
+      }
+
       const messagesRef = collection(db, 'Messages');
-      const newMessage = {
+      const newMessage: any = {
         senderId: this.userid,
         receiverId: this.selectedUser.uid,
-        text: messageText,
+        // text: messageText || null,
         createdAt: new Date().toLocaleString('en-US', {
           hour: '2-digit',
           minute: '2-digit',
           hour12: true
         }),
-        sendername:localStorage.getItem('Username'),
-        recivername:this.selectedUser.name,
+        sendername: localStorage.getItem('Username'),
+        recivername: this.selectedUser.name,
         profileUrlReceiver: this.selectedUser.profileUrl,
-        profileUrlSender:userDoc.data().profileUrl,
+        profileUrlSender: userData.profileUrl,
         read: false,
-        messageCount: 1
+        messageCount: 1,
+        imageUrl: ''
       };
+
+      if (this.uploadedImage) {
+        const imageUrl = await this.uploadFile(this.uploadedImage);
+        newMessage.imageUrl = imageUrl;
+        this.onDeleteSelectedImage();
+      }
 
       await addDoc(messagesRef, newMessage);
       console.log('Message added successfully');
-
 
       await this.updateMessageCount();
 
@@ -168,6 +197,16 @@ export class ChattingComponent implements OnInit {
       console.error('Error adding message:', error);
     }
   }
+
+
+  async uploadFile(file: File): Promise<string> {
+    const storage = getStorage();
+    const storageRef = ref(storage, `images/${file.name}`);
+    await uploadBytes(storageRef, file);
+    const downloadURL = await getDownloadURL(storageRef);
+    return downloadURL;
+  }
+
 
   private async updateMessageCount() {
     try {
@@ -205,8 +244,9 @@ export class ChattingComponent implements OnInit {
 
 
 
+
   private isValidMessage(message: any): boolean {
-    return message && message.text && message.senderId && message.receiverId && message.createdAt;
+    return message && (message.text || message.imageUrl) && message.senderId && message.receiverId && message.createdAt;
   }
 
   gotoempty() {
@@ -215,4 +255,87 @@ export class ChattingComponent implements OnInit {
 
 
 
+  mediaRecorder: any;
+  audioBlob: Blob | null = null;
+  showEmoji = false;
+  audioChunks: BlobPart[] = [];
+  recordingTime: string = '00:00';
+  isRecording = false;
+  isStopRecording = false;
+  uploadedImage: any;
+  uploadedFile: any;
+  uploadedVideo: any;
+  messageText = '';
+  imageMessageLink: string;
+  isMicrophoneAllowed: boolean = false;
+  userId: string;
+  fileName: string;
+  interval: any;
+
+
+
+  get imageExtensions() {
+    return ['.jpeg', '.png', '.svg', '.jpg'].join(', ');
+  }
+
+  get fileExtensions() {
+    return ['.pdf', '.word', '.excl'].join(', ');
+  }
+
+  get videoExtensions() {
+    return ['.mp4', '.mov', '.wmv', '.webm', '.avi', '.flv', '.mkv', '.mts'].join(', ');
+  }
+
+
+  async onImageUploaded(event: any) {
+    this.uploadedImage = event.target.files[0];
+    const reader = new FileReader();
+      reader.onload = (e) => {
+      this.imageMessageLink = e.target.result as string;
+    };
+    reader.readAsDataURL(this.uploadedImage);
+    this.onDeleteSelectedFile();
+  }
+
+  onVideoUploaded(event: any) {
+    this.uploadedVideo = event.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      this.imageMessageLink = e.target.result as string;
+    };
+    reader.readAsDataURL(this.uploadedVideo);
+    this.onDeleteSelectedFile();
+  }
+
+  onFileUploaded(event: any) {
+    this.uploadedFile = event.target.files[0];
+    this.fileName = this.uploadedFile.name;
+    this.onDeleteSelectedImage();
+  }
+
+  onDeleteSelectedImage() {
+    this.imageMessageLink = null;
+    this.uploadedImage = null;
+  }
+
+  onDeleteSelectedFile() {
+    this.uploadedFile = null;
+  }
+
+
+  storage = getStorage();
+
+  displayImage(message:any) {
+    this.dialog.open(ImagePreviewComponent, {
+      data:  { filePath: message.imageUrl },
+      width: '100%',
+      height: '100dvh',
+      hasBackdrop: true,
+      disableClose: true
+    });
+  }
+
 }
+
+
+
