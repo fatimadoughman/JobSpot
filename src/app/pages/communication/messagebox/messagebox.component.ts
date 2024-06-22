@@ -175,7 +175,9 @@ export class MessageboxComponent implements OnInit {
   }
 
   filterMessages() {
-    this.filteredMessages = this.messages.filter(message => message.name.toLowerCase().includes(this.messageSearchTerm.toLowerCase()) || message.text.toLowerCase().includes(this.messageSearchTerm.toLowerCase()));
+    this.filteredMessages = this.messages.filter(message => message.sendername.toLowerCase().includes(this.messageSearchTerm.toLowerCase()) || message.text.toLowerCase().includes(this.messageSearchTerm.toLowerCase())
+    // message.receivername.toLowerCase().includes(this.messageSearchTerm.toLowerCase())
+  );
   }
   gotochat(){
 this.empty
