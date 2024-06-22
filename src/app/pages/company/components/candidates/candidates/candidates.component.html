@@ -8,7 +8,7 @@
       <!-- <div class="w-[78%] flex justify-between pt-5">
         <p-dropdown [options]="jobTitles" (onChange)="onJobTitleChange($event)" optionLabel="name" placeholder="Select a job title"></p-dropdown>
       </div> -->
-      <p-table class="w-[80%]" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
+      <p-table class="w-[80%] pt-16" [paginator]="tableData?.length > 0" [rows]="pageSize" [lazy]="false" [totalRecords]="totalCount" [value]="tableData" dataKey="id">
         <ng-template pTemplate="header">
           <tr>
             @for ( column of tableColumns; track column.key;) {

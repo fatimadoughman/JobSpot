@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { FormBuilder, FormGroup, FormControl } from '@angular/forms';
 import { EmployerProfile } from '../models/employer-profile.model';
-import { doc, getDoc, getFirestore } from 'firebase/firestore';
-import { getDownloadURL, getStorage, ref } from 'firebase/storage';
+import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
+import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EmployerProfileFormGroupService {
-
+  storage = getStorage()
   constructor(public fb: FormBuilder) { }
 
     getFormGroup(): FormGroup {
@@ -72,4 +72,22 @@ export class EmployerProfileFormGroupService {
             return null;
           }
       }
+
+      async addLogoToPostingJobCollection(uploadedProfile: File): Promise<string> {
+        const db = getFirestore();
+        const docId = localStorage.getItem('docid');
+        if (!docId) {
+            throw new Error('Users ID not found in localStorage');
+        }
+        const storageRefprofile = ref(this.storage, `images/${uploadedProfile.name}`);
+        await uploadBytes(storageRefprofile, uploadedProfile);
+        const profileUrl = await getDownloadURL(storageRefprofile);
+        const postingJobDocRef = doc(db, 'Users', docId);
+        const jobData = {
+            profileUrl: profileUrl,
+            updatedAt: new Date(),
+        };
+        await setDoc(postingJobDocRef, jobData, { merge: true });
+        return profileUrl;
+    }
 }

@@ -13,8 +13,8 @@ import { Observable } from 'rxjs';
 import { SpinnerService } from '@root/shared/services/spinner.service';
 import {  doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
-import { MatDialog } from '@angular/material/dialog';
-import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
+// import { MatDialog } from '@angular/material/dialog';
+// import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 
 @Component({
   selector: 'app-candidates',
@@ -71,7 +71,7 @@ export class CandidatesComponent implements OnInit {
     private postedJobService: PostedJobsFormGroupService,
     private spinnerService: SpinnerService,
     private fb:FormBuilder,
-    private dialog: MatDialog,
+    // private dialog: MatDialog,
 
   ) { }
 
@@ -118,7 +118,7 @@ export class CandidatesComponent implements OnInit {
 
     if (userDocSnap.exists()) {
       const userData = userDocSnap.data();
-      const logoRefPath = userData.question?.profileUrl;
+      const logoRefPath = userData?.profileUrl;
 
       if (logoRefPath) {
         const logoRef = ref(storage, logoRefPath);
@@ -243,12 +243,13 @@ export class CandidatesComponent implements OnInit {
   }
 
   displayFile(CVUrl: string) {
-    this.dialog.open(DocumentViewerComponent, {
-      data: CVUrl,
-      width: '100%',
-      height: '100dvh',
-      hasBackdrop: true,
-      disableClose: true
-    });
+    window.open(CVUrl, '_blank');
+    // this.dialog.open(DocumentViewerComponent, {
+    //   data: CVUrl,
+    //   width: '100%',
+    //   height: '100dvh',
+    //   hasBackdrop: true,
+    //   disableClose: true
+    // });
   }
 }

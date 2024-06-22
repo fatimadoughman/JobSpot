@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
+// import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 import { ApplicationRoutes } from '@root/shared/models/enums/application-routes.enum';
 import { ResumeFormGroupService } from './form-group/resume-form-group.service';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -80,13 +80,15 @@ export class ResumeComponent implements OnInit {
   }
 
   displayFile() {
-    this.dialog.open(DocumentViewerComponent, {
-      data: this.resume?.CVUrl,
-      width: '100%',
-      height: '100dvh',
-      hasBackdrop: true,
-      disableClose: true
-    });
+    window.open(this.resume?.CVUrl, '_blank');
+
+    // this.dialog.open(DocumentViewerComponent, {
+    //   data: this.resume?.CVUrl,
+    //   width: '100%',
+    //   height: '100dvh',
+    //   hasBackdrop: true,
+    //   disableClose: true
+    // });
   }
 
   onDeleteSelectedImage() {
