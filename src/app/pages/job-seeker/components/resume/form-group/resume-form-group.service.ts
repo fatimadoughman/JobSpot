@@ -43,10 +43,28 @@ async addLogoToPostingJobCollection(uploadedResume: File): Promise<string> {
   const postingJobDocRef = doc(db, 'Users', docId);
   const jobData = {
       CVUrl: CVUrl,
+      CVName: uploadedResume.name,
       updatedAt: new Date(),
   };
   await setDoc(postingJobDocRef, jobData, { merge: true });
   return CVUrl;
+}
+
+async getUserDataFromFirestore(collection: string, docId: string) {
+  try {
+    const db = getFirestore();
+    const docRef = doc(db, collection, docId);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return docSnap.data();
+    } else {
+      console.error(`No document found with ID: ${docId}`);
+      return null;
+    }
+  } catch (error) {
+    console.error('Error retrieving user data from Firestore:', error);
+    return null;
+  }
 }
 async getUserDataFromFirestoree(collection: string, docId: string) {
   try {

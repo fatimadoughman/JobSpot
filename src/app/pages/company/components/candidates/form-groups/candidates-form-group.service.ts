@@ -18,6 +18,7 @@ export class CandidatesFormGroupService {
       prevjob: new FormControl(item.prevjob || null),
       interested: new FormControl(item.interested || null),
       phonenb: new FormControl(item.phonenb || null),
+      CVUrl: new FormControl(item.CVUrl || null),
     });
   }
 
@@ -30,6 +31,7 @@ export class CandidatesFormGroupService {
       prevjob: fg.controls.prevjob.value,
       interested: fg.controls.interested.value,
       phonenb: fg.controls.phonenb.value,
+      CVUrl: fg.controls.CVUrl.value,
     };
   }
 
@@ -43,6 +45,7 @@ export class CandidatesFormGroupService {
       prevjob: [candidate.prevjob || null],
       interested: [candidate.interested || null],
       phonenb: [candidate.phonenb || null],
+      CVUrl: [candidate.CVUrl || null],
     });
 
     return formGroup as FormGroup;

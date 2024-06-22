@@ -114,6 +114,7 @@ async onSubmitted() {
           password: this.fg.get('password').value,
           profileUrl: '',
           CVUrl: '',
+          CVName: '',
           phone: '',
           linkedIn: '',
           resume: {

@@ -40,9 +40,20 @@ export class ResumeComponent implements OnInit {
 
   ngOnInit(): void {
     this.fg = this.resumeformgroupservice.getFormGroup();
+  }
+  
+  ngAfterViewInit() {
     const userId = localStorage.getItem('docid');
-   this.resume= this.resumeformgroupservice.getUserDataFromFirestoree('Users', userId)
-   console.log(this.resume.CVUrl)
+    if (userId) {
+      this.resumeformgroupservice.getUserDataFromFirestore('Users', userId).then((data) => {
+        this.resume = data;
+      }).catch((error) => {
+        console.error(error);
+      });
+    }
+   console.log(this.resume?.CVUrl)
+   console.log('file name:'+this.resume?.CVName)
+
   }
 
   getFormControl(key: string): FormControl {
@@ -54,7 +65,6 @@ export class ResumeComponent implements OnInit {
     this.uploadedFile = event.target.files[0];
     this.fileUrl = URL.createObjectURL(this.uploadedFile);
     this.fileName = this.uploadedFile.name;
-    this.onDeleteSelectedImage();
     try {
       this.fileUrl = await this.resumeformgroupservice.addLogoToPostingJobCollection(this.uploadedFile);
       console.log(this.fileUrl)
@@ -71,7 +81,7 @@ export class ResumeComponent implements OnInit {
 
   displayFile() {
     this.dialog.open(DocumentViewerComponent, {
-      data: this.fileUrl,
+      data: this.resume?.CVUrl,
       width: '100%',
       height: '100dvh',
       hasBackdrop: true,
@@ -92,7 +102,8 @@ export class ResumeComponent implements OnInit {
     const messageRef = doc(db, 'Users', userId);
 
     await updateDoc(messageRef, {
-     CVUrl: ""
+     CVUrl: "",
+     CVName: ''
     });
   }
 
