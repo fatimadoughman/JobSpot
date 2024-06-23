@@ -39,6 +39,7 @@ export class PostedJobsComponent implements OnInit {
     { displayName: 'Job Title', key: 'jobtitle' },
     { displayName: 'Job Type', key: 'jobType' },
     { displayName: 'Candidates', key: 'applyJobCount' },
+    { displayName: 'Schedule', key: 'schedule' },
     { displayName: 'Expiry Date', key: 'periodofexp' },
   ];
   tableData: PostedJobs[] = [];

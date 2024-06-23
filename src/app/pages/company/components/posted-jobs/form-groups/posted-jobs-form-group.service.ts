@@ -143,7 +143,7 @@ export class PostedJobsFormGroupService {
               resp1: data.include?.resp1,
               resp2: data.include?.resp2,
               periodofexp: PeriodOfExp,
-              schedule: data.schedule,
+              schedule: data.schedule.name,
               jobType: jobType,
 
             };

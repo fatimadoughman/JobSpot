@@ -65,9 +65,9 @@
              @if(message.sendername==username){
               <span class="text-lg font-semibold flex w-56 ">{{ message?.recivername }}</span>}
               @else if(message.recivername==username) {<span class="text-lg font-semibold flex w-56 ">{{ message?.sendername }}</span>}
-              <div class="flex flex-col"><span class="text-xs text-neutral-700 mt-2  ">{{ message.createdAt }}</span>
+              <div class="flex flex-col items-end gap-1"><span class="text-xs text-neutral-700 mt-2  ">{{ message.createdAt }}</span>
               @if (message.messageCount>0 && message.read==false && message.senderId!==userid) {
-               <span class=" border not  text-white rounded-full w-5 h-5 flex justify-center ">
+               <span class=" border not  text-white rounded-full w-5 h-5 flex justify-center text-xxs items-center">
                   {{message.messageCount}}
                  </span>}
                </div>

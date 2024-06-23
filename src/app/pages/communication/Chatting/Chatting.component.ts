@@ -12,18 +12,15 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
 import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
 import { MatDialog } from '@angular/material/dialog';
-import { PickerComponent } from '@ctrl/ngx-emoji-mart'
 import { SpinnerService } from '@root/shared/services/spinner.service';
 import { Observable } from 'rxjs';
-
-
 
 @Component({
   selector: 'app-Chatting',
   templateUrl: './Chatting.component.html',
   styleUrls: ['./Chatting.component.css'],
   standalone: true,
-  imports:[NgClass,FormsModule,EmptyComponent,PickerComponent,
+  imports:[NgClass,FormsModule,EmptyComponent,
     MatButtonModule, MatInputModule, MatMenuModule, MatIconModule,
     MatFormFieldModule, CommonModule, FormsModule, MatProgressSpinnerModule,
   ]
@@ -43,25 +40,29 @@ export class ChattingComponent implements OnInit {
    ) {}
 
   async ngOnInit() {
-    const targetElement = document.getElementById('chatting')
-      if (targetElement) {
-        targetElement.scrollIntoView({ block: "start" });
-      }
+    const targetElement = document.getElementById('msgs');
+    if (targetElement) {
+      targetElement.scrollTop = targetElement.scrollHeight;
+    }
     if (this.selectedUser) {
       this.loadMessages();
       this.subscribeToMessages();
 
     }
-
-
+  }
+  ngAfterViewChecked() {
+    const targetElement = document.getElementById('msgs');
+    if (targetElement) {
+      targetElement.scrollTop = targetElement.scrollHeight;
+    }
   }
 
 
   ngOnChanges(changes: SimpleChanges) {
-    const targetElement = document.getElementById('chatting')
-      if (targetElement) {
-        targetElement.scrollIntoView({ block: "end" });
-      }
+    const targetElement = document.getElementById('msgs');
+    if (targetElement) {
+      targetElement.scrollTop = targetElement.scrollHeight;
+    }
     if (changes.selectedUser && changes.selectedUser.currentValue) {
       this.loadMessages();
       if (this.unsubscribe) {
@@ -223,8 +224,8 @@ export class ChattingComponent implements OnInit {
       this.uploadedFile='',
       this.uploadedVideo=''
       this.messageInput = '';
-    //   this.spinnerService.stopMediaSpinner();
-    // this.isMediaSpinning$ = this.spinnerService.getMediaSpinner();
+      this.spinnerService.stopMediaSpinner();
+    this.isMediaSpinning$ = this.spinnerService.getMediaSpinner();
     } catch (error) {
       console.error('Error adding message:', error);
     }
@@ -290,20 +291,7 @@ export class ChattingComponent implements OnInit {
   }
 
 
-  showEmoji: boolean = false;
   messageText: string = '';
-
-  onshowEmoji() {
-    this.showEmoji = !this.showEmoji;
-  }
-
-  onClickedOutside(_e: Event) {
-    this.showEmoji = false;
-  }
-
-  onSelectEmoji(data: any) {
-    this.messageText = this.messageText + data.emoji.native;
-  }
 
   async uploadFile(file: File): Promise<string> {
     const storage = getStorage();

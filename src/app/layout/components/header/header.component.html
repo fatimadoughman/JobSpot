@@ -31,7 +31,7 @@
             <div class="flex justify-end items-center h-full gap-5 pr-4">
               <button mat-button><span class="material-icons menu-icons chat" (click)="gotomessages()">chat</span>
                 @if (totalUnreadMessageCount>0) {
-                  <span class="notification-badgee bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center absolute top-0 right-0">
+                  <span class="notification-badgee bg-red-500 text-white rounded-full w-4 h-4 text-xxs flex items-center justify-center absolute">
                     {{totalUnreadMessageCount}}
                   </span>}
 
@@ -40,7 +40,7 @@
                 <button mat-button [matMenuTriggerFor]="noti" class="relative" (click)="resetUnreadCount()">
                   <span class="material-icons menu-icons">notifications</span>
                   @if (unreadCount > 0) {
-                    <span class="notification-badge bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center absolute top-0 right-0">
+                    <span class="notification-badge bg-red-500 text-white rounded-full w-4 h-4 text-xxs flex items-center justify-center absolute">
                       {{ unreadCount }}
                     </span>
                   }

@@ -8,10 +8,10 @@
       </button>
     </div>
 
-    <div  class="messages-chat" >
+    <div id="msgs" class="messages-chat" >
       @for ( message of messages;track message; let i = $index) {
      @if(message.senderId === userid) {
-      <div id="chatting" class="message sent justify-end flex m-3" >
+      <div  class="message sent justify-end flex m-3" >
         @if (message.imageUrl|| message.text) {
       <div class="message-content flex py-1.5 px-2 gap-4 items-start">
         @if (message.text) {
@@ -90,29 +90,29 @@
 
     <div class="w-full">
       <div class="footer-chat w-full flex items-center relative ">
-        @if (this.uploadedFile) {<input [ngClass]="{'hidden': isMediaSpinning$|async}"
+        @if (this.uploadedFile) {<input
         #in
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
         placeholder="Type your message here"
-        [(ngModel)]="messageInput"
+        
         (keydown.enter)="addMessageimage(this.uploadedFile)"
       />}@else if(this.uploadedImage) {
-        <input  [ngClass]="{'hidden': isMediaSpinning$|async}"
+        <input 
         #in
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
         placeholder="Type your message here"
-        [(ngModel)]="this.uploadedImage"
+        
         (keydown.enter)="addMessageimage(this.uploadedImage)"
       />
       }@else if(this.uploadedVideo){
-          <input  [ngClass]="{'hidden': isMediaSpinning$|async}"
+          <input 
           #in
           class="write-message flex-1 p-2 border rounded-l-lg outline-none"
           width="100%"
           placeholder="Type your message here"
-          [(ngModel)]="this.uploadedVideo"
+          
           (keydown.enter)="addMessageimage(this.uploadedVideo)"
         />
 
@@ -122,15 +122,15 @@
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
         placeholder="Type your message here"
-        [ngModel]="showEmoji ? messageText : messageInput"
-        (ngModelChange)="showEmoji ? messageText = $event : messageInput = $event"
-        (keydown.enter)="showEmoji ? addMessagetext(messageInput) : addMessagetext(messageInput)"
+        [ngModel]=" messageInput"
+        (ngModelChange)=" messageInput = $event"
+        (keydown.enter)=" addMessagetext(messageInput)"
       />
 
       }
-          @if(imageMessageLink)
+          @if(imageMessageLink && !(isMediaSpinning$|async))
           { @if(uploadedImage){
-            <div class="relative mr-16">
+            <div class="relative mr-10">
                 <img class="w-[40px] h-[40px] mr-2 rounded-md" [src]="imageMessageLink" />
                 <button class="absolute flex justify-center items-center top-0 right-0 bg-[#ffffff] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
                     <span class="material-icons delete-icon">
@@ -139,7 +139,7 @@
                 </button>
             </div>
             } @if(uploadedVideo){
-            <div class="relative mr-16">
+            <div class="relative mr-10">
                 <video class="w-[40px] h-[40px] mr-2 rounded-md" [src]="imageMessageLink"></video>
                 <button class="absolute flex justify-center items-center top-0 right-0 bg-[#ffffff] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
                     <span class="material-icons delete-icon">
@@ -147,8 +147,8 @@
                     </span>
                 </button>
             </div>
-            } } @if(uploadedFile){
-            <div class="relative flex items-center px-2 py-1 border rounded-lg border-neutral-700 mr-16">
+            } } @if(uploadedFile  && !(isMediaSpinning$|async)){
+            <div class="relative flex items-center px-2 py-1 border rounded-lg border-neutral-700 mr-10">
                 <span class="material-icons">
                     description
                 </span>
@@ -159,13 +159,17 @@
                     </span>
                 </button>
             </div>}
-
-        <div class="attach-file-button-wrapper flex items-center absolute right-12 top-1/2 transform -translate-y-1/2">
+          <div class="attach-file-button-wrapper flex items-center absolute right-14 top-1/2 transform -translate-y-1/2">
+          @if((isMediaSpinning$|async)){
+            <div class="spinner">
+                <mat-spinner color="accent"></mat-spinner>
+            </div>
+          }    
           <button
             class="flex items-center justify-center attach-file-button bg-transparent border-none cursor-pointer"
             [matMenuTriggerFor]="menu"
             id="in">
-            <span class="material-icons cursor-pointer text-neutral-700 transform rotate-45 mr-2">
+            <span class="material-icons cursor-pointer text-neutral-700 mr-2 transform rotate-45">
               attach_file
             </span>
           </button>
@@ -229,19 +233,6 @@
             <input (change)="onFileUploaded($event)" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
         </div>
 
-        @if(showEmoji){
-        <div  class="emoji-picker" >
-          <emoji-mart (emojiSelect)="onSelectEmoji($event)" ></emoji-mart>
-        </div>}
-        <button class="emoji-button mr-3" (click)="onshowEmoji()" >
-          <span class="material-icons text-neutral-700">sentiment_satisfied_alt</span>
-        </button>
-        @if((isMediaSpinning$|async)){
-          <div class="spinner">
-              <mat-spinner color="accent"></mat-spinner>
-          </div>
-        }
-
 
 
 
@@ -255,7 +246,7 @@
   <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessageimage(this.uploadedImage)"></i>
 }
 @else  {
-  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessagetext(showEmoji ? messageText : messageInput)"></i>
+  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessagetext( messageInput)"></i>
 }
 
 

@@ -233,7 +233,7 @@
 }
 .scrollable-contentt::-webkit-scrollbar {
   display: none;
-} */
+}
 
  .scrollable-contentt {
   scrollbar-width: none;
