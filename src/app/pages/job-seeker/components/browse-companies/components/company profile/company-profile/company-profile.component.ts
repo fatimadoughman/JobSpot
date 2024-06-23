@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { PerksBenefitsComponent } from '../perks-benefits/perks-benefits.component';
 import { OpenJobsComponent } from '../open- jobs/components/open-jobs/open-jobs.component';
 import { ActivatedRoute, ParamMap } from '@angular/router';
@@ -10,7 +9,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
   templateUrl: './company-profile.component.html',
   styleUrls: ['./company-profile.component.scss'],
   standalone:true,
-  imports:[MatIconModule,OpenJobsComponent,FooterComponent,PerksBenefitsComponent]
+  imports:[MatIconModule,OpenJobsComponent,PerksBenefitsComponent]
 })
 export class CompanyProfileComponent implements OnInit {
   jobDescription: any;

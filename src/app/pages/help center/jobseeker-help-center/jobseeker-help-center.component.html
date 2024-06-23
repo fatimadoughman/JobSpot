@@ -1,0 +1,17 @@
+<div class="h-full w-full flex flex-col justify-start items-center">
+  <img src="assets/images/svg-icons/colorkit4.png" class="relative"/>
+  <p class="text-4xl text-white absolute top-[80px] font-serif">Unlock Your Dream Job with JobSpot Help Center!</p>
+  <div class="w-[90%] pt-3 parent">
+    @for (box of boxes; track $index) {
+      <div class="box flex flex-col gap-4 p-5 rounded-xl">
+        <div class="flex flex-row gap-6 items-center">
+          <div class="w-10 h-10 rounded-full bg-[#f0f0ff] flex items-center justify-center">
+            <span class="material-icons text-accent">{{box.icon}}</span>
+          </div>
+          <span class="font-semibold tracking-wider text-base">{{box.title}}</span>
+        </div>
+        <p class="text-sm text-neutral-700 text-justify">{{box.desc}}</p>
+      </div>
+    }
+  </div>
+</div>
