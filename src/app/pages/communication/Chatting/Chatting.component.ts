@@ -13,6 +13,8 @@ import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
 import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
 import { MatDialog } from '@angular/material/dialog';
 import { PickerComponent } from '@ctrl/ngx-emoji-mart'
+import { SpinnerService } from '@root/shared/services/spinner.service';
+import { Observable } from 'rxjs';
 
 
 
@@ -34,8 +36,11 @@ export class ChattingComponent implements OnInit {
   private unsubscribe: any;
   userid = localStorage.getItem('userId');
   messageInput: string;
+  isMediaSpinning$: Observable<boolean>;
 
-  constructor(  private dialog: MatDialog ) {}
+  constructor(  private dialog: MatDialog,
+    private spinnerService: SpinnerService,
+   ) {}
 
   async ngOnInit() {
     const targetElement = document.getElementById('chatting')
@@ -158,7 +163,8 @@ export class ChattingComponent implements OnInit {
         console.error('Message text');
         return;
       }
-
+      this.spinnerService.startMediaSpinner();
+    this.isMediaSpinning$ = this.spinnerService.getMediaSpinner();
       const db = getFirestore();
       const userDocRef = doc(db, 'Users', localStorage.getItem('docid'));
       const userDoc = await getDoc(userDocRef);
@@ -217,6 +223,8 @@ export class ChattingComponent implements OnInit {
       this.uploadedFile='',
       this.uploadedVideo=''
       this.messageInput = '';
+    //   this.spinnerService.stopMediaSpinner();
+    // this.isMediaSpinning$ = this.spinnerService.getMediaSpinner();
     } catch (error) {
       console.error('Error adding message:', error);
     }
