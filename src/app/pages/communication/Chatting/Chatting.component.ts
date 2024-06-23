@@ -12,8 +12,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ref, uploadBytes, getDownloadURL, getStorage } from 'firebase/storage';
 import { ImagePreviewComponent } from '@root/shared/components/image-preview/image-preview.component';
 import { MatDialog } from '@angular/material/dialog';
-import { DocumentViewerComponent } from '@root/shared/components/document-viewer/document-viewer.component';
 import { PickerComponent } from '@ctrl/ngx-emoji-mart'
+
 
 
 @Component({
@@ -50,6 +50,7 @@ export class ChattingComponent implements OnInit {
 
 
   }
+
 
   ngOnChanges(changes: SimpleChanges) {
     const targetElement = document.getElementById('chatting')
@@ -223,7 +224,7 @@ export class ChattingComponent implements OnInit {
 
 
 
-  async addMessagetext(messageText: string) {
+  async addMessagetext(messageText: any) {
     try {
       if (!messageText ) {
         console.error('Message text');
@@ -274,25 +275,26 @@ export class ChattingComponent implements OnInit {
       await this.updateMessageCount();
       this.uploadedImage='',
       this.messageInput = '';
+      this.messageText=''
     } catch (error) {
       console.error('Error adding message:', error);
     }
   }
 
 
+  showEmoji: boolean = false;
+  messageText: string = '';
 
   onshowEmoji() {
-    this.showEmoji = true;
-
+    this.showEmoji = !this.showEmoji;
   }
+
   onClickedOutside(_e: Event) {
     this.showEmoji = false;
   }
 
   onSelectEmoji(data: any) {
-    this.showEmoji = false;
     this.messageText = this.messageText + data.emoji.native;
-
   }
 
   async uploadFile(file: File): Promise<string> {
@@ -353,7 +355,7 @@ export class ChattingComponent implements OnInit {
 
   mediaRecorder: any;
   audioBlob: Blob | null = null;
-  showEmoji = false;
+
   audioChunks: BlobPart[] = [];
   recordingTime: string = '00:00';
   isRecording = false;
@@ -361,7 +363,7 @@ export class ChattingComponent implements OnInit {
   uploadedImage: any;
   uploadedFile: any;
   uploadedVideo: any;
-  messageText = '';
+
   imageMessageLink: string;
   isMicrophoneAllowed: boolean = false;
   userId: string;
@@ -432,14 +434,18 @@ export class ChattingComponent implements OnInit {
   }
 
   displayFile(message: any) {
-    this.dialog.open(DocumentViewerComponent, {
-      data: message,
-      width: '100%',
-      height: '100dvh',
-      hasBackdrop: true,
-      disableClose: true
-    });
+    // this.dialog.open(DocumentViewerComponent, {
+    //   data: message,
+    //   width: '100%',
+    //   height: '100dvh',
+    //   hasBackdrop: true,
+    //   disableClose: true
+    // });
+    window.open(message, '_blank');
   }
+
+
+  
 }
 
 

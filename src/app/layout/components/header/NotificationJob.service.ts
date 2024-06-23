@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { getFirestore, collection, query, where, doc, updateDoc, getDocs, Firestore, onSnapshot } from 'firebase/firestore';
+import { getFirestore, collection, query, where, doc, updateDoc, getDocs, Firestore, onSnapshot, orderBy } from 'firebase/firestore';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
@@ -18,6 +18,7 @@ export class NotificationjobService {
     if (userId) {
       this.setupNotificationListener(userId);
     }
+    this.loadAllConversations();
   }
 
   private setupNotificationListener(userId: string) {
@@ -76,4 +77,53 @@ export class NotificationjobService {
       return [];
     }
   }
+  private conversationsSubject = new BehaviorSubject<any[]>([]);
+  conversations$ = this.conversationsSubject.asObservable();
+
+  private messagesSubject = new BehaviorSubject<any[]>([]);
+  messages$ = this.messagesSubject.asObservable();
+
+
+
+  async loadAllConversations() {
+    const db = getFirestore();
+    const userid = localStorage.getItem('userId');
+    const messagesRef = collection(db, 'Messages');
+    const q = query(messagesRef, where('receiverId', '==', userid));
+    const querySnapshot = await getDocs(q);
+
+    const conversations = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        ...data
+      };
+    });
+
+    this.conversationsSubject.next(conversations);
+  }
+
+  async loadMessagesForChat(contactId: string) {
+    const db = getFirestore();
+    const userid = localStorage.getItem('userId');
+    const messagesRef = collection(db, 'Messages');
+    const q = query(
+      messagesRef,
+      where('senderId', 'in', [userid, contactId]),
+      where('receiverId', 'in', [userid, contactId]),
+      orderBy('createdAt', 'asc')
+    );
+    const querySnapshot = await getDocs(q);
+
+    const messages = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        ...data
+      };
+    });
+
+    this.messagesSubject.next(messages);
+  }
+
 }

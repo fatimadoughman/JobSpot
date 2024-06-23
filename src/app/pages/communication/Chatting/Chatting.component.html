@@ -49,11 +49,11 @@
 
 
       }
-       @else if (message.reciverId === userid) {
+       @else if (message.receiverId === userid) {
       <div id="chatting" class="message received flex m-3 items-center">
       <img [src]="selectedUser.profileUrl" alt="" class="w-6 h-6 m-1 rounded-full ">
       <div class="message-content flex py-1.5 px-2 gap-4 items-start justify-start">
-        @if (message.text && message.imageUrl) {<p  class="text">{{ message.text }}</p>}
+        @if (message.text ) {<p  class="text">{{ message.text }}</p>}
         @if (message.imageUrl ){
           <div  class="relative">
             <img [src]="message.imageUrl" class="w-[200px] h-[200px] object-contain bg-[#e5e7e9]" />
@@ -119,9 +119,11 @@
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
         placeholder="Type your message here"
-        [(ngModel)]="messageInput"
-        (keydown.enter)="addMessagetext(messageInput)"
+        [ngModel]="showEmoji ? messageText : messageInput"
+        (ngModelChange)="showEmoji ? messageText = $event : messageInput = $event"
+        (keydown.enter)="showEmoji ? addMessagetext(messageInput) : addMessagetext(messageInput)"
       />
+
       }
         <div class="attach-file-button-wrapper flex items-center absolute right-12 top-1/2 transform -translate-y-1/2">
           <button
@@ -223,14 +225,19 @@
             <input (change)="onFileUploaded($event)" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
         </div>
 
-
         @if(showEmoji){
-          <emoji-mart  class="absolute bottom-20 right-20 z-50" (emojiClick)="onSelectEmoji($event)" [style]="{ position: 'absolute', bottom: '20px', right: '20px' }" [darkMode]="false"></emoji-mart>}
-          <button class="flex" (click)="onshowEmoji()" (clickOutside)="onClickedOutside($event)">
-              <span class="material-icons text-neutral-700 mr-2">
-                  sentiment_satisfied_alt
-              </span>
-          </button></div>
+        <div  class="emoji-picker" >
+          <emoji-mart (emojiSelect)="onSelectEmoji($event)" ></emoji-mart>
+        </div>}
+        <button class="emoji-button" (click)="onshowEmoji()" >
+          <span class="material-icons text-neutral-700 mr-2">sentiment_satisfied_alt</span>
+        </button>
+
+
+
+
+
+        </div>
 @if (this.uploadedFile) {
         <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessageimage(this.uploadedFile)"></i>}
 @else if(this.uploadedVideo) {
@@ -240,7 +247,7 @@
   <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessageimage(this.uploadedImage)"></i>
 }
 @else  {
-  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessagetext(messageInput)"></i>
+  <i class="fas fa-paper-plane send p-3 bg-blue-500 text-white rounded-r-lg cursor-pointer" (click)="addMessagetext(showEmoji ? messageText : messageInput)"></i>
 }
 
 
