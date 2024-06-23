@@ -1,6 +1,5 @@
  @if (selectedUser) {
   <div class="w-full h-full chat" #chatting>
-
     <div class="header-chat flex">
       <img [src]="selectedUser.profileUrl" alt="" class="w-12 h-13 m-5 rounded-full">
       <p class="name">{{ selectedUser.name }}</p>
@@ -32,9 +31,11 @@
      <span class="material-icons">
          description
      </span>
-     <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{ message. FileName }}</div>
+     <div class="text-nowrap overflow-hidden text-ellipsis w-[90%] mr-2">{{ message. FileName }}</div>
      <button (click)="displayFile(message.file)">
-         <mat-icon class="preview-icon">fullscreen</mat-icon>
+      <span class="material-symbols-outlined">
+        tab_move
+        </span>
      </button>
      <p class="time pt-2 text-neutral-700  w-full">{{ message.createdAt }}</p>
 </div>}
@@ -50,32 +51,34 @@
 
       }
        @else if (message.receiverId === userid) {
-      <div id="chatting" class="message received flex m-3 items-center">
-      <img [src]="selectedUser.profileUrl" alt="" class="w-6 h-6 m-1 rounded-full ">
-      <div class="message-content flex py-1.5 px-2 gap-4 items-start justify-start">
-        @if (message.text ) {<p  class="text">{{ message.text }}</p>}
-        @if (message.imageUrl ){
-          <div  class="relative">
-            <img [src]="message.imageUrl" class="w-[200px] h-[200px] object-contain bg-[#e5e7e9]" />
-            <button class="absolute top-1 right-1 h-8 w-8 z-50 bg-neutral-800 text-neutral-400 rounded-full flex items-center justify-center p-1" (click)="displayImage(message.imageUrl)">
-              <mat-icon class="preview-icon">fullscreen</mat-icon>
-            </button>
-          </div>}
-        <p class="time pt-2">{{ message.createdAt }}</p>
-      </div>
-      @if (message.file) {
+        <div id="chatting" class="message received justify-end flex m-3" >
+          @if (message.imageUrl|| message.text) {
+        <div class="message-content flex py-1.5 px-2 gap-4 items-start">
+          @if (message.text) {
+           <p  class="text">{{ message.text }}</p>
+           <p class="time pt-2">{{ message.createdAt }}</p>}
+          @if (message.imageUrl){
+      <div  class="relative">
+        <img [src]="message.imageUrl" class="w-[200px] h-[200px] object-contain bg-[#e5e7e9]" />
+        <button class="absolute top-1 right-1 h-8 w-8 z-50 bg-neutral-800 text-neutral-400 rounded-full flex items-center justify-center p-1" (click)="displayImage(message.imageUrl)">
+          <mat-icon class="preview-icon">fullscreen</mat-icon>
+        </button><p class="time pt-2 text-neutral-700">{{ message.createdAt }}</p>
+      </div>}</div>}
+
+  @if (message.file) {
         <div class="flex w-[200px] justify-start items-center text-white text-sm rounded-lg p-2 "
-        [ngClass]="{'bg-[#AFBBC6] justify-end': message.isAdminMessage,'bg-accent justify-start':!message.isAdminMessage}">
+        [ngClass]="{'bg-[#AFBBC6] justify-end': message.isAdminMessage,' message-content justify-start':!message.isAdminMessage}">
        <span class="material-icons">
            description
        </span>
-       <div class="text-nowrap overflow-hidden text-ellipsis w-[80%]">{{ message. FileName }}</div>
+       <div class="text-nowrap overflow-hidden text-ellipsis w-[90%] mr-2">{{ message. FileName }}</div>
        <button (click)="displayFile(message.file)">
-           <mat-icon class="preview-icon">fullscreen</mat-icon>
+        <span class="material-symbols-outlined">
+          tab_move
+          </span>
        </button>
        <p class="time pt-2 text-neutral-700  w-full">{{ message.createdAt }}</p>
   </div>}
-
 
   @if (message.video) {
     <video controls autoplay [src]="message.video" class="w-[200px] h-[200px]"></video>
@@ -125,6 +128,38 @@
       />
 
       }
+          @if(imageMessageLink)
+          { @if(uploadedImage){
+            <div class="relative mr-16">
+                <img class="w-[40px] h-[40px] mr-2 rounded-md" [src]="imageMessageLink" />
+                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#ffffff] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
+                    <span class="material-icons delete-icon">
+                        close
+                    </span>
+                </button>
+            </div>
+            } @if(uploadedVideo){
+            <div class="relative mr-16">
+                <video class="w-[40px] h-[40px] mr-2 rounded-md" [src]="imageMessageLink"></video>
+                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#ffffff] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
+                    <span class="material-icons delete-icon">
+                        close
+                    </span>
+                </button>
+            </div>
+            } } @if(uploadedFile){
+            <div class="relative flex items-center px-2 py-1 border rounded-lg border-neutral-700 mr-16">
+                <span class="material-icons">
+                    description
+                </span>
+                <h2 class="text-xxs">{{ uploadedFile.name }}</h2>
+                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#ffffff] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
+                    <span class="material-icons delete-icon">
+                        close
+                    </span>
+                </button>
+            </div>}
+
         <div class="attach-file-button-wrapper flex items-center absolute right-12 top-1/2 transform -translate-y-1/2">
           <button
             class="flex items-center justify-center attach-file-button bg-transparent border-none cursor-pointer"
@@ -182,37 +217,6 @@
 
 
 
-          @if(imageMessageLink)
-          { @if(uploadedImage){
-            <div class="relative">
-                <img class="w-[40px] h-[40px] mr-2 rounded-md" [src]="imageMessageLink" />
-                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
-                    <span class="material-icons delete-icon">
-                        close
-                    </span>
-                </button>
-            </div>
-            } @if(uploadedVideo){
-            <div class="relative">
-                <video class="w-[40px] h-[40px] mr-2 rounded-md" [src]="imageMessageLink"></video>
-                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedImage()">
-                    <span class="material-icons delete-icon">
-                        close
-                    </span>
-                </button>
-            </div>
-            } } @if(uploadedFile){
-            <div class="relative flex items-center px-2 py-1 mr-2 border rounded-lg border-neutral-700">
-                <span class="material-icons">
-                    description
-                </span>
-                <h2 class="text-xxs">{{ uploadedFile.name }}</h2>
-                <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
-                    <span class="material-icons delete-icon">
-                        close
-                    </span>
-                </button>
-            </div>}
 
 
           <div class="hidden-file-uploader">
@@ -253,7 +257,8 @@
 
 
 
-  </div></div>
+  </div>
+</div>
   </div>
 }
 

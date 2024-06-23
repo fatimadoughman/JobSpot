@@ -186,9 +186,7 @@
 .box {
   border-bottom: solid 1px #E0E0E0;
   box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.20);
- /* Adjust height as needed */
-
-  overflow: hidden; /* Hide overflow from discussions container */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -208,35 +206,31 @@
   z-index: 10;
 }
 
-.scrollable-content {
-  max-height: 300px; /* Adjust the height as needed */
-  overflow-y: auto; /* Show scrollbar only when content exceeds max-height */
-}
+ .scrollable-content {
+  max-height: 300px;
+  overflow-y: auto;   }
 
 
 .scrollable-contentt {
-  max-height: 550px; /* Adjust the height as needed */
-  overflow-y: auto; /* Show scrollbar only when content exceeds max-height */
-}
+  max-height: 550px;
+  overflow-y: auto; }
 
 
-/* Hide scrollbar for Chrome, Safari, Opera */
-.scrollable-content::-webkit-scrollbar {
+ .scrollable-content::-webkit-scrollbar {
   display: none;
 }
 
-/* Optional: Hide scrollbar for Firefox */
+
 .scrollable-content {
   scrollbar-width: none;
 }
 .scrollable-contentt::-webkit-scrollbar {
   display: none;
-}
+} */
 
-/* Optional: Hide scrollbar for Firefox */
-.scrollable-contentt {
+ .scrollable-contentt {
   scrollbar-width: none;
-}
+} 
 .not{
   background-color:rgb(39, 27, 91);
 
