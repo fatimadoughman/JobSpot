@@ -1,4 +1,11 @@
+.mat-mdc-progress-spinner {
+  width: 70px !important;
+}
 
+.spinner{
+  width: 30%;
+  left: 0;
+}
 
 .discussions {
   display: flex;

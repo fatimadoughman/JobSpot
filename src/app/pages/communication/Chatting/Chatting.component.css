@@ -1,3 +1,11 @@
+.mat-mdc-progress-spinner {
+  width: 30px !important;
+}
+
+.spinner {
+  background: unset;
+}
+
 .chat {
   display: flex;
   flex-direction: column;

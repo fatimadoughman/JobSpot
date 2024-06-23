@@ -1,9 +1,13 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SpinnerService } from '@root/shared/services/spinner.service';
 import { getFirestore, getDocs, collection, where, query, orderBy, onSnapshot, updateDoc, } from 'firebase/firestore';
 import { getStorage, ref, getDownloadURL } from 'firebase/storage';
 import { MenuModule } from 'primeng/menu';
+import { Observable } from 'rxjs';
 
 interface Message {
   id: string;
@@ -22,7 +26,7 @@ interface Message {
   templateUrl: './messagebox.component.html',
   styleUrls: ['./messagebox.component.css'],
   standalone:true,
-  imports:[MenuModule,MatMenuModule,FormsModule],
+  imports:[MenuModule,MatMenuModule,FormsModule, AsyncPipe, MatProgressSpinnerModule],
 })
 
 export class MessageboxComponent implements OnInit {
@@ -38,12 +42,16 @@ export class MessageboxComponent implements OnInit {
   messageSearchTerm: string = '';
   userid = localStorage.getItem('userId');
   username=localStorage.getItem('Username')
-  constructor() {}
+  isSpinning$: Observable<boolean>;
+  constructor(private spinnerService: SpinnerService,) {}
 
   ngOnInit() {
+    this.spinnerService.startSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
     this.getAllUsersWithprofileUrls();
     this.fetchMessagesToCurrentUser();
-
+    this.spinnerService.stopSpinner();
+    this.isSpinning$ = this.spinnerService.getSpinner();
   }
 
   async getAllUsersWithprofileUrls() {

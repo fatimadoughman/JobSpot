@@ -6,6 +6,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 })
 export class SpinnerService {
   private isSpinning = new BehaviorSubject<boolean>(false);
+  private isMediaSpinning = new BehaviorSubject<boolean>(false);
 
   startSpinner(): void {
     this.isSpinning.next(true);
@@ -17,6 +18,18 @@ export class SpinnerService {
 
   getSpinner(): Observable<boolean> {
     return this.isSpinning.asObservable();
+  }
+
+  startMediaSpinner(): void {
+    this.isMediaSpinning.next(true);
+  }
+
+  stopMediaSpinner(): void {
+    this.isMediaSpinning.next(false);
+  }
+
+  getMediaSpinner(): Observable<boolean> {
+    return this.isMediaSpinning.asObservable();
   }
 
 }

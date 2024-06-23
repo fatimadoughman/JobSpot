@@ -28,7 +28,7 @@ export class ApllyToJobFormGroupService {
       email: new FormControl(null, [Validators.required, Validators.email]),
       fullname: new FormControl(null, [Validators.required]),
       phonenb: new FormControl(null, [Validators.required, exactLengthValidator(8)]),
-      prevjob: new FormControl(null),
+      prevjob: new FormControl(null, [Validators.required]),
       linkedin: new FormControl(null),
       facebook: new FormControl(null),
       coverletter: new FormControl(null),

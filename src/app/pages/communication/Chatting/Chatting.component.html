@@ -87,7 +87,7 @@
 
     <div class="w-full">
       <div class="footer-chat w-full flex items-center relative ">
-        @if (this.uploadedFile) {<input
+        @if (this.uploadedFile) {<input [ngClass]="{'hidden': isMediaSpinning$|async}"
         #in
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
@@ -95,7 +95,7 @@
         [(ngModel)]="messageInput"
         (keydown.enter)="addMessageimage(this.uploadedFile)"
       />}@else if(this.uploadedImage) {
-        <input
+        <input  [ngClass]="{'hidden': isMediaSpinning$|async}"
         #in
         class="write-message flex-1 p-2 border rounded-l-lg outline-none"
         width="100%"
@@ -104,7 +104,7 @@
         (keydown.enter)="addMessageimage(this.uploadedImage)"
       />
       }@else if(this.uploadedVideo){
-          <input
+          <input  [ngClass]="{'hidden': isMediaSpinning$|async}"
           #in
           class="write-message flex-1 p-2 border rounded-l-lg outline-none"
           width="100%"
@@ -229,10 +229,14 @@
         <div  class="emoji-picker" >
           <emoji-mart (emojiSelect)="onSelectEmoji($event)" ></emoji-mart>
         </div>}
-        <button class="emoji-button" (click)="onshowEmoji()" >
-          <span class="material-icons text-neutral-700 mr-2">sentiment_satisfied_alt</span>
+        <button class="emoji-button mr-3" (click)="onshowEmoji()" >
+          <span class="material-icons text-neutral-700">sentiment_satisfied_alt</span>
         </button>
-
+        @if((isMediaSpinning$|async)){
+          <div class="spinner">
+              <mat-spinner color="accent"></mat-spinner>
+          </div>
+        }
 
 
 
