@@ -13,7 +13,7 @@ interface Message {
   createdAt: string;
   name: string;
   profileUrl: string;
-  messageCount: number; // Add messageCount to the interface
+  messageCount: number;
 }
 
 

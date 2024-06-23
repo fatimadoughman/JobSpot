@@ -12,7 +12,7 @@
     <div class="search w-full">
       <div class="searchbar w-full mx-4 mt-4">
         <i class="fa fa-search" aria-hidden="true"></i>
-        <input type="text" placeholder="Search..." [(ngModel)]="messageSearchTerm" (input)="filterMessages()">
+        <input type="text" placeholder="Search..." [(ngModel)]="messageSearchTerm">
       </div>
     </div>
       </div>
@@ -47,9 +47,10 @@
     <div class="scrollable-contentt">
     <div class="message-box flex flex-col gap-4 w-full">
       <div class="messages flex-grow p-4 ">
-      @for ( message of filteredMessages ;track message;let i = $index) {
-        <div class="flex gap-3  hover:bg-neutral-200 hover:rounded-md p-2 " (click)="markMessagesAsRead(); setActiveMessage(i)" [class.message-active]="i === activeIndex">
+      @for ( message of messages;track message;let i = $index) {
+        <div class="flex gap-3  hover:bg-neutral-200 hover:rounded-md p-2 " (click)="markMessagesAsRead()" (click)="setActive(i)"  [class.message-active]="i === activeIndex">
           @if(message.sendername==username){
+
         <div class="photo" [style.backgroundImage]="'url(' + (message.profileUrlReceiver|| 'assets/images/profile-avatar.jpeg') + ')'"></div>}
         @else if(message.recivername==username) {
           <div class="photo" [style.backgroundImage]="'url(' + (message.profileUrlSender || 'assets/images/profile-avatar.jpeg') + ')'"></div>}
