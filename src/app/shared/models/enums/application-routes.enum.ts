@@ -17,7 +17,6 @@ export enum ApplicationRoutes {
     FirstTemplate='first-template',
     SecondTemplate='second-template',
     ThirdTemplate='third-template',
-    HelpCenter='help-center',
     Settings='settings',
     AccountSettings='account-settings',
     PrivacySettings='privacy-settings',
@@ -50,5 +49,7 @@ export enum ApplicationRoutes {
     sendmessage='sendMessage',
     group='group',
     empty='empty',
-    chat='chat'
+    chat='chat',
+    JobseekerHelpCenter = 'jobseeker-help-center',
+    CompanyHelpCenter ='company-help-center'
 }

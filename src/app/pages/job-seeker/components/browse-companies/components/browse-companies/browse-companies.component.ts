@@ -2,7 +2,6 @@ import { Component, ViewChild, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { SearchBoxComponent } from '../../../search-box/search-box.component';
 import { RecommendedCompaniesComponent } from '../recommended-companies/recommended-companies.component';
-import { FooterComponent } from '@root/shared/components/footer/footer.component';
 import { CompanyProfileComponent } from '../company profile/company-profile/company-profile.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SearchBoxFormGroupService } from '../../../search-box/form-groups/search-box-form-group.service';
@@ -11,7 +10,7 @@ import { ActivatedRoute, ParamMap } from '@angular/router';
 @Component({
   selector: 'app-browse-companies',
   standalone: true,
-  imports: [SearchBoxComponent, RecommendedCompaniesComponent, FooterComponent, CompanyProfileComponent, ReactiveFormsModule],
+  imports: [SearchBoxComponent, RecommendedCompaniesComponent, CompanyProfileComponent, ReactiveFormsModule],
   templateUrl: './browse-companies.component.html',
   styleUrls: ['./browse-companies.component.scss']
 })

@@ -195,7 +195,11 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   }
 
   openHelpCenter() {
-    this.router.navigate([`${ApplicationRoutes.HelpCenter}`]);
+    if(this.role == 'Job Seeker') {
+      this.router.navigate([`${ApplicationRoutes.JobseekerHelpCenter}`]);
+    } else {
+      this.router.navigate([`${ApplicationRoutes.CompanyHelpCenter}`]);
+    }
   }
 
   openPostJob() {
