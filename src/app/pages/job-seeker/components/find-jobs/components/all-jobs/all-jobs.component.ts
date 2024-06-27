@@ -43,7 +43,7 @@ export class AllJobsComponent implements OnInit {
 
   async fetchJobs() {
     try {
-     
+
       const [jobs, companies] = await Promise.all([
         this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob'),
         this.postedJobsFormGroupService.getAllCompaniesFromFirestore()
@@ -58,6 +58,7 @@ export class AllJobsComponent implements OnInit {
         const additionalInfo = company.question?.additionalinfo || {};
         const payAndBenefits = company.payandbenefits || {};
         const onlinepresence = company.question?.onlinepresence || {};
+        const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 2).join(' ');
         return {
           jobTitle: job.jobtitle || '',
           companyName: job.companyname || '',
@@ -65,9 +66,9 @@ export class AllJobsComponent implements OnInit {
           counter: company.counter || '',
           jobType: job.include?.time || '',
           category: [
-            job.describe?.skill0 || '',
-            job.describe?.skill1 || '',
-            job.describe?.skill2 || '',
+            takeFirstTwoWords(job.describe?.skill0 || ''),
+            takeFirstTwoWords(job.describe?.skill1 || ''),
+            takeFirstTwoWords(job.describe?.skill2 || ''),
           ] || [],
           resp: [
             job.include?.resp0 || '',
