@@ -17,7 +17,7 @@ export class OpenJobsComponent implements OnInit {
 
   currentIndex = 0;
   slotsToShow = 6;
-   filteredData:{ icon: string, title: string, location: string, category: string[] }[] = [];
+   filteredData:{ icon: string, title: string, location: string, skill0: string }[] = [];
 
   totalCount: any;
   tableData: any;
@@ -58,15 +58,16 @@ export class OpenJobsComponent implements OnInit {
 
 
   async fetchJobs() {
-    try {
+    try {  const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
       const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
       this.filteredData = jobs.map(job => ({
         icon: job.profileUrl || 'default-icon.png',
         title: job.jobtitle || '',
         location: job.describe?.rolelocation || '',
-        buttons: job.describe?.category,
-          
-        
+        buttons: job.describe?.skill0,
+       
+
+        skill0 : takeFirstTwoWords(  job.describe?.skill0 || '') +'...',
 
           jobTitle: job.jobtitle || '',
           companyName: job.companyname || '',
@@ -88,6 +89,7 @@ export class OpenJobsComponent implements OnInit {
           describe: {
             jobdesc: job.describe?.jobdesc || ''
           },
+
           category: [
             job.describe?.skill0 || '',
             job.describe?.skill1 || '',

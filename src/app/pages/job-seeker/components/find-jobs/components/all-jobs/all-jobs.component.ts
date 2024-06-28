@@ -58,17 +58,18 @@ export class AllJobsComponent implements OnInit {
         const additionalInfo = company.question?.additionalinfo || {};
         const payAndBenefits = company.payandbenefits || {};
         const onlinepresence = company.question?.onlinepresence || {};
-        const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 2).join(' ');
+        const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
         return {
           jobTitle: job.jobtitle || '',
           companyName: job.companyname || '',
           location: job.describe?.rolelocation || '',
           counter: company.counter || '',
           jobType: job.include?.time || '',
+          skill0 : takeFirstTwoWords(  job.describe?.skill0 || '') +'...',
           category: [
-            takeFirstTwoWords(job.describe?.skill0 || ''),
-            takeFirstTwoWords(job.describe?.skill1 || ''),
-            takeFirstTwoWords(job.describe?.skill2 || ''),
+            job.describe?.skill0 || '',
+           job.describe?.skill1 || '',
+           job.describe?.skill2 || '',
           ] || [],
           resp: [
             job.include?.resp0 || '',

@@ -11,7 +11,7 @@ export class CardOpenJobsComponent implements OnInit {
 @Input() icon: string;
 @Input() title: string;
 @Input() location: string;
-@Input() category: string[] = [];
+@Input() skill0: string;
 tableData: any[] = [];
 @Input() filteredData: any[] = [];
 
