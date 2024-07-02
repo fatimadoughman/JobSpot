@@ -2,7 +2,7 @@
     <h1 class="text-2xl font-medium tracking-wider text-black mb-6 w-full text-start">Resume</h1>
     <div class="flex flex-col w-full justify-center gap-7 items-start">
       <div class="flex gap-6 w-full px-3">
-        @if( resume?.CVUrl){
+        @if( resume?.CVUrl != ''){
           <div class="relative flex gap-2 justify-center items-center text-white bg-[#947deb] text-sm rounded-lg p-2 w-1/2">
             <div class="flex gap-1 items-center justify-center">
             <span class="material-icons file">
@@ -11,7 +11,7 @@
             <div class="text-nowrap overflow-hidden text-ellipsis">{{resume?.CVName}}</div>
           </div>
           <button (click)="displayFile()">
-              <mat-icon class="preview-icon">fullscreen</mat-icon>
+              <mat-icon class="preview-icon">open_in_new</mat-icon>
           </button>
           <button class="absolute flex justify-center items-center top-0 right-0 bg-[#DBE5ED] rounded-full w-[16px] h-[16px]" (click)="onDeleteSelectedFile()">
               <span class="material-icons delete-icon">
@@ -22,7 +22,7 @@
           } @else {
         <button (click)="fileInputEle.click()" class="upload-btn">Upload resume</button>}
 
-        <form [formGroup]="fg">
+        <form [formGroup]="fg" class="hidden">
           <div class="hidden-file-uploader">
               <input (change)="onFileUploaded($event)" formControlName="uploadResume" [accept]="fileExtensions" #fileInputEle type="file" name="file" [ngStyle]="{ display: 'none' }" />
           </div>

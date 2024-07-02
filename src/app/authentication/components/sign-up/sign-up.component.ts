@@ -18,6 +18,8 @@ import {    doc, getFirestore, setDoc } from 'firebase/firestore';
 import { AuthService } from '@root/authentication/services/auth.service';
 import { Observable } from 'rxjs';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MessageService } from 'primeng/api';
+import { ToastModule } from 'primeng/toast';
 // import { NotificationjobService } from '@root/authentication/services/Notificationjob.service';
 
 
@@ -29,7 +31,8 @@ import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
   imports:[MatTabsModule, FormsModule, ReactiveFormsModule, NgClass, RouterModule,
     ValidatorFormDirective, MatIconModule, FormControlContainerValidatorDirective,
     TextInputComponent, SubmissionValidationTriggerDirective, NgTemplateOutlet,
-    AsyncPipe, MatProgressSpinnerModule],
+    AsyncPipe, MatProgressSpinnerModule, ToastModule],
+    providers: [MessageService],
 })
 
 export class SignUpComponent extends BaseComponent implements OnInit {
@@ -48,6 +51,7 @@ export class SignUpComponent extends BaseComponent implements OnInit {
     private userRoleService: UserRoleService,
     private authService: AuthService,
     private spinnerService: SpinnerService,
+    private messageService: MessageService,
 
   ) {
     super();
@@ -218,6 +222,17 @@ async onSubmitted() {
         console.log("Email is already registered.");
       }
     } catch (error) {
+      this.messageService.add({
+        key: 'bc',
+        severity: 'error',
+        summary: 'Error!',
+        detail: `Email is already registered.`
+      });
+      setTimeout(() => {
+        this.spinnerService.stopSpinner();
+        this.isSpinning$ = this.spinnerService.getSpinner();
+        this.fg.reset();
+      }, 3000);
       console.error('Error:', error);
     }
   } else {

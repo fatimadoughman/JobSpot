@@ -70,7 +70,7 @@
             <p class="text-[15px] text-neutral-700 text-justify">{{companyInfo.question.additionalinfo?.description}}</p>
           } @else {
             <form [formGroup]="fg">
-              <textarea rows="6" formControlName="desc" cols="50" pInputTextarea  class="border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400" placeholder="start by a general sentence about the job..."></textarea>
+              <textarea rows="4" formControlName="desc" cols="70" pInputTextarea  class="text-[15px] text-neutral-700 text-justify border border-neutral-500 rounded-md p-3 hover:border-accent bg-neutral-400"></textarea>
             </form>
           }
         </div>
@@ -86,15 +86,15 @@
           <form [formGroup]="fg" class="flex flex-col gap-1 h-fit">
             <div class="flex gap-1">
               <p class="text-lg font-medium flex items-end gap-2">Founded:</p>
-              <input formControlName="founded" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+              <input formControlName="founded" class="text-neutral-700  text-base border rounded-md text-indented  " />
             </div>
             <div class="flex gap-1">
               <p class="text-lg font-medium flex items-end gap-2">Industry:</p>
-              <input formControlName="domain" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+              <input formControlName="domain" class="text-neutral-700  text-base border rounded-md text-indented  " />
             </div>
             <div class="flex gap-1">
               <p class="text-lg font-medium flex items-end gap-2">Company size:</p>
-              <input formControlName="size" class="text-lg font-medium tracking-wider text-neutral-700 border rounded-md text-indented  " />
+              <input formControlName="size" class="text-neutral-700  text-base border rounded-md text-indented  " />
             </div>
           </form>
         }

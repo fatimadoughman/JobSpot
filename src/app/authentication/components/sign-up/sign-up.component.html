@@ -21,6 +21,7 @@
   </div>
 
 </div>
+<p-toast position="bottom-center" key="bc" ></p-toast>
 <ng-template #signUpForm>
   <form (ngSubmit)="onSubmitted()" [formGroup]="fg" id="signUpForm"
     class="flex flex-col items-center justify-center h-full w-full gap-6">
@@ -36,10 +37,7 @@
     <div class="flex flex-col items-start justify-center h-full w-[90%] gap-3">
         <p class="text-neutral-700 text-sm text-start">Already have an account?
         <span><button class="text-accent text-sm" (click)="onClickLogin()">Login</button></span></p>
-      <p class="text-neutral-700 text-sm">By clicking 'Continue', you acknowledge that you have read and accept the
-        <span><button class="text-accent">Terms of Service</button></span>
-        and
-        <span><button class="text-accent">Privacy Policy.</button></span>
+      <p class="text-neutral-700 text-sm">By clicking 'Continue', you confirm that you wish to create a new account on JobSpot and agree to our standard registration terms.
       </p>
     </div>
   </form>

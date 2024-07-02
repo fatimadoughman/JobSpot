@@ -224,6 +224,11 @@ export class LoginComponent extends BaseComponent implements OnInit {
           summary: 'Error!',
           detail: `Password or email incorrect!`
         });
+        setTimeout(() => {
+          this.spinnerService.stopSpinner();
+          this.isSpinning$ = this.spinnerService.getSpinner();
+          this.fg.reset();
+        }, 3000);
       }
     } else {
       this.showErrorMessage = true;

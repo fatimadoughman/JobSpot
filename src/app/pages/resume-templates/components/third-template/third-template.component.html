@@ -231,23 +231,23 @@
               </div>
               <div lass="flex flex-col gap-1">
                 @if (!edit) {
-                  <p class="text-sm">
+                  <p class="text-base">
                     {{info.profile.qualifications.language?.language1}} - {{info.profile.qualifications.language?.proficiency1}}</p>
                 }
                 @if (!edit && info?.profile?.qualifications?.language?.language2) {
-                  <p class="text-sm">{{info.profile.qualifications.language?.language2}}
+                  <p class="text-base">{{info.profile.qualifications.language?.language2}}
                     @if (!edit && info?.profile?.qualifications?.language?.proficiency2) {
                       - {{info.profile.qualifications.language?.proficiency2}}
                     }</p>
                     }
                     @if (edit) {
-                      <form [formGroup]="fg" class="text-sm">
-                        <input formControlName="language1" class="text-sm border rounded-md text-center w-20" />
+                      <form [formGroup]="fg" class="text-base">
+                        <input formControlName="language1" class="text-base border rounded-md text-center w-20" />
                          - 
-                        <input formControlName="proficiency1" class="text-sm border rounded-md text-center w-20" /><br>
-                        <input formControlName="language2" class="mt-1 text-sm border rounded-md text-center w-20" />
+                        <input formControlName="proficiency1" class="text-base border rounded-md text-center w-20" /><br>
+                        <input formControlName="language2" class="mt-1 text-base border rounded-md text-center w-20" />
                          - 
-                        <input formControlName="proficiency2" class="mt-1 text-sm border rounded-md text-center w-20" />
+                        <input formControlName="proficiency2" class="mt-1 text-base border rounded-md text-center w-20" />
                      </form>
                       }
               </div>

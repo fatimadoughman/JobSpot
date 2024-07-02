@@ -59,7 +59,7 @@ export class CandidatesComponent implements OnInit {
       displayName: 'Phone Number',
       key: 'phonenb',
     }, {
-      displayName: 'Recent experience',
+      displayName: 'Recent job title',
       key: 'prevjob',
     },
   ];

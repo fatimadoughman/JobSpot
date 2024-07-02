@@ -45,11 +45,11 @@ export class jobseekerProfileComponent implements OnInit {
       desc: "Save specific details like minimum desired pay and schedule.",
       path: ApplicationRoutes.JobPreference
     },
-    {
-      title: "Hide jobs with these details",
-      desc: "Manage the qualifications or preferences used to hide jobs from your search.",
-      path: ApplicationRoutes.HideJob
-    },
+    // {
+    //   title: "Hide jobs with these details",
+    //   desc: "Manage the qualifications or preferences used to hide jobs from your search.",
+    //   path: ApplicationRoutes.HideJob
+    // },
     {
       title: "Ready to work",
       desc: "Let employers know that you're available to start working as soon as possible.",

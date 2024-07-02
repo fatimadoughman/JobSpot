@@ -1,28 +1,30 @@
+::ng-deep{
+  
+  .upload-btn {
+    @apply text-base font-medium w-1/2 py-2;
+    border-width: 1.5px;
+    border-color: var(--accent-color);
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 10px;
+  }
+  
+  .upload-btn:hover {
+    background-color: white;
+    color: var(--accent-color);
+  }
+  
+  .preview-icon {
+    font-size: 20px;
+    color: var(--primary-accent);
+    display: flex;
+    align-items: center;
+  }
+  
+  .delete-icon {
+    font-size: 12px;
+    color: var(--accent-color) !important;
+  }
 
-
-.upload-btn {
-  @apply text-base font-medium w-1/2 py-2;
-  border-width: 1.5px;
-  border-color: var(--accent-color);
-  background-color: var(--accent-color);
-  color: white;
-  border-radius: 10px;
 }
 
-.upload-btn:hover {
-  background-color: white;
-  color: var(--accent-color);
-}
-
-.preview-icon {
-  width: 32px;
-  height: 32px;
-  color: var(--primary-accent);
-  display: flex;
-  align-items: center;
-}
-
-.delete-icon {
-  font-size: 12px;
-  color: var(--accent-color) !important;
-}

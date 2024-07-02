@@ -50,6 +50,6 @@ export enum ApplicationRoutes {
     group='group',
     empty='empty',
     chat='chat',
-    JobseekerHelpCenter = 'jobseeker-help-center',
-    CompanyHelpCenter ='company-help-center'
+    JobseekerHelpCenter = 'jobseeker-about-us',
+    CompanyHelpCenter ='company-about-us'
 }
