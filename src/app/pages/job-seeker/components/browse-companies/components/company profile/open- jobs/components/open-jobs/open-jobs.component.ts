@@ -47,49 +47,123 @@ export class OpenJobsComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.fetchJobs();
-    this.route.paramMap.subscribe((params: ParamMap) => {
-      const jobData = params.get('data');
-      this.JobDescription = JSON.parse(jobData);
-      console.log(this.JobDescription)
-    });
 
+    // this.route.paramMap.subscribe((params: ParamMap) => {
+    //   const jobData = params.get('data');
+    //   this.JobDescription = JSON.parse(jobData);
+    //   console.log(this.JobDescription)
+    // });
+  this.route.paramMap.subscribe((params: ParamMap) => {
+    const jobData = params.get('data');
+    this.JobDescription = JSON.parse(jobData);
+    const companyName = this.JobDescription?.companyName || '';
+    this.fetchJobs(companyName);
+    console.log(companyName);
+  });
   }
 
 
-  async fetchJobs() {
-    try {  const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
-      const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
-      this.filteredData = jobs.map(job => ({
-        icon: job.profileUrl || 'default-icon.png',
-        title: job.jobtitle || '',
-        location: job.describe?.rolelocation || '',
-        buttons: job.describe?.skill0,
-       
+  // async fetchJobs() {
+  //   try {  const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
+  //     const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
+  //     this.filteredData = jobs.map(job => ({
+  //       icon: job.profileUrl || 'default-icon.png',
+  //       title: job.jobtitle || '',
+  //       location: job.describe?.rolelocation || '',
+  //       buttons: job.describe?.skill0,
 
-        skill0 : takeFirstTwoWords(  job.describe?.skill0 || '') +'...',
 
+  //       skill0 : takeFirstTwoWords(  job.describe?.skill0 || '') +'...',
+
+  //         jobTitle: job.jobtitle || '',
+  //         companyName: job.companyname || '',
+  //         // location: job.describe?.rolelocation || '',
+  //         // counter: company.counter || '',
+  //         jobType: job.include?.time || '',
+  //         language: job.language || '',
+  //         country: job.country || '',
+  //         profileUrl: job.profileUrl || '',
+  //         // website: additionalInfo.website || '',
+  //         // yearFounded: aboutCompany?.yearFounded || '',
+  //         // jobDomain: aboutCompany.jobDomain || '',
+  //         // jobLocation: aboutCompany.jobLocation || '',
+  //         // companySize: additionalInfo.companySize || '',
+  //         // description: additionalInfo.description || '',
+  //         // benefits: payAndBenefits.benefits || [],
+  //         // minPay: payAndBenefits.minPay || '',
+  //         // paymentUnit: payAndBenefits.paymentUnit?.name || '',
+  //         describe: {
+  //           jobdesc: job.describe?.jobdesc || ''
+  //         },
+
+  //         category: [
+  //           job.describe?.skill0 || '',
+  //           job.describe?.skill1 || '',
+  //           job.describe?.skill2 || '',
+  //         ] || [],
+  //         resp: [
+  //           job.include?.resp0 || '',
+  //           job.include?.resp1 || '',
+  //           job.include?.resp2 || '',
+  //         ] || [],
+  //         compansation: {
+  //           min: job.compansation?.min || '',
+  //           max: job.compansation?.max || '',
+  //           rate: job.compansation?.rate?.value || '',
+  //           single: job.compansation?.single || '',
+  //         },
+  //         numberOfPositions: job.nbofposition || '',
+  //         periodOfExpire: job.periodofexp?.name || '',
+  //         schedule: job.schedule?.name || '',
+  //         userId: job.userId || '',
+  //         imageUrl: job.imageUrl || '',
+
+  //           // email: company.email || '',
+  //           // name: company.name || '',
+  //           // type: company.type || '',
+  //           // uid: company.uid || '',
+  //           // facebook: onlinepresence.facebook || '',
+  //           // linkedIn: onlinepresence.linkedIn || '',
+  //           // others: company.onlinepresence?.others || ''
+
+
+
+
+
+
+
+
+
+  //     }));
+  //     this.totalCount = this.filteredData.length;
+  //     this.cdr.detectChanges();
+  //   }catch{}
+  //   }
+
+
+
+
+  async fetchJobs(companyName: string) {
+    try {
+      const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
+      const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestoreee('postingjob');
+      this.filteredData = jobs
+        .filter(job => job?.companyname === companyName)
+        .map(job => ({
+          icon: job.profileUrl || 'default-icon.png',
+          title: job.jobtitle || '',
+          location: job.describe?.rolelocation || '',
+          buttons: job.describe?.skill0,
+          skill0: takeFirstTwoWords(job.describe?.skill0 || '') + '...',
           jobTitle: job.jobtitle || '',
           companyName: job.companyname || '',
-          // location: job.describe?.rolelocation || '',
-          // counter: company.counter || '',
           jobType: job.include?.time || '',
           language: job.language || '',
           country: job.country || '',
           profileUrl: job.profileUrl || '',
-          // website: additionalInfo.website || '',
-          // yearFounded: aboutCompany?.yearFounded || '',
-          // jobDomain: aboutCompany.jobDomain || '',
-          // jobLocation: aboutCompany.jobLocation || '',
-          // companySize: additionalInfo.companySize || '',
-          // description: additionalInfo.description || '',
-          // benefits: payAndBenefits.benefits || [],
-          // minPay: payAndBenefits.minPay || '',
-          // paymentUnit: payAndBenefits.paymentUnit?.name || '',
           describe: {
             jobdesc: job.describe?.jobdesc || ''
           },
-
           category: [
             job.describe?.skill0 || '',
             job.describe?.skill1 || '',
@@ -110,30 +184,14 @@ export class OpenJobsComponent implements OnInit {
           periodOfExpire: job.periodofexp?.name || '',
           schedule: job.schedule?.name || '',
           userId: job.userId || '',
-          imageUrl: job.imageUrl || '',
-
-            // email: company.email || '',
-            // name: company.name || '',
-            // type: company.type || '',
-            // uid: company.uid || '',
-            // facebook: onlinepresence.facebook || '',
-            // linkedIn: onlinepresence.linkedIn || '',
-            // others: company.onlinepresence?.others || ''
-
-
-
-
-
-
-
-
-
-      }));
+          imageUrl: job.imageUrl || ''
+        }));
       this.totalCount = this.filteredData.length;
       this.cdr.detectChanges();
-    }catch{}
+    } catch (error) {
+      console.error('Error fetching jobs:', error);
     }
-
+  }
 
   handleNextButton() {
     if (!this.isNextButtonDisabled) {

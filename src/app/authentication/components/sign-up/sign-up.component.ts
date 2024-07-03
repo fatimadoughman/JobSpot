@@ -117,23 +117,8 @@ async onSubmitted() {
           name: this.fg.get('fullName').value,
           password: this.fg.get('password').value,
           profileUrl: '',
-          CVUrl: '',
-          CVName: '',
           phone: '',
-          
           linkedIn: '',
-          resume: {
-            objective: 'To leverage my skills and experiences to contribute to a dynamic organization while growing professionally. I aim to apply my expertise in a challenging role with career advancement opportunities, driving success through innovation and teamwork.',
-            responsibilities: 'Key responsibilities: Efficiently manage tasks and projects to achieve goals, ensuring high-quality outcomes and adherence to deadlines. Enhance productivity through team coordination and continuous improvement.',
-            communication: 'Strong communication skills enabling effective collaboration and clear exchange of ideas with team members and stakeholders. Present complex information understandably and foster open dialogue to support objectives.',
-            leadership: `Proven leader fostering positive team environment, driving initiatives aligned with organization's vision. Inspire and mentor for optimal performance, lead by example with commitment to excellence.`,
-            month1: 'Month',
-            from1: 'XXXX',
-            to1: 'XXXX',
-            month2: 'Month',
-            from2: 'XXXX',
-            to2: 'XXXX',
-          }
         };
         const userCustomDocId = this.generateCustomDocId();
         localStorage.setItem('docid', userCustomDocId);
