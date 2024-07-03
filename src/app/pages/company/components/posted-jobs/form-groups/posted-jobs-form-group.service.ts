@@ -219,23 +219,7 @@ export class PostedJobsFormGroupService {
       }
   }
 
-  async getAllPostedJobsFromFirestoreee(collectionName: string): Promise<any[]> {
-    try {
-        const db = getFirestore();
-        const querySnapshot = await getDocs(query(collection(db, collectionName), where('jobtitle', '!=', null) ));
-        const postedJobs: any[] = [];
 
-        querySnapshot.forEach((doc) => {
-            const data = doc.data() as PostedJobs;
-            postedJobs.push(data);
-        });
-
-        return postedJobs;
-    } catch (error) {
-        console.error('Error retrieving posted jobs data from Firestore:', error);
-        return [];
-    }
-}
 
 
 

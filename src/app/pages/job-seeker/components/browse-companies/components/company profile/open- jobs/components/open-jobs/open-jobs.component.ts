@@ -146,7 +146,7 @@ export class OpenJobsComponent implements OnInit {
   async fetchJobs(companyName: string) {
     try {
       const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
-      const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestoreee('postingjob');
+      const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
       this.filteredData = jobs
         .filter(job => job?.companyname === companyName)
         .map(job => ({
@@ -180,6 +180,7 @@ export class OpenJobsComponent implements OnInit {
             rate: job.compansation?.rate?.value || '',
             single: job.compansation?.single || '',
           },
+
           numberOfPositions: job.nbofposition || '',
           periodOfExpire: job.periodofexp?.name || '',
           schedule: job.schedule?.name || '',
