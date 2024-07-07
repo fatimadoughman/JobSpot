@@ -16,8 +16,8 @@ import { PostedJobsFormGroupService } from '@root/pages/company/components/poste
 export class OpenJobsComponent implements OnInit {
 
   currentIndex = 0;
-  slotsToShow = 6;
-   filteredData:{ icon: string, title: string, location: string, skill0: string }[] = [];
+  slotsToShow = 4;
+   filteredData:{ icon: string, title: string, jobdesc: string, skill0: string }[] = [];
 
   totalCount: any;
   tableData: any;
@@ -146,6 +146,7 @@ export class OpenJobsComponent implements OnInit {
   async fetchJobs(companyName: string) {
     try {
       const takeFirstTwoWords = (text: string) => text.split(' ').slice(0, 4).join(' ');
+      const takeFirst15Words = (text: string) => text.split(' ').slice(0, 16).join(' ');
       const jobs = await this.postedJobsFormGroupService.getAllPostedJobsFromFirestorey('postingjob');
       this.filteredData = jobs
         .filter(job => job?.companyname === companyName)
@@ -161,6 +162,7 @@ export class OpenJobsComponent implements OnInit {
           language: job.language || '',
           country: job.country || '',
           profileUrl: job.profileUrl || '',
+          jobdesc: takeFirst15Words(job.describe?.jobdesc || '') + '...',
           describe: {
             jobdesc: job.describe?.jobdesc || ''
           },

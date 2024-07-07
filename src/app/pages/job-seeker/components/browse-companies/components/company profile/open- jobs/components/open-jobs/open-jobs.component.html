@@ -5,10 +5,10 @@
            Open Jobs
         </p>
     </div>
-    <div class="w-[70%] openjobparent grid-cols-2 grid-rows-3">
+    <div class="w-[70%] openjobparent grid-cols-2 grid-rows-2">
       @for(card of filteredData.slice(currentIndex, currentIndex + slotsToShow); track card){
         <button (click)="openJobDescription(card)">
-          <app-card-open-jobs class="h-full w-full"  [icon]="card.icon" [title]="card.title" [location]="card.location"  [skill0]="card.skill0">
+          <app-card-open-jobs class="h-full w-full"  [icon]="card.icon" [title]="card.title" [location]="card.jobdesc"  [skill0]="card.skill0">
           </app-card-open-jobs>
         </button>
     }

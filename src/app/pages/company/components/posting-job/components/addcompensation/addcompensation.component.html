@@ -31,8 +31,16 @@
               <p-dropdown formControlName="rate" [options]="rate" optionLabel="name" placeholder="per-hour" class="border rounded-lg w-full"></p-dropdown>
              </div>
             </div>
-            } @else {
-              <app-text-input  title="" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('single')" class="rounded-lg border w-[80%]"></app-text-input>
+          } @else {
+            <div class="flex items-end gap-2">
+              <!-- <app-text-input  title="" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('single')" class="rounded-lg border w-[80%]"></app-text-input> -->
+              <div class="flex flex-col w-1/3"><label for="maximum" class="text-base font-medium">Salary</label>
+                <app-text-input title="" [type]="'number'" [icon]="'&#36;'" [control]="getFormControl('single')" class="rounded-lg border w-full"></app-text-input></div>
+              <div class="flex flex-col w-1/3">
+                <label for="rate" class="text-base font-medium">Rate</label>
+                <p-dropdown formControlName="rate" [options]="rate" optionLabel="name" placeholder="per-hour" class="border rounded-lg w-full"></p-dropdown>
+              </div>
+            </div>
             }
           }
       </form>

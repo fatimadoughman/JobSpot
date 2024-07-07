@@ -30,9 +30,9 @@
       <p class="font-bold text-2xl tracking-wide">Responsibilities</p>
       @for (resp of jobDescription.resp; track $index) {
         @if (resp != '') {
-          <div class="flex gap-2">
+          <div class="flex gap-2 w-full">
           <mat-icon color="accent">check_circle</mat-icon>
-          <p class="text-neutral-700" >{{resp}}</p>
+          <p class="text-neutral-700 w-full text-justify" >{{resp}}</p>
          </div>
         }}
      </div>
