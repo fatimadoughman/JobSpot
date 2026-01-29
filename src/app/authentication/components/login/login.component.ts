@@ -119,6 +119,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
         this.userRoleService.setUserRole(this.role);
         localStorage.setItem('userRole', this.role);
         const token = await user.getIdToken();
+        
         localStorage.setItem('authToken', token);
         localStorage.setItem('userId', user.uid);
 
